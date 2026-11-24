@@ -70,8 +70,16 @@ def _dataset_ref(stage_dir: Path) -> str:
 
 def _wait_for_version(api, dataset_ref: str, timeout_sec: int = 900) -> int:
     deadline = time.monotonic() + timeout_sec
+    from requests.exceptions import HTTPError
+
     while True:
-        status = json.loads(api.dataset_status(dataset_ref, format="json"))
+        try:
+            status = json.loads(api.dataset_status(dataset_ref, format="json"))
+        except HTTPError as exc:
+            # A just-created dataset can briefly answer 403/404 before processing starts.
+            if exc.response is None or exc.response.status_code not in (403, 404):
+                raise
+            status = {}
         if str(status.get("status", "")).lower() == "ready":
             return int(status["current_version_number"])
         if time.monotonic() > deadline:

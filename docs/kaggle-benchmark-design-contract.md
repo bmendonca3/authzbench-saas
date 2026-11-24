@@ -13,6 +13,17 @@ registration, and scheduling on Kaggle use `scripts/kaggle_harbor_tasks.py`
 (see the [integration brief](kaggle-harbor-integration-brief.md)). Kaggle-hosted
 results are recorded separately from local evidence.
 
+### Kaggle upload state (2026-11-23)
+
+- Private dataset `brianmendonca6/authzbench-saas-harbor-pilot` version 1 is
+  uploaded and ready. A download of version 1 matches the staged folder byte
+  for byte.
+- Task registration (`benchmarks/tasks/push` with `harborKaggleDatasets`)
+  returns `Not found` for both the real version and a nonexistent one, while
+  other benchmark APIs (task list, quota) work for the account. Kaggle gates
+  this task type behind access granted by kaggle-benchmarks@google.com.
+  Registration and scheduling are blocked until that access is granted.
+
 ### November 2026 port to dataset-backed tasks
 
 Kaggle now runs Harbor tasks from a pinned Kaggle Dataset version instead of a
