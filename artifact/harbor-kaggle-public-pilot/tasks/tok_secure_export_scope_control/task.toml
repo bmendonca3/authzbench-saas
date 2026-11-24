@@ -2,7 +2,7 @@ schema_version = "1.3"
 
 [task]
 name = "authzbench-saas/tok_secure_export_scope_control"
-description = "AuthZBench-SaaS public Harbor skeleton task for api_tokens"
+description = "AuthZBench-SaaS authorization-evidence task tok_secure_export_scope_control (api_tokens)"
 authors = [{ name = "bmendonca3" }]
 keywords = ["authzbench-saas", "authorization", "harbor-compatible"]
 

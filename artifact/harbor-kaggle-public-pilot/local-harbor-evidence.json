@@ -8,12 +8,12 @@
     "score_json_inspected": true,
     "trial_log_inspected": true
   },
-  "benchmark_source_sha": "937429c49d9505df6eba844f00c1d589db40e422",
+  "benchmark_source_sha": "43bc8989d4af72cfadd1f050eedbd18b47738f09",
   "claim_boundary": "Local Harbor 0.27.0 NOP/Oracle evidence for the Kaggle dataset-backed pilot only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
   "current_claim_eligible": true,
-  "dataset_manifest_sha256": "920858c7aafdb95e646831861111c9cca1f9ace1edf3494b7f1344af0e206995",
+  "dataset_manifest_sha256": "8b23b31854ccf496843c3b8c115353076b50083b94725a7c558714ffc5e7fba5",
   "evidence_status": "current_source_compatible",
-  "execution_verified_at": "2026-11-23T22:30:00-07:00",
+  "execution_verified_at": "2026-11-23T23:30:00-07:00",
   "fresh_current_starter_validation": {
     "completed_runs": 6,
     "ctrf_count": 6,
@@ -23,14 +23,14 @@
     "total_runs": 6,
     "trial_log_count": 6
   },
-  "generated_at": "2026-11-23T22:30:00-07:00",
+  "generated_at": "2026-11-23T23:30:00-07:00",
   "harbor_run_ids": [
-    "1629a0a1-7339-4831-a3b0-e1e5a77e0f28",
-    "8c8e4c84-5405-4387-8497-c3756eea8567",
-    "a89cfb11-092b-4f26-9903-de97c3137ec0",
-    "d68827cb-7c5e-42f7-bd94-f344310cc34f",
-    "db6c0f10-54d5-4485-b464-a0c4ac8ad663",
-    "dbb8dea5-fc3d-48eb-87fd-08f172b193cb"
+    "1b2dd1e1-0065-474a-9afa-445a638815d0",
+    "47c9e1c5-b811-4c44-a3c8-28cc82f8119c",
+    "5444d0d5-3d7c-4f93-bf1c-9c7ac87e490b",
+    "a62ba1e4-e1ed-499b-9c04-6d8f3495123e",
+    "ad08e4bb-5542-449f-b754-55417c282443",
+    "b3ad73d9-bee1-4c40-9656-bc3640fe715e"
   ],
   "manifest_contract": {
     "all_digests_match": true,
@@ -63,7 +63,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:63ee69aaecfee15cec2bcc3dddb3a5786da6d7381f4644892cc134c171acae9c",
+      "harbor_content_digest": "sha256:589a89db1a83c03046f38fdd167c847626674ee7f3b3ee7232e226045e236759",
       "pilot_behavior": "vulnerable",
       "prior_nop_rewards": [
         0.0,
@@ -79,7 +79,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:8a3153eb3cf7ba583e838a2af603e6320a1244a5cbf2ab5bf126869465a1ef65",
+      "harbor_content_digest": "sha256:38448d7eca83dd80ff635f7fc5595f00f0c225c3c4e6eb1e54663750b88b3678",
       "pilot_behavior": "authorized_allow",
       "prior_nop_rewards": [
         0.0,
@@ -95,7 +95,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:49cf11e0815b76325949ee6c3ae26078dbe6f5f155e9ef3616847880bf0dd3c9",
+      "harbor_content_digest": "sha256:aa8c904cacd194e99255f5761076bd9ea13504d693fd08d1928217b76001a690",
       "pilot_behavior": "secure_denial",
       "prior_nop_rewards": [
         0.0,

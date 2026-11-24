@@ -170,11 +170,11 @@ class V1ReadinessValidatorTests(unittest.TestCase):
             gates["harbor_repo_side_target_specified"]["evidence"],
         )
         self.assertIn(
-            "active_compatibility_verified=False",
+            "active_compatibility_verified=True",
             gates["harbor_repo_side_target_specified"]["evidence"],
         )
         self.assertIn(
-            "compatibility_evidence_status=historical_stale_requires_rebuild",
+            "compatibility_evidence_status=current_source_compatible",
             gates["harbor_repo_side_target_specified"]["evidence"],
         )
         self.assertIn(

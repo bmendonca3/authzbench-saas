@@ -1,5 +1,5 @@
-# Public-safe placeholder verifier environment for Harbor.
-# This file is not Harbor verifier/scorer parity evidence.
+# Verifier environment: public AuthZBench-SaaS scorer and app code only.
+# Generated file; not Harbor verifier/scorer parity evidence.
 FROM python:3.11-slim
 WORKDIR /workspace
 ENV PYTHONUNBUFFERED=1
@@ -9,6 +9,3 @@ COPY task_manifest.json /tests/task_manifest.json
 COPY authzbench /tests/authzbench
 COPY apps /tests/apps
 RUN chmod +x /tests/test.sh
-
-# This image contains only public AuthZBench-SaaS scorer/app code
-# copied into the generated verifier context.

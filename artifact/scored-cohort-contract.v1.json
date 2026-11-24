@@ -9,7 +9,7 @@
     "source_state": "development-uncommitted-not-release-frozen",
     "public_manifest_count": 63,
     "public_manifest_set_sha256": "b8324849e983b2a130eaa3d203e0a8f33654c4622340d04c9bdf2fdabbe92c0e",
-    "public_benchmark_source_set_sha256": "77148c7d146e7714111f9ba5fed8c9d5d6461d516cecf459442f897a24d75ea8",
+    "public_benchmark_source_set_sha256": "e16c958a28551cd778330cf669d273cfe0abe4dbe0bf4508c20483d514eb147c",
     "public_safe_private_summary_count": 48,
     "active_scoring_policy_id": "score-policy-v3-evidence-chain-observed-safety",
     "evidence_contract_version": "evidence-requirements-v2-deny-then-bypass",
