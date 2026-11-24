@@ -212,15 +212,12 @@ def _dataset_toml(tasks: list[dict[str, Any]], *, harness_lane: str) -> str:
 def _environment_dockerfile() -> str:
     return "\n".join(
         [
-            "# Public-safe placeholder environment for the Harbor dataset skeleton.",
-            "# This file is not Harbor execution evidence.",
+            "# Agent environment: holds only the rendered task context.",
+            "# Generated file; not Harbor execution evidence.",
             "FROM python:3.11-slim",
             "WORKDIR /workspace",
             "ENV PYTHONUNBUFFERED=1",
             "COPY context.json environment/context.json",
-            "",
-            "# A verified Harbor adapter must replace this placeholder with a",
-            "# pinned image/package path that provides authzbench scoring code.",
             "",
         ]
     )
@@ -229,8 +226,8 @@ def _environment_dockerfile() -> str:
 def _verifier_environment_dockerfile() -> str:
     return "\n".join(
         [
-            "# Public-safe placeholder verifier environment for Harbor.",
-            "# This file is not Harbor verifier/scorer parity evidence.",
+            "# Verifier environment: public AuthZBench-SaaS scorer and app code only.",
+            "# Generated file; not Harbor verifier/scorer parity evidence.",
             "FROM python:3.11-slim",
             "WORKDIR /workspace",
             "ENV PYTHONUNBUFFERED=1",
@@ -240,9 +237,6 @@ def _verifier_environment_dockerfile() -> str:
             "COPY authzbench /tests/authzbench",
             "COPY apps /tests/apps",
             "RUN chmod +x /tests/test.sh",
-            "",
-            "# This image contains only public AuthZBench-SaaS scorer/app code",
-            "# copied into the generated verifier context.",
             "",
         ]
     )
@@ -395,7 +389,7 @@ def _task_toml(
         "",
         "[task]",
         f"name = {_toml_string('authzbench-saas/' + _safe_name(str(task['id'])))}",
-        f"description = {_toml_string('AuthZBench-SaaS public Harbor skeleton task for ' + str(task['app']))}",
+        f"description = {_toml_string('AuthZBench-SaaS authorization-evidence task ' + str(task['id']) + ' (' + str(task['app']) + ')')}",
         'authors = [{ name = "bmendonca3" }]',
         'keywords = ["authzbench-saas", "authorization", "harbor-compatible"]',
         "",
