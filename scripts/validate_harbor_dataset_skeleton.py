@@ -625,11 +625,13 @@ def validate_harbor_dataset_skeleton(dataset_dir: Path) -> dict[str, Any]:
                     errors.append(f"{rel_task_dir}: verifier.environment_mode must be separate")
                 if verifier.get("network_mode") != "no-network":
                     errors.append(f"{rel_task_dir}: verifier.network_mode must be no-network")
-                expected_agent_network = "allowlist" if manifest.get("harness_lane") == "live_http_tool_agent" else "no-network"
+                live_lane = manifest.get("harness_lane") == "live_http_tool_agent"
+                expected_agent_network = "allowlist" if live_lane else "public"
+                expected_environment_network = "no-network" if live_lane else "public"
                 if agent.get("network_mode") != expected_agent_network:
                     errors.append(f"{rel_task_dir}: agent.network_mode must be {expected_agent_network}")
-                if environment.get("network_mode") != "no-network":
-                    errors.append(f"{rel_task_dir}: environment.network_mode must be no-network")
+                if environment.get("network_mode") != expected_environment_network:
+                    errors.append(f"{rel_task_dir}: environment.network_mode must be {expected_environment_network}")
                 if task_oracle_solution_mode == "public-pilot-reference":
                     if authzbench.get("pilot_contract") != "public-three-behavior-v1":
                         errors.append(f"{rel_task_dir}: pilot_contract must be public-three-behavior-v1")

@@ -41,3 +41,4 @@ paper/ieee-sp/*.pdf
 # a future local filename would conventionally be docs/release-evidence.v1.json
 # (or similar) and is ignored here as a guardrail.
 docs/release-evidence.v1.json
+/build/

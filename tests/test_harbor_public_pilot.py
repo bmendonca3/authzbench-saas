@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -185,8 +186,14 @@ class HarborPublicPilotTests(unittest.TestCase):
                 self.assertIn("deterministic public-pilot Oracle submission", solution)
                 self.assertIn("expected_nop_reward = 0.0", task_toml)
                 self.assertIn("expected_oracle_reward = 1.0", task_toml)
-                self.assertIn('exec /bin/sh "$@"', environment_dockerfile)
-                self.assertIn('exec /bin/sh "$@"', verifier_dockerfile)
+                self.assertIn("FROM python:3.11-slim", environment_dockerfile)
+                self.assertIn("FROM python:3.11-slim", verifier_dockerfile)
+                self.assertNotIn("/bin/bash", environment_dockerfile + verifier_dockerfile)
+                task_config = tomllib.loads(task_toml)
+                self.assertEqual(task_config["agent"]["network_mode"], "public")
+                self.assertEqual(task_config["environment"]["network_mode"], "public")
+                self.assertEqual(task_config["verifier"]["network_mode"], "no-network")
+                self.assertEqual(task_config["verifier"]["environment_mode"], "separate")
                 self.assertIn("/logs/verifier/score.json", verifier_script)
                 self.assertIn("/logs/verifier/ctrf.json", verifier_script)
                 self.assertIn("'results': {", verifier_script)

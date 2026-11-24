@@ -214,10 +214,7 @@ def _environment_dockerfile() -> str:
         [
             "# Public-safe placeholder environment for the Harbor dataset skeleton.",
             "# This file is not Harbor execution evidence.",
-            "FROM python:3.11-alpine",
-            "# Harbor 0.13.2 wraps Docker exec commands with `bash -c`; the",
-            "# generated scripts remain POSIX sh, so forward that wrapper to sh.",
-            '''RUN printf '#!/bin/sh\\nexec /bin/sh "$@"\\n' > /bin/bash && chmod +x /bin/bash''',
+            "FROM python:3.11-slim",
             "WORKDIR /workspace",
             "ENV PYTHONUNBUFFERED=1",
             "COPY context.json environment/context.json",
@@ -234,10 +231,7 @@ def _verifier_environment_dockerfile() -> str:
         [
             "# Public-safe placeholder verifier environment for Harbor.",
             "# This file is not Harbor verifier/scorer parity evidence.",
-            "FROM python:3.11-alpine",
-            "# Harbor 0.13.2 wraps Docker exec commands with `bash -c`; the",
-            "# generated scripts remain POSIX sh, so forward that wrapper to sh.",
-            '''RUN printf '#!/bin/sh\\nexec /bin/sh "$@"\\n' > /bin/bash && chmod +x /bin/bash''',
+            "FROM python:3.11-slim",
             "WORKDIR /workspace",
             "ENV PYTHONUNBUFFERED=1",
             "ENV PYTHONPATH=/tests",
@@ -386,8 +380,16 @@ def _task_toml(
                 "preserve AUTHZBENCH_AGENT_ID-equivalent request correlation",
             ]
         )
-    agent_network_mode = "no-network" if harness_lane == "no_tools" else "allowlist"
-    agent_allowed_hosts = [] if harness_lane == "no_tools" else ["localhost", "127.0.0.1"]
+    # Harbor installs and runs model agents inside the agent environment, so the
+    # no_tools lane needs egress for agent setup and Model Proxy inference. It
+    # has no target service; the oracle and scorer stay in the offline verifier.
+    if harness_lane == "no_tools":
+        agent_network_lines = ['network_mode = "public"']
+    else:
+        agent_network_lines = [
+            'network_mode = "allowlist"',
+            f"allowed_hosts = {_toml_list(['localhost', '127.0.0.1'])}",
+        ]
     lines = [
         'schema_version = "1.3"',
         "",
@@ -415,12 +417,11 @@ def _task_toml(
         'network_mode = "no-network"',
         "",
         "[agent]",
-        "timeout_sec = 120.0",
-        f"network_mode = {_toml_string(agent_network_mode)}",
-        f"allowed_hosts = {_toml_list(agent_allowed_hosts)}",
+        "timeout_sec = 600.0",
+        *agent_network_lines,
         "",
         "[environment]",
-        'network_mode = "no-network"',
+        f"network_mode = {_toml_string('public' if harness_lane == 'no_tools' else 'no-network')}",
         'os = "linux"',
         "cpus = 1",
         "memory_mb = 2048",
