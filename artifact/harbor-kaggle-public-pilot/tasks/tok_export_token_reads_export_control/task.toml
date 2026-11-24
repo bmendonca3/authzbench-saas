@@ -29,12 +29,11 @@ environment_mode = "separate"
 network_mode = "no-network"
 
 [agent]
-timeout_sec = 120.0
-network_mode = "no-network"
-allowed_hosts = []
+timeout_sec = 600.0
+network_mode = "public"
 
 [environment]
-network_mode = "no-network"
+network_mode = "public"
 os = "linux"
 cpus = 1
 memory_mb = 2048

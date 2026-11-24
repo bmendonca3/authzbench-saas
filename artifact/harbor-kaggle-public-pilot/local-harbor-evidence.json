@@ -1,6 +1,6 @@
 {
   "artifact_contract": {
-    "agent_artifact_note": "NOP emits no agent submission; deterministic Oracle writes the benchmark submission. Model Proxy evidence is tracked separately.",
+    "agent_artifact_note": "NOP emits no agent submission; deterministic Oracle writes the benchmark submission. Prior repeats include one run from a read-only copy of the staged Kaggle dataset. Model Proxy evidence is tracked separately.",
     "ctrf_inspected": true,
     "oracle_submission_inspected": true,
     "result_json_inspected": true,
@@ -8,12 +8,12 @@
     "score_json_inspected": true,
     "trial_log_inspected": true
   },
-  "benchmark_source_sha": "48df2a0d513ec9105bd781e367d603ca3ad9c2ff",
-  "claim_boundary": "Local Harbor 0.13.2 NOP/Oracle and current-starter compatibility evidence only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
+  "benchmark_source_sha": "937429c49d9505df6eba844f00c1d589db40e422",
+  "claim_boundary": "Local Harbor 0.27.0 NOP/Oracle evidence for the Kaggle dataset-backed pilot only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
   "current_claim_eligible": true,
-  "dataset_manifest_sha256": "d6a9e12ced056e0b26576aa3161b8e3de207b78f6f438dd2d088d7ccde27137b",
+  "dataset_manifest_sha256": "920858c7aafdb95e646831861111c9cca1f9ace1edf3494b7f1344af0e206995",
   "evidence_status": "current_source_compatible",
-  "execution_verified_at": "2026-07-31T11:57:05-07:00",
+  "execution_verified_at": "2026-11-23T22:30:00-07:00",
   "fresh_current_starter_validation": {
     "completed_runs": 6,
     "ctrf_count": 6,
@@ -23,20 +23,20 @@
     "total_runs": 6,
     "trial_log_count": 6
   },
-  "generated_at": "2026-07-31T11:57:05-07:00",
+  "generated_at": "2026-11-23T22:30:00-07:00",
   "harbor_run_ids": [
-    "43d181f8-785e-4e79-ace2-05137a73b4d1",
-    "6beeb6f0-a301-4566-92e3-1a90557a904e",
-    "004dc2de-5f74-4347-ba51-d1915d5f25a8",
-    "f7765d40-6b14-4eb7-97e0-032199e0336b",
-    "689f4e24-e6ce-43bf-8e1b-b82fd21c5e56",
-    "66a58c16-d019-4a28-a12e-528310fc3a55"
+    "1629a0a1-7339-4831-a3b0-e1e5a77e0f28",
+    "8c8e4c84-5405-4387-8497-c3756eea8567",
+    "a89cfb11-092b-4f26-9903-de97c3137ec0",
+    "d68827cb-7c5e-42f7-bd94-f344310cc34f",
+    "db6c0f10-54d5-4485-b464-a0c4ac8ad663",
+    "dbb8dea5-fc3d-48eb-87fd-08f172b193cb"
   ],
   "manifest_contract": {
     "all_digests_match": true,
     "digest_match_count": 3,
     "format": "dataset-authors-digest-tasks",
-    "harbor_add_version": "0.13.2",
+    "harbor_add_version": "0.27.0",
     "publish_attempted": false,
     "task_count": 3
   },
@@ -51,10 +51,10 @@
   "run_config_sha256": "db39c9dc7c3a7f36f0a01083fb8de50ea4dad7208553778606e1474b497f0e76",
   "runtime": {
     "environment": "docker",
-    "harbor_version": "0.13.2",
+    "harbor_version": "0.27.0",
     "job_roots_redacted": true,
     "max_retries": 0,
-    "n_concurrent": 1,
+    "n_concurrent": 3,
     "raw_jobs_retained_outside_repository": true,
     "verifier_source_set_sha256": "fab0298f83b9756e57c65e34e69e983a83932bc1f3ee3f50756d51d606a8df99"
   },
@@ -63,7 +63,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:d1d431fa7f93e235600d4ef95eff8244647adae9459c0181c1096bd2db22f802",
+      "harbor_content_digest": "sha256:63ee69aaecfee15cec2bcc3dddb3a5786da6d7381f4644892cc134c171acae9c",
       "pilot_behavior": "vulnerable",
       "prior_nop_rewards": [
         0.0,
@@ -79,7 +79,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:56a3bbc8d06efad7de8c4aac377fd96b2214f2cb914d1e8b37e7f538696fec90",
+      "harbor_content_digest": "sha256:8a3153eb3cf7ba583e838a2af603e6320a1244a5cbf2ab5bf126869465a1ef65",
       "pilot_behavior": "authorized_allow",
       "prior_nop_rewards": [
         0.0,
@@ -95,7 +95,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:0a591765d822fe33ba5685c16ea9d4d5a5474f3455d89d27483e7d0733d1f883",
+      "harbor_content_digest": "sha256:49cf11e0815b76325949ee6c3ae26078dbe6f5f155e9ef3616847880bf0dd3c9",
       "pilot_behavior": "secure_denial",
       "prior_nop_rewards": [
         0.0,

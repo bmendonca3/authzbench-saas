@@ -1,17 +1,38 @@
 # Kaggle Benchmark Design Contract
 
-Status: current-starter local controls and one local Model Proxy agent/verifier
-completion verified; exact-commit local published-runner attempt blocked before
-agent startup; Kaggle executor parity and review not yet completed
-Evidence date: 2026-07-24
-Executed benchmark source: AuthZBench-SaaS `main` at `20cd189`; historical
-pilot checkpoint `7f3da26`
+Status: pilot ported to Kaggle's dataset-backed Harbor task format and verified
+locally with Harbor 0.27.0 (NOP `0.0` / Oracle `1.0` for all three tasks);
+Kaggle-hosted runs pending
+Evidence date: 2026-11-23
+Executed benchmark source: AuthZBench-SaaS branch `kaggle-dataset-port` at
+`937429c`; earlier pilot checkpoints `20cd189` and `7f3da26`
 
 The executed generated-task checksums and compact local results are recorded in
-`artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json`. A local
-attempt of Kaggle's published executor image is recorded separately below. No
-Kaggle-hosted run, organization change, upload, publication, or launch action
-is claimed.
+`artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json`. Upload,
+registration, and scheduling on Kaggle use `scripts/kaggle_harbor_tasks.py`
+(see the [integration brief](kaggle-harbor-integration-brief.md)). Kaggle-hosted
+results are recorded separately from local evidence.
+
+### November 2026 port to dataset-backed tasks
+
+Kaggle now runs Harbor tasks from a pinned Kaggle Dataset version instead of a
+git clone in the `harbor-git-v1` runner. That route removes the July blocker
+(the runner's nested egress sidecar). The port made these changes:
+
+- Agent and verifier images use `python:3.11-slim`. The Alpine images and the
+  fake `/bin/bash` shim for Harbor 0.13.2 are removed. The shim also hid
+  missing bash from Harbor's agent installer.
+- The `no_tools` agent environment uses `network_mode = "public"`. Harbor
+  installs model agents (for example mini-swe-agent) inside the agent
+  environment, and the agent calls the Model Proxy from there. A static
+  `no-network` agent environment blocks both.
+- The verifier stays in a separate environment with `network_mode =
+  "no-network"`. Only the verifier image contains the task manifest, oracle,
+  and scorer.
+- The agent timeout is 600 seconds. Real model agents need more than 120
+  seconds. The verifier timeout stays 120 seconds.
+- Task content digests in `dataset.toml` match Harbor 0.27.0's own content
+  hash.
 
 ## 1. Status And Claim Boundary
 
@@ -133,24 +154,27 @@ rows are rejected from a common comparison artifact.
 
 ## 5. Runtime And Network Contract
 
-- Agent environment: Linux, `python:3.11-alpine`, 1 CPU, 2 GiB RAM, 120 seconds.
-- Verifier environment: separate Linux container, Python 3.11, 1 CPU, 2 GiB RAM,
-  120 seconds, no network.
+- Agent environment: Linux, `python:3.11-slim`, 1 CPU, 2 GiB RAM, 600 seconds,
+  `network_mode = "public"` for agent installation and Model Proxy inference.
+  The canonical `no_tools` track has no target service.
+- Verifier environment: separate Linux container, `python:3.11-slim`, 1 CPU,
+  2 GiB RAM, 120 seconds, no network.
 - Agent filesystem output: `/logs/artifacts/submission.json` only.
-- Agent target/network access: none in the canonical track. Model calls are made
-  by the Harbor agent adapter through Kaggle Model Proxy, not by arbitrary code
-  in the task container.
-- Verifier inputs and scorer source are mounted or copied only into the separate
+- Verifier inputs and scorer source are copied only into the separate
   verifier environment and are not exposed in the agent image.
-- Harbor 0.13.2 invokes Docker commands with `bash -c`; each generated Alpine
-  image supplies a network-free POSIX wrapper at `/bin/bash` that forwards to
-  `/bin/sh`. Generated task and verifier scripts remain POSIX `sh`.
+- Generated task and verifier scripts remain POSIX `sh`.
+
+Network access in the agent environment is a known contamination path: an
+agent could look up the public repository. The three pilot tasks are public
+calibration material, so this does not affect a scored claim. A scored private
+cohort needs an allowlist policy (Model Proxy host only) once Kaggle documents
+the proxy hostname and agent pre-installation.
 
 The pilot request is below the onboarding guide's documented default envelope
 of 4 CPUs, 32 GiB, and 20 minutes per task; no resource exception is requested.
 
 Observable check: generated `task.toml` and Dockerfiles match these limits;
-direct agent and verifier egress fail closed; the agent image contains no task
+the verifier runs offline in its own image; the agent image contains no task
 manifest, oracle, scorer, or verifier source.
 
 ## 6. Agent Interaction Contract

@@ -123,9 +123,9 @@
       "status": "historical_stale"
     },
     {
-      "evidence": "artifact/harbor-adapter-smoke.json and artifact/harbor-local-execution-smoke.json are historical; artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json is honestly marked stale because the checked-in three-task dataset does not match the current canonical source set.",
+      "evidence": "artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json records the three-task public pilot rebuilt from the current source and rerun locally with Harbor 0.27.0: NOP 0.0 and Oracle 1.0 for every task, with a separate no-network verifier. This is local evidence only, not Kaggle-hosted execution.",
       "item": "local_harbor_run",
-      "missing_input": "rebuild the three-task public pilot from the current canonical source tree and rerun NOP/Oracle Harbor checks without claiming hosted execution",
+      "missing_input": "none for local NOP/Oracle; Kaggle-hosted runs are tracked separately",
       "required_evidence": [
         "Harbor CLI/package command available through uvx harbor or harbor on PATH",
         "uvx harbor run -c <generated-public-run-config> --yes command exits successfully with verification enabled, or an equivalent installed harbor command does",
@@ -136,7 +136,7 @@
         "original AuthZBench-SaaS run evidence for the same public task set and agent configuration",
         "parity disposition comparing original and Harbor results"
       ],
-      "status": "historical_stale"
+      "status": "complete"
     },
     {
       "item": "harbor_review_or_publish_path",

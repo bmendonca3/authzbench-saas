@@ -1,9 +1,6 @@
 # Public-safe placeholder verifier environment for Harbor.
 # This file is not Harbor verifier/scorer parity evidence.
-FROM python:3.11-alpine
-# Harbor 0.13.2 wraps Docker exec commands with `bash -c`; the
-# generated scripts remain POSIX sh, so forward that wrapper to sh.
-RUN printf '#!/bin/sh\nexec /bin/sh "$@"\n' > /bin/bash && chmod +x /bin/bash
+FROM python:3.11-slim
 WORKDIR /workspace
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/tests

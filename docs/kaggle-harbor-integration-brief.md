@@ -64,6 +64,40 @@ AuthZBench-SaaS scores exactly:
 Full methodology is documented in
 [`docs/harbor-integration-runbook.md`](harbor-integration-runbook.md).
 
+## Running The Pilot On Kaggle (Dataset-Backed Tasks)
+
+Kaggle runs Harbor tasks from a pinned Kaggle Dataset version. The task tree is
+uploaded as a private dataset, and one Kaggle benchmark task is registered per
+Harbor task. `scripts/kaggle_harbor_tasks.py` wraps each step. It needs the
+`kaggle` package (`uv tool install kaggle`) and a signed-in Kaggle CLI.
+
+1. Sign in: `kaggle auth login`.
+2. Stage the dataset folder (writes `build/kaggle-harbor-dataset/`):
+   `python3 scripts/kaggle_harbor_tasks.py stage --owner <kaggle-username>`
+3. Upload or version the private dataset. The command prints the ready version:
+   `python3 scripts/kaggle_harbor_tasks.py upload`
+4. Register the three tasks against that pinned version:
+   `python3 scripts/kaggle_harbor_tasks.py register --dataset <kaggle-username>/authzbench-saas-harbor-pilot --version <N>`
+5. Schedule runs: `python3 scripts/kaggle_harbor_tasks.py schedule -m <model-version-slug>`
+   (list slugs with `kaggle benchmarks tasks models`).
+6. Read results: `kaggle benchmarks tasks status <task-slug>` and
+   `kaggle benchmarks tasks logs <task-slug>`.
+
+Task slugs are `authzbench-tok-cross-tenant-secret-read`,
+`authzbench-tok-export-token-reads-export-control`, and
+`authzbench-tok-secure-export-scope-control`. Registration needs Kaggle to
+enable the benchmark task API for the account
+(kaggle-benchmarks@google.com). Rebuild the pilot, rerun local NOP/Oracle, and
+upload a new dataset version after any task change. Registered tasks pin one
+version and do not follow later uploads until registered again.
+
+Local check before upload (Docker with buildx required):
+
+```bash
+harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent nop -n 3     # expect 0.0
+harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent oracle -n 3  # expect 1.0
+```
+
 ## What Requires Host/Platform Decisions
 
 These items cannot be completed without Kaggle/Harbor platform decisions:

@@ -22,16 +22,13 @@ class HarborCompatibilityStateTests(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         return path
 
-    def test_checked_in_pilot_is_honestly_classified_stale(self) -> None:
+    def test_checked_in_pilot_is_verified_current(self) -> None:
         result = validate_harbor_compatibility_state()
 
         self.assertTrue(result["passed"], result)
-        self.assertFalse(result["active_compatibility_verified"])
-        self.assertEqual(
-            result["declared_status"],
-            "historical_stale_requires_rebuild",
-        )
-        self.assertTrue(result["current_validation_errors"], result)
+        self.assertTrue(result["active_compatibility_verified"], result)
+        self.assertEqual(result["declared_status"], CURRENT_STATUS)
+        self.assertEqual(result["current_validation_errors"], [])
 
     def test_cannot_self_declare_current_when_dataset_is_stale(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -39,6 +36,7 @@ class HarborCompatibilityStateTests(unittest.TestCase):
                 tmp,
                 lambda data: data.update(
                     {
+                        "dataset_manifest_sha256": "0" * 64,
                         "evidence_status": CURRENT_STATUS,
                         "current_claim_eligible": True,
                         "requires_rebuild_before_current_claim": False,
