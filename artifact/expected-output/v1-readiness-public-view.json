@@ -45,8 +45,8 @@
         "harbor_cli_found=False",
         "generated_skeleton_validated=True",
         "harbor_execution_verified=False",
-        "active_compatibility_verified=False",
-        "compatibility_evidence_status=historical_stale_requires_rebuild",
+        "active_compatibility_verified=True",
+        "compatibility_evidence_status=current_source_compatible",
         "local_execution_smoke_valid=True",
         "historical_scoped_parity_verified=True",
         "scoped_parity_verified=False",
@@ -128,7 +128,7 @@
       "passed": false,
       "unmet": [
         "live upstream review and infrastructure gates must pass",
-        "release-affecting files changed after benchmark_source_sha: .cline/hooks/PreToolUse.py, .cline/qwen-runtime-pin.json, .gitattributes, AGENTS.md, apps/api_tokens/app.py, apps/audit_settings/app.py, apps/billing/app.py, apps/file_sharing/app.py, apps/project_mgmt/app.py, apps/request_logging.py"
+        "release-affecting files changed after benchmark_source_sha: .gitattributes, AGENTS.md, CITATION.cff, apps/api_tokens/app.py, apps/audit_settings/app.py, apps/billing/app.py, apps/file_sharing/app.py, apps/project_mgmt/app.py, apps/request_logging.py, apps/support/app.py"
       ]
     },
     {
