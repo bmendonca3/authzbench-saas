@@ -68,7 +68,7 @@ def main():
     files = []
     for f in all_files:
         rel = str(f.relative_to(ROOT))
-        if rel.startswith("docs/reviews/") or rel.startswith("docs/checkpoints/"):
+        if rel.startswith("docs/reviews/"):
             continue
         files.append(f)
 

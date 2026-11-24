@@ -15,7 +15,7 @@ release tag scoped to the internal/public-view definition: the
 public-view readiness fixture is checked with `--allow-incomplete` and
 may report `v1_ready: false` under honest post-cleanup evidence (for
 example, release-affecting docs changed after the pinned
-`benchmark_source_sha`); this is not a claim of external validation.
+`benchmark_source_sha`). This is not a claim of external validation.
 v2 external validation (independent AppSec, evals, agent-tooling review,
 SaaS-provider scenario validation, hosted leaderboard operation,
 platform review, and third-party submissions) remains deferred. See
@@ -32,7 +32,7 @@ quoting any readiness number.
   `hosted_leaderboard_operation_claimed: false` explicitly.
 - Not Harbor-accepted, Kaggle-accepted, or platform-accepted.
 - Not externally validated. External review (AppSec, evals, agent
-  tooling) is v2 work; the v1 release is a credible v1 internal
+  tooling) is v2 work. The v1 release is a credible v1 internal
   benchmark and a credible community-benchmark candidate.
 - Not a measure of broad cyber capability. It measures SaaS
   authorization proof quality on synthetic targets.
@@ -63,7 +63,7 @@ python3 scripts/validate_public.py --include-scripted-baseline
 ```
 
 Python 3.11 or newer is required. `requirements.lock` records that the public
-runtime has no third-party dependencies; it is not a pip requirements file.
+runtime has no third-party dependencies. It is not a pip requirements file.
 
 The runner executes, in order:
 
@@ -71,7 +71,7 @@ The runner executes, in order:
    --expected-output artifact/expected-output/v1-readiness-public-view.json`
    (the fixture-matching public-view check; `--allow-incomplete` returns
    0 when the rendered output matches the expected fixture even if
-   `v1_ready` is false — this is not a claim of external validation).
+   `v1_ready` is false: this is not a claim of external validation).
 2. `scripts/validate_baseline_registry.py`.
 3. `scripts/validate_task_quality_gate.py`.
 4. `scripts/check_claim_boundary.py` (CI-fails on the 25 forbidden
@@ -91,7 +91,7 @@ python3 scripts/validate_v1_readiness.py --allow-incomplete --public-view --expe
 git diff check, the full public validation, and the host review bundle
 build. All three commands should exit 0 from a clean clone.
 
-Container smoke (`--include-container-smoke`) requires Docker; see
+Container smoke (`--include-container-smoke`) requires Docker. See
 `docker-compose.yml` for the per-app base URLs.
 
 ## 4. How to inspect one vulnerable task
@@ -203,17 +203,17 @@ marks them stale for current comparisons).
 Private holdouts live under `tasks_private/`. The public-safe summary
 artifacts are:
 
-- `artifact/private-holdout-active-public-summary.json` — count and
+- `artifact/private-holdout-active-public-summary.json`: count and
   fingerprint of the active private pack.
-- `artifact/private-holdout-shadow-public-summary.json` — count and
+- `artifact/private-holdout-shadow-public-summary.json`: count and
   fingerprint of the shadow private pack used for rotation rehearsal.
-- `artifact/private-holdout-rotation-metadata.template.json` — schema
+- `artifact/private-holdout-rotation-metadata.template.json`: schema
   for the active/shadow/retired pack metadata.
 
-These summaries expose the count and fingerprint only; per-task private
+These summaries expose the count and fingerprint only. Per-task private
 manifests and raw per-request transcripts are not in the public repo.
 The maintainer-operated private execution path is described in
-[`docs/private-holdout-operation-blocker.json`](../artifact/private-holdout-operation-blocker.json)
+[`artifact/private-holdout-operation-blocker.json`](../artifact/private-holdout-operation-blocker.json)
 and the lifecycle policy in
 [`docs/private-holdout-lifecycle.md`](private-holdout-lifecycle.md).
 
@@ -242,7 +242,7 @@ outside an explicit "not claimed" context.
 1. The target apps are synthetic. Real-SaaS provider validation is v2.
 2. The public split is inspectable and supports local row eligibility and leaderboard-candidate rows with public-safe metadata only, not hosted leaderboard operation.
 3. Private holdouts are maintainer-controlled, not platform-governed.
-4. Baselines must be current to support comparisons; n=2 repeated
+4. Baselines must be current to support comparisons. N=2 repeated
    95% CIs are a coarse ordering signal, not a hard bound.
 5. External AppSec / SaaS-provider validation is deferred to v2.
 6. The benchmark measures SaaS authorization proof quality, not

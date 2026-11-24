@@ -419,8 +419,7 @@ def _validate_current_capability_contract(
         )
 
 # Required provenance fields on every "current" entry. These were
-# introduced after the v1.0-internal release per
-# docs/goal-external-validation-coverage.md objective 1, and are
+# introduced after the v1.0-internal release and are
 # enforced as a hard CI gate for entries that claim current
 # public-split or current public harness-check suitability. Stale
 # and legacy-snapshot entries are explicitly allowed to use the

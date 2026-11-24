@@ -279,8 +279,7 @@ class ManifestValidationTests(unittest.TestCase):
 
 
     def test_every_public_task_has_objective_oracle_boundary_and_controls(self) -> None:
-        """Hard pytest gate for the goal-external-validation-coverage.md
-        objective-2 mandatory-field set. Every public task must carry:
+        """Every public task must carry the mandatory fields:
 
           * objective (string)
           * oracle.status (integer)

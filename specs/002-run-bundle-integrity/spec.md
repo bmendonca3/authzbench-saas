@@ -1,7 +1,6 @@
 # Run-Bundle Integrity Specification
 
 Status: active implementation specification
-Classification: full Spec Kit workflow
 
 ## Purpose
 
@@ -10,19 +9,19 @@ content-addressed and independently recheckable before any result is promoted.
 
 ## User Scenarios
 
-### US-001 — Maintainer freezes a completed run
+### US-001: Maintainer freezes a completed run
 
 After the evaluator and outer wrapper finish, the maintainer builds one
 deterministic manifest that inventories every retained regular file without
 copying file contents into the manifest.
 
-### US-002 — Reviewer detects custody drift
+### US-002: Reviewer detects custody drift
 
 A reviewer validates the manifest later and receives a fail-closed result if a
 file changed, disappeared, appeared, became a symlink, or no longer satisfies
 the declared evidence requirements.
 
-### US-003 — Promotion remains honestly bounded
+### US-003: Promotion remains honestly bounded
 
 The runbook makes clear that the manifest proves local content consistency only;
 it does not prove model identity, external custody, benchmark eligibility,

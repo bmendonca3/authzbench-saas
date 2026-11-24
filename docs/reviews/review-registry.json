@@ -6,11 +6,7 @@
       "required_for_v0": true,
       "v0_ready": true,
       "summary_paths": [
-        "2026-06-05-goal-roadmap-panel-summary.md",
-        "2026-06-05-v0-roadmap-panel-summary.md",
-        "2026-06-05-goal-roadmap-refresh-panel-summary.md",
-        "2026-06-06-v0-release-wiring-panel-summary.md",
-        "2026-06-06-v0-report-panel-summary.md"
+        "v0-section-reviews.md"
       ],
       "notes": "Goal, roadmap, release criteria, and v0.0 technical-report framing have been reviewed and refreshed through the released v0.0 wording pass."
     },
@@ -19,13 +15,7 @@
       "required_for_v0": true,
       "v0_ready": true,
       "summary_paths": [
-        "2026-06-05-support-expansion-panel-summary.md",
-        "2026-06-05-file-sharing-panel-summary.md",
-        "2026-06-05-api-tokens-panel-summary.md",
-        "2026-06-05-audit-settings-panel-summary.md",
-        "2026-06-05-final-task-mix-panel-summary.md",
-        "2026-06-06-project-mgmt-multistep-task-wave-panel-summary.md",
-        "2026-06-06-task-quality-matrix-panel-summary.md",
+        "v0-section-reviews.md",
         "public-task-quality-evaluation.md"
       ],
       "notes": "Public app/task expansion, private holdout aggregate counts, the combined vulnerable/control mix, the first project-management multi-step workflow wave, the generated public task-quality matrix, and the consistency-corrected 60-task public quality evaluation (58 Good, 2 Weak, 0 Bad) have review coverage. The superseded 54/5/1 manual verdict pass is retained only as historical context inside public-task-quality-evaluation.md. The 54-task live HTTP tool-agent evidence is now stale after the 60-task expansion and remains tracked for audit only."
@@ -35,15 +25,7 @@
       "required_for_v0": true,
       "v0_ready": true,
       "summary_paths": [
-        "2026-06-05-v0-metrics-panel-summary.md",
-        "2026-06-05-bearer-replay-panel-summary.md",
-        "2026-06-05-request-logging-panel-summary.md",
-        "2026-06-05-runner-correlation-panel-summary.md",
-        "2026-06-05-docker-runtime-ci-panel-summary.md",
-        "2026-06-05-live-baseline-refresh-panel-summary.md",
-        "2026-06-05-private-live-tool-agent-panel-summary.md",
-        "2026-06-06-tool-agent-artifact-summary-panel-summary.md",
-        "2026-06-07-runner-finding-telemetry-review-summary.md"
+        "v0-section-reviews.md"
       ],
       "notes": "Scorer, runner, request-log correlation, live tool-agent execution proof on both public and private holdouts, tool-agent plan/probe artifact summary telemetry, and the distinction between scorer-derived and adapter-reported finding totals have complete review coverage. Public and protected paths also share the same false-positive versus false-report semantics. This section is v0-ready."
     },
@@ -52,34 +34,7 @@
       "required_for_v0": true,
       "v0_ready": true,
       "summary_paths": [
-        "2026-06-05-baseline-registry-panel-summary.md",
-        "2026-06-05-leaderboard-submission-panel-summary.md",
-        "2026-06-05-leaderboard-artifact-validation-panel-summary.md",
-        "2026-06-05-tool-agent-baseline-panel-summary.md",
-        "2026-06-05-qwen-current-baseline-panel-summary.md",
-        "2026-06-05-sonnet-current-baseline-panel-summary.md",
-        "2026-06-05-deepseek-current-baseline-panel-summary.md",
-        "2026-06-05-haiku-current-baseline-panel-summary.md",
-        "2026-06-05-opus-current-baseline-panel-summary.md",
-        "2026-06-05-kiro-live-tool-agent-panel-summary.md",
-        "2026-06-05-private-leaderboard-submission-panel-summary.md",
-        "2026-06-06-project-mgmt-multistep-task-wave-panel-summary.md",
-        "2026-06-06-qwen-current-public-46-panel-summary.md",
-        "2026-06-06-haiku-current-public-46-panel-summary.md",
-        "2026-06-06-benchmark-fingerprint-panel-summary.md",
-        "2026-06-06-tool-agent-current-public-46-panel-summary.md",
-        "2026-06-06-chart-assets-panel-summary.md",
-        "2026-06-06-tool-agent-repeat-panel-summary.md",
-        "2026-06-06-sonnet-current-public-46-panel-summary.md",
-        "2026-06-06-glm-current-public-46-panel-summary.md",
-        "2026-06-06-leaderboard-schema-v1-panel-summary.md",
-        "2026-06-06-v0-report-panel-summary.md",
-        "2026-06-07-current-qwen-54-evidence-review-summary.md",
-        "2026-06-07-current-haiku-54-evidence-review-summary.md",
-        "2026-06-07-current-sonnet-54-evidence-review-summary.md",
-        "2026-06-08-current-glm-54-evidence-review-summary.md",
-        "2026-06-08-current-opus-54-evidence-review-summary.md",
-        "2026-06-08-current-tool-agent-54-evidence-review-summary.md"
+        "v0-section-reviews.md"
       ],
       "notes": "Review coverage for registry, leaderboard validators, frozen v0.0 46-task public model summaries, the repeated frozen v0.0 46-task public tool-agent baseline, chart readability, and benchmark fingerprint comparability is complete. The stale 54-task split has internally reviewed repeated no-tools Qwen, Claude Haiku 4.5, Claude Sonnet 4.6, GLM-5, and Claude Opus 4.6 families, plus repeated public live HTTP Claude Sonnet 4.6 tool-agent evidence with 54/54 target-request correlation. Qwen and GLM retain explicit task-level adapter or runner failure diagnostics; Haiku, Sonnet, Opus, and the current live tool-agent pair have complete zero-failure artifacts for their expected artifact classes. The historical 49-task split has five repeated no-tools model families plus one repeated live HTTP tool-agent family with full target-request correlation; those rows are stale for the current 60-task split. This supports Level 1/v0 baseline credibility and limited stale 54-task public diagnostics, not stable current cross-model comparison, hosted leaderboard readiness, v1-scale community status, or private-holdout model ranking claims."
     },
@@ -87,16 +42,7 @@
       "id": "holdout_contamination_anti_gaming",
       "required_for_v0": true,
       "summary_paths": [
-        "2026-06-05-holdout-rehearsal-panel-summary.md",
-        "2026-06-05-holdout-anti-gaming-panel-summary.md",
-        "2026-06-05-route-alias-decoy-panel-summary.md",
-        "2026-06-05-private-holdout-summary-panel-summary.md",
-        "2026-06-05-protected-private-execution-panel-summary.md",
-        "2026-06-05-private-live-tool-agent-panel-summary.md",
-        "2026-06-05-final-holdout-anti-gaming-release-summary.md",
-        "2026-06-06-leaderboard-schema-v1-panel-summary.md",
-        "2026-06-06-host-isolated-private-evidence-panel-summary.md",
-        "2026-06-06-host-isolated-private-tool-agent-panel-summary.md"
+        "v0-section-reviews.md"
       ],
       "v0_ready": true,
       "notes": "Holdout workflow, anti-gaming checks, redacted private-pack evidence, route/decoy variant counts, and private execution have review coverage. The newer private no-tools row is source-backed and release-candidate eligible because its benchmark fingerprint provenance is runner-emitted; the older reconstructed historical row remains non-eligible. One host-isolated private tool-agent run adds count-level target-request correlation; it is execution-availability evidence, not a repeated or eligible tool-agent leaderboard row."
@@ -106,14 +52,7 @@
       "required_for_v0": true,
       "v0_ready": true,
       "summary_paths": [
-        "2026-06-05-ci-validation-panel-summary.md",
-        "2026-06-05-v0-release-gate-audit-panel-summary.md",
-        "2026-06-05-final-release-readiness-panel-summary.md",
-        "2026-06-06-host-isolated-private-evidence-panel-summary.md",
-        "2026-06-06-host-isolated-private-tool-agent-panel-summary.md",
-        "2026-06-06-final-v0-gate-promotion-summary.md",
-        "2026-06-06-v0-release-wiring-panel-summary.md",
-        "2026-06-06-v0-report-panel-summary.md"
+        "v0-section-reviews.md"
       ],
       "notes": "CI, privacy scan, baseline gates, local private-holdout gates, protected no-tools evidence, and one private tool-agent run with count-level target correlation are verified. The release-wiring and report-review passes refreshed README, roadmap, release notes, launch-report, release-evidence wording, and technical-report framing for released v0.0. Hosted leaderboard and v1/community claims remain future work."
     }

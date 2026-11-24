@@ -27,8 +27,6 @@
 - `authzbench/protocol_contracts.py`
 - `scripts/audit_evidence_contracts.py`
 - `tests/test_protocol_contracts.py`
-- `docs/blinded-control-evidence-v2-migration.md`
-- `specs/003-blinded-control-evidence-v2/*`
 
 ## Verification
 

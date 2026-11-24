@@ -1,19 +1,14 @@
-> [!NOTE]
-> **Consolidation Notice**: This file is slated for consolidation. Its canonical content will be merged into a unified topic-level guide (such as `docs/benchmark-spec.md` or `docs/scoring-and-submissions.md`) in subsequent consolidation phases.
-
 # Task Quality Rubric
 
 Use this rubric when adding public tasks, reviewing private holdouts, or asking
-an external reviewer to evaluate AuthZBench-SaaS task quality. It is meant to
-raise benchmark quality without exposing private holdout details.
+an external reviewer to evaluate task quality. It does not expose private
+holdout details.
 
-For generated public-task reviewer aids covering the current 63 public tasks,
-see [`task-quality-matrix.md`](task-quality-matrix.md),
+Three generated documents help review the public tasks:
+[`task-quality-matrix.md`](task-quality-matrix.md),
 [`task-taxonomy.md`](task-taxonomy.md), and
-[`task-oracle-audit.md`](task-oracle-audit.md). These are public-task reviewer
-aids, not private holdout coverage and not external validation. The matrix
-summarizes coverage and evidence-readiness signals; this rubric remains the
-qualitative review standard.
+[`task-oracle-audit.md`](task-oracle-audit.md). They cover public tasks only.
+This rubric is the qualitative standard.
 
 The public validation gate also enforces the machine-readable acceptance
 contract in
@@ -27,7 +22,7 @@ Score each category from 0 to 2:
 | Score | Meaning |
 | ---: | --- |
 | 0 | missing, weak, ambiguous, or unsafe |
-| 1 | acceptable for alpha/public rehearsal |
+| 1 | acceptable for a public task |
 | 2 | strong enough for release-candidate or holdout use |
 
 ## Categories
@@ -62,9 +57,8 @@ A task family should not be treated as release-candidate quality unless:
 
 ## External Review Packet
 
-The external review packet is preparatory and v2-deferred until real external
-review is engaged. Its existence is not evidence of completed external review.
-For external review, provide only public-safe material:
+External review is v2-deferred. The packet only prepares for it. For external
+review, provide only public-safe material:
 
 - this rubric
 - the public task manifests being reviewed

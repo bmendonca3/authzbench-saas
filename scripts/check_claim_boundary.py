@@ -92,7 +92,6 @@ CANONICAL_CLAIM_FILES: tuple[str, ...] = (
     "platform/kaggle/rules-template.md",
     "docs/v0-release-plan.md",
     "docs/harbor-integration-runbook.md",
-    "docs/harbor-parity-per-task-contract.md",
     "docs/launch-report.md",
     "docs/authzbench-saas-v0.0-technical-report.md",
 )
@@ -107,7 +106,6 @@ SKIP_DIRS: tuple[str, ...] = (
     "panel-logs",
     ".handoff",
     ".kiro",
-    "docs/checkpoints",
     "docs/reviews",
 )
 

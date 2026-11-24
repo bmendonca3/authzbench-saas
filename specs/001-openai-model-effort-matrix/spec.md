@@ -1,6 +1,5 @@
 # Feature Specification: OpenAI Model-Effort Benchmark Matrix
 
-**Feature Branch**: `improve/evidence-backed-hardening`
 **Created**: 2026-07-12
 **Status**: In progress
 **Input**: Test every compatible authenticated OpenAI/Codex model at each supported non-delegating reasoning effort under the same AuthZBench-SaaS public protocol.
@@ -108,4 +107,3 @@ A reviewer can reproduce why a configuration was admitted, excluded, completed, 
 - The authenticated Codex CLI is the authorized execution surface; an API key is not assumed.
 - The public 63-task split is diagnostic evidence and does not replace private holdout evaluation.
 - Hosted workspace credits are an external dependency and may remain unavailable after local implementation is complete.
-- Spec Kit CLI initialization is not required to use these feature artifacts; the local CLI is currently unavailable.

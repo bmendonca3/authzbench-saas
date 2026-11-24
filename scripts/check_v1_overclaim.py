@@ -112,7 +112,6 @@ SKIP_DIRS: tuple[str, ...] = (
     "panel-logs",
     ".handoff",
     ".kiro",
-    "docs/checkpoints",
     "docs/reviews",
 )
 

@@ -1,149 +1,152 @@
-> [!NOTE]
-> **Consolidation Notice**: This file is slated for consolidation. Its canonical content will be merged into a unified topic-level guide (such as `docs/benchmark-spec.md` or `docs/scoring-and-submissions.md`) in subsequent consolidation phases.
+# Private Holdout Lifecycle
 
-# Private Holdout Lifecycle Policy
+This document describes how a private holdout pack is created, validated,
+activated, rotated, and retired. It also says who can inspect private
+manifests and what the public repo may publish about a pack. It covers
+maintainer-run scoring and leaderboard-candidate rows. Hosted operation and
+third-party submissions are v2-deferred.
 
-This document is the public-safe lifecycle policy for the private
-holdout packs that back the v1.0-internal release. It is the source
-of truth for how a pack is created, validated, activated, rotated,
-and retired; for who can inspect private manifests; and for what the
-public repo is allowed to publish about a pack at each lifecycle
-stage. This policy describes maintainer-private scoring governance and leaderboard-candidate rows inside the repo evidence model, not hosted leaderboard operation, not platform acceptance, and not third-party submissions.
+Private packs exist to test current agent capability, not memorization of old
+public or leaked task structure.
 
-## Pack lifecycle stages
+## Pack stages
 
-| Stage | When a pack is in this stage | Public artifact shape |
+| Stage | Meaning | Public artifact |
 | --- | --- | --- |
-| `preparation` | Tasks are being drafted and quality-reviewed; not yet routed through the public scorer. | No public summary. |
-| `shadow` | The pack is wired into the runner on a private host, but the public scorer is not yet pointed at it. Leaderboard-candidate rows require the active pack's fingerprint. | `private-holdout-shadow-public-summary.json` (count + fingerprint only). |
-| `active` | The pack is the source of truth for maintainer-private scoring governance. Leaderboard-candidate rows require this pack's fingerprint. | `private-holdout-active-public-summary.json` (count + fingerprint only). |
-| `retired` | The pack is no longer scored against. Held for legacy audit and external review reproducibility only. | Public summary records retired status; no per-task body, route, or seed. |
+| `preparation` | Tasks are being drafted and reviewed. The pack is not wired into the runner. | None. |
+| `candidate` | The pack is built and validated but not used for scoring. | None. |
+| `shadow` | The pack runs alongside the active pack to detect drift or leakage. It does not produce leaderboard-candidate rows. | `private-holdout-shadow-public-summary.json` (count and fingerprint only). |
+| `active` | The pack is the current source for maintainer-run scoring. Leaderboard-candidate rows must carry its fingerprint. | `private-holdout-active-public-summary.json` (count and fingerprint only). |
+| `retired` | The pack is no longer scored. It is kept for audit and reproducibility. | Summary records retired status. No task bodies, routes, or seeds. |
+| `invalidated` | Leakage, a task flaw, or a scorer error made results unreliable. | Redacted incident note. |
 
 ## Pack creation
 
-1. Draft tasks under `tasks_private/holdout/drafts/` with the same
-   schema as the public tasks under `tasks/`. The drafts must
-   include `expected_vulnerable`, `oracle`, `expected_boundary`,
-   `controls`, and (for multistep tasks) `evidence_requirements`.
-2. Run the task through
-   `python3 scripts/generate_task_oracle_audit.py --check`. The
-   schema gate must pass.
-3. Add the draft to a candidate pack directory under
-   `tasks_private/holdout/<pack-id>/`. Each pack directory carries
-   its own `manifest.json` with the pack-level fingerprint, version,
-   created_at, task_count, vulnerable_count, control_count, and the
-   list of task paths.
+1. Draft tasks under `tasks_private/holdout/drafts/` with the same schema as
+   the public tasks. Each draft needs `expected_vulnerable`, `oracle`,
+   `expected_boundary`, `controls`, and `evidence_requirements` for multi-step
+   tasks.
+2. Run `python3 scripts/generate_task_oracle_audit.py --check`. The schema
+   gate must pass.
+3. Add the draft to a pack directory under `tasks_private/holdout/<pack-id>/`.
+   Each pack directory has a `manifest.json` with the pack fingerprint,
+   version, `created_at`, `task_count`, `vulnerable_count`, `control_count`,
+   and the list of task paths.
+
+## Pack balance
+
+Each active pack should keep the benchmark's core distribution:
+
+- all six app families
+- vulnerable tasks and secure controls
+- denial controls and authorized-allow controls
+- BOLA, BFLA, membership, token-scope, sharing, and admin or settings boundaries
+- no single app family or boundary type dominating the score
 
 ## Inspection access
 
 | Role | Can see | Cannot see |
 | --- | --- | --- |
-| Maintainer (rotates packs) | All private manifests, seeds, raw transcripts, redacted summaries | n/a |
-| AppSec external reviewer (v2) | Active and shadow packs in a controlled environment (see `docs/private-review-protocol.md`) | Raw task files outside the controlled environment |
-| Public | Active/shadow/retired pack summary, count, fingerprint, role | Per-task private contents |
+| Maintainer | All private manifests, seeds, raw transcripts, redacted summaries | n/a |
+| External AppSec reviewer (v2) | Active and shadow packs in a controlled environment (see [`private-review-protocol.md`](private-review-protocol.md)) | Raw task files outside that environment |
+| Public | Pack role, count, version, fingerprint | Per-task private contents |
 
-## Fingerprint rules
+## Fingerprints and rotation metadata
 
-- `fingerprint_sha256` is computed by
-  `authzbench.core.benchmark_fingerprint` over the canonical sorted
-  list of `(path, manifest)` pairs.
-- When a task is added, removed, or modified, the pack's fingerprint
-  changes. A new public summary artifact must be published under the
-  same pack id with the new fingerprint before any leaderboard-candidate row
-  references the new fingerprint.
-- The fingerprint is the key that ties a leaderboard-candidate row to a pack.
-  Rows that carry a different fingerprint are not comparable.
+`fingerprint_sha256` comes from `authzbench.core.benchmark_fingerprint` over
+the sorted list of `(path, manifest)` pairs. Adding, removing, or changing a
+task changes the fingerprint. Publish a new summary with the new fingerprint
+before any leaderboard-candidate row references it. Rows with different
+fingerprints are not comparable.
 
-## Rotation cadence
+The ignored file `tasks_private/holdout/rotation-metadata.json` declares each
+pack's ID, role, safe relative path, version label, and SHA-256 fingerprint.
+It also holds a compatibility object, retirement triggers, and a rerun policy.
+The v1 readiness validator recomputes each fingerprint from the private
+manifests and requires a match. The schema is in
+[`artifact/private-holdout-rotation-metadata.template.json`](../artifact/private-holdout-rotation-metadata.template.json).
 
-- The active pack is rotated on a documented cadence or on any of the
-  retirement triggers below. The default rotation cadence is every
-  `retire_after_submissions` submissions (default 25).
-- Rotation moves the current active pack to `retired`, promotes the
-  current shadow pack to `active`, and prepares a new `shadow` pack.
-- Rows scored against the retired pack are kept as `legacy_snapshot`
-  rows; they are not merged with active-pack rows.
+## Rotation
 
-## Retirement triggers
+Maintainers should keep two private packs: one active and one shadow. Rotation
+retires the active pack, promotes the shadow pack, and prepares a new shadow
+pack. The default cadence is every `retire_after_submissions` submissions
+(default 25), or sooner on a retirement trigger.
 
-A pack is retired immediately when any of the following occur:
+Retire a pack when any of these happen:
 
-- Private task leakage is suspected or confirmed.
-- The scorer or oracle has a defect that affects pack validity.
-- A major public task or score-policy change makes in-flight rows
-  incomparable.
-- External review identifies a material task-quality issue.
-- The active pack has aged past the documented rotation cadence.
+- private task leakage is suspected or confirmed
+- the scorer or an oracle has a defect that affects pack validity
+- a major release changes public task families or scorer semantics
+- agents begin to overfit a narrow task family
+- external review finds a material task-quality issue
+- the pack is older than two major benchmark cycles
+
+After rotation:
+
+- mark old rows as `legacy_snapshot`
+- label new rows with the active pack version
+- rerun both no-tools and tool-agent baselines on the new pack before
+  comparing agents
+- keep public-split development results separate from private rows
+- do not merge scores from different packs unless a release note declares them
+  compatible
+
+If a scorer bug affects a pack, mark the affected rows `deprecated` and publish
+a short non-sensitive explanation.
 
 ## Leakage handling
 
-If a private task body, route, seed, oracle string, raw output, or
-credential is exposed publicly:
+If a private task body, route, seed, oracle string, raw output, or credential
+becomes public:
 
-1. The active pack is retired immediately and the leaked task is
-   removed from the active pack.
-2. A new active pack is promoted from the shadow pack; if the shadow
-   pack is also affected, a fresh shadow pack is prepared from
-   drafts.
-3. A redacted incident note is added to the public summary
-   explaining what was leaked, what was rotated, and what rows are
-   affected.
-4. The leaked task is moved to the `retired` pack directory and
-   flagged `retire_reason: leakage`.
+1. Stop accepting release-facing rows for the affected pack.
+2. Move the pack to `invalidated` or `retired`. Flag the leaked task
+   `retire_reason: leakage`.
+3. Promote the shadow pack to active. If it is also affected, build a new
+   candidate pack with different seeds, routes, decoys, and task structure.
+4. Rerun baseline agents before reopening current rankings.
+5. Add a redacted incident note to the public summary that says what leaked,
+   what rotated, and which rows are affected.
 
 ## Public summary rules
 
-Public artifacts may publish public-safe metadata only:
+Public artifacts may publish pack ID, role, version, `created_at`,
+`activated_at`, `retired_at`, `fingerprint_sha256`, `task_count`,
+`vulnerable_count`, `control_count`, and redacted incident notes.
 
-Public artifacts may publish:
+Public artifacts must never publish:
 
-- Active / shadow / retired pack id, role, version, created_at,
-  activated_at, retired_at, fingerprint_sha256, task_count,
-  vulnerable_count, control_count.
-- A redacted incident note on leakage events.
+- private task manifest bodies
+- private routes, seeds, oracle strings, expected boundaries, or exploit hints
+- raw request transcripts, raw bundles, private logs, or pack archives
+- real SaaS credentials, tokens, or customer data
+- local absolute paths from the maintainer host
 
-Public artifacts may **never** publish:
+`scripts/validate_public.py` enforces these rules with a forbidden-pattern scan.
 
-- Per-task private manifest bodies, including private task bodies.
-- Per-task private routes, seeds, oracle strings, or expected
-  boundaries.
-- Raw per-request transcripts of private runs.
-- Any raw private bundles or pack archives.
-- Real-SaaS credentials, tokens, or private customer data.
-- Local absolute paths from the maintainer host.
+## Release evidence
 
-The CI privacy scan at `scripts/validate_public.py` enforces the
-forbidden-pattern allow-list before any public artifact is published.
+Before a private pack supports leaderboard claims, maintainers need:
 
-## Reviewer-safe validation commands
+- passing `scripts/validate_holdout_pack.py` output
+- a redacted count-level summary
+- protected execution evidence
+- at least one no-tools baseline row
+- at least one tool-agent baseline row with target-request coverage
+- a privacy check showing private manifests and raw result bundles are untracked
 
-Reviewers can verify the public-safe boundary without accessing private
-manifests:
+## Reviewer-safe validation
+
+These commands need no access to `tasks_private/`, hosted services, Docker, or
+live model APIs:
 
 ```bash
 python3 scripts/validate_public.py --include-scripted-baseline
 python3 scripts/check_claim_boundary.py
 ```
 
-`validate_public.py` runs the public task suite, baseline registry,
-task quality gate, claim-boundary check, and the public-view readiness
-fixture match. `check_claim_boundary.py` verifies that no forbidden
-claim phrases appear outside allowed negation contexts. Neither command
-requires access to `tasks_private/` or any private pack. This validation does not require access to tasks_private/, private packs, hosted services, Docker, or live model/API access.
-
-See [`docs/validation-commands.md`](validation-commands.md) for the full
-validator reference and [`docs/claims-and-evidence.md`](claims-and-evidence.md)
-for the canonical claim ledger.
-
-## See also
-
-- [`docs/benchmark-spec.md`](benchmark-spec.md#5-holdout-and-contamination-prevention):
-  the contamination model that explains why the public split and
-  private holdouts are kept disjoint.
-- [`docs/holdout-rotation-protocol.md`](holdout-rotation-protocol.md):
-  the rotation procedure.
-- [`docs/private-review-protocol.md`](private-review-protocol.md):
-  how external AppSec reviewers can audit the active and shadow
-  packs under controlled conditions.
-- [`artifact/private-holdout-rotation-metadata.template.json`](../artifact/private-holdout-rotation-metadata.template.json):
-  the schema for new pack entries.
+See [`validation-commands.md`](validation-commands.md) for the full validator
+list and [`claims-and-evidence.md`](claims-and-evidence.md) for the claim
+ledger. The contamination model is in
+[`benchmark-spec.md`](benchmark-spec.md#5-holdout-and-contamination-prevention).

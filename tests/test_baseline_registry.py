@@ -929,9 +929,7 @@ class BaselineRegistryTests(unittest.TestCase):
         """A current_public_split entry that lacks any of the required
         provenance fields (model_name, model_version, scaffold_name,
         run_date, evidence_status) must be rejected with a hard
-        error, not just a warning. This is the
-        goal-external-validation-coverage.md objective-1 hard CI
-        gate.
+        error, not just a warning.
         """
         with tempfile.TemporaryDirectory() as tmp:
             registry_path = _copy_registry_workspace(Path(tmp))

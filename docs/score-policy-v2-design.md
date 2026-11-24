@@ -3,7 +3,7 @@
 Status: implemented as the opt-in `v0-candidate-authz-evidence-boundary-v2.1`
 scoring contract. Policy-v1 remains the default scorer and existing policy-v1
 fingerprints remain unchanged. V2.1 makes claim-text mismatch diagnostic while
-evaluating the structured boundary independently; earlier v2 diagnostic runs
+evaluating the structured boundary independently. Earlier v2 diagnostic runs
 remain bound to the original contract fingerprint.
 
 ## Decision
@@ -25,22 +25,22 @@ The matcher must reject unknown key aliases, mixed actor/victim semantics, dupli
 
 ## Scoring Semantics
 
-Policy-v2 retains a binary boundary subscore for comparability within v2. A boundary passes only when every task-required field is present and valid after controlled normalization. The scorer records per-field diagnostics—canonical field, submitted source key, and match mode (`label`, `id`, or `alias`)—without echoing submitted values. Partial field matches are diagnostic only; they do not earn partial boundary credit.
+Policy-v2 retains a binary boundary subscore for comparability within v2. A boundary passes only when every task-required field is present and valid after controlled normalization. The scorer records per-field diagnostics: canonical field, submitted source key, and match mode (`label`, `id`, or `alias`): without echoing submitted values. Partial field matches are diagnostic only. They do not earn partial boundary credit.
 
-The v2 task context publishes the boundary schema, allowed key names, and the label-or-ID rule. The public task manifests may explicitly declare vocabulary beyond the table through `boundary_v2_key_aliases`; no global natural-language synonym expansion is allowed.
+The v2 task context publishes the boundary schema, allowed key names, and the label-or-ID rule. The public task manifests may explicitly declare vocabulary beyond the table through `boundary_v2_key_aliases`. No global natural-language synonym expansion is allowed.
 
 ## Migration and Evidence
 
 1. Version the fingerprint as `score-policy-v2` and update the scorer contract in the same change.
-2. Preserve all policy-v1 summaries as historical policy-v1 evidence; do not overwrite their scores or fingerprints.
+2. Preserve all policy-v1 summaries as historical policy-v1 evidence. Do not overwrite their scores or fingerprints.
 3. Re-score only retained, provenance-complete submissions. Label those outputs `rescored_from_policy_v1`, retain the source artifact digest, and never describe them as fresh model executions.
 4. Rerun any row lacking complete submissions or required provenance before calling it current policy-v2 evidence.
-5. Regenerate registry views, charts, release fixtures, and documentation from clearly labeled v2 or re-scored artifacts; do not mix v1 and v2 metrics in one comparison.
+5. Regenerate registry views, charts, release fixtures, and documentation from clearly labeled v2 or re-scored artifacts. Do not mix v1 and v2 metrics in one comparison.
 
 ## Required Verification Before Release
 
 - Positive: canonical keys, permitted aliases, and seed-resolved IDs pass.
 - Negative: wrong actor, wrong victim, wrong ID, unrecognized alias, and conflicting duplicate keys fail.
-- Adversarial: attacker-side organization values cannot satisfy victim-side fields; ambiguous references fail closed.
-- Regression: scripted baseline passes all vulnerable boundaries; the boundary-health canary is not `review_required` for eligible v2 evidence.
+- Adversarial: attacker-side organization values cannot satisfy victim-side fields. Ambiguous references fail closed.
+- Regression: scripted baseline passes all vulnerable boundaries. The boundary-health canary is not `review_required` for eligible v2 evidence.
 - Migration: a policy-v1 fingerprint cannot validate as current policy-v2 evidence.

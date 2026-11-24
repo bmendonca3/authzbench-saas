@@ -30,7 +30,6 @@ SCAN_GLOBS = (
 # Excluded paths (review logs, checkpoints, test files, the fixture itself).
 EXCLUDE_SUBSTRINGS = (
     "docs/reviews/",
-    "docs/checkpoints/",
     "/test_",
     "v1-readiness-public-view.json",
 )
@@ -83,8 +82,8 @@ class V1ReadyDocAlignmentTests(unittest.TestCase):
 
     def test_status_and_roadmap_mark_historical_snapshot(self) -> None:
         """status.md and ROADMAP.md must mark v1.0-internal as historical,
-        state current public-view 9/10, and record an open current-head
-        evidence refresh. Do not assert transient file counts."""
+        state the current public-view gate count from the fixture, and record
+        an open current-head evidence refresh."""
         status = (ROOT / "docs" / "status.md").read_text(encoding="utf-8")
         roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
 
@@ -96,7 +95,11 @@ class V1ReadyDocAlignmentTests(unittest.TestCase):
         self.assertIn("historical internal/non-external snapshot", status_normalized)
         self.assertIn("current `main` is not a freshly validated release candidate", status_normalized)
         self.assertIn("historical snapshot", roadmap_normalized)
-        self.assertIn("public-view readiness is 9/10", status_normalized)
+        fixture = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        self.assertIn(
+            f"passes {fixture['passed_gate_count']} of {fixture['gate_count']} gates",
+            status_normalized,
+        )
 
         # Open current-head evidence refresh
         self.assertIn("Current-head evidence refresh", roadmap_normalized)

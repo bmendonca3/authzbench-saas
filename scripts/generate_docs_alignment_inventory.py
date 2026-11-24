@@ -76,19 +76,13 @@ HISTORICAL_FILES = [
     "docs/authzbench-saas-v1-prep-technical-report.md",
     "docs/launch-report.md",
     "docs/release-notes-v0.0.md",
-    "docs/post-v0-todo.md",
-    "docs/checkpoints/",
     "docs/reviews/",
     "CHANGELOG.md",
-    "docs/multistep-workflow-task-plan.md",
-    "docs/goal-external-validation-coverage.md",
     "docs/goal.md",
     "docs/benchmark-comparison.md",
     "docs/hosted-evaluation-integration-sketch.md",
-    "docs/kaggle-harbor-integration-brief.md",
     "docs/publish-checklist.md",
     "docs/boundary-reasoning-calibration-plan.md",
-    "docs/harbor-parity-per-task-contract.md",
 ]
 
 

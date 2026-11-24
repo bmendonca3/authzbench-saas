@@ -1,25 +1,19 @@
 # Review Artifacts
 
-This directory keeps the lightweight review trail for benchmark sections.
+This directory holds the review trail for the benchmark.
 
-Each context packet is a point-in-time snapshot. Older files may mention earlier
-task counts, app counts, or open blockers that changed in later commits. Treat
-the newest status files, roadmap, release plan, and validation output as the
-current state.
+- [`v0-section-reviews.md`](v0-section-reviews.md) records the six internal
+  reviews that gated v0.0. Task counts there are from the time of each review.
+- [`review-registry.json`](review-registry.json) lists those sections for the
+  v0 release validator.
+- [`public-task-quality-evaluation.md`](public-task-quality-evaluation.md)
+  scores the public tasks against the
+  [task quality rubric](../task-quality-rubric.md).
+- The external review files prepare for independent review, which is v2 work.
+  No external review has been completed.
 
-For release claims, a section is not ready just because a review artifact
-exists. The section should have:
-
-- a clear review question
-- the files and commands supplied to reviewers
-- counted reviewers or a clear unavailable-reviewer note
-- accepted findings with follow-up commits or decisions
-- rejected findings with reasons when relevant
-- remaining release risks
-
-Raw model, CLI, account, and local-system logs should stay out of the public
-repo. Summaries should preserve the useful findings without exposing private
-metadata.
+Keep raw model, CLI, account, and local-system logs out of the repo. Summaries
+should keep the useful findings without private metadata.
 
 For external v1/community readiness review, use
 `external-review-intake.md` as the human-facing response form and

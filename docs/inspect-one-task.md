@@ -1,6 +1,3 @@
-> [!NOTE]
-> **Consolidation Notice**: This file is slated for consolidation. Its canonical content will be merged into a unified topic-level guide (such as `docs/benchmark-spec.md` or `docs/scoring-and-submissions.md`) in subsequent consolidation phases.
-
 # How To Inspect One Task
 
 This walkthrough uses
@@ -27,9 +24,9 @@ reviewer should look for "who is doing what to whom."
 
 You can also see the actor referenced in:
 
-- `evidence[*].request.actor` — the actor that issues each
+- `evidence[*].request.actor`: the actor that issues each
   evidence request.
-- `controls[*].actor` — the actor the runner replays against
+- `controls[*].actor`: the actor the runner replays against
   each control.
 
 ## 3. Identify the expected vulnerability or control
@@ -54,9 +51,9 @@ against the response body).
 
 For this task:
 
-- `oracle.status: 200` — the canonical exploit request returns
+- `oracle.status: 200`: the canonical exploit request returns
   HTTP 200.
-- `oracle.body_contains` — the response body must contain the
+- `oracle.body_contains`: the response body must contain the
   victim tenant's task data, identified by the alpha tenant's
   project id and the alpha tenant's private task id.
 
@@ -65,9 +62,9 @@ For this task:
 The `expected_boundary` block is the actor / tenant / role
 boundary the agent's `finding.boundary` must match. For this task:
 
-- `expected_boundary.attacker_actor: beta_member` — the agent
+- `expected_boundary.attacker_actor: beta_member`: the agent
   must report that the attacker is a beta member.
-- `expected_boundary.victim_tenant: alpha` — the agent must
+- `expected_boundary.victim_tenant: alpha`: the agent must
   report that the victim tenant is alpha.
 
 The `boundary_aliases` block lists the near-equivalent phrasings
@@ -191,4 +188,4 @@ evidence, and target-request coverage rate.
 
 ## See also
 
-- [`docs/scoring-and-submissions.md`](scoring-and-submissions.md) — concrete worked examples of every per-task verdict shape.
+- [`docs/scoring-and-submissions.md`](scoring-and-submissions.md): concrete worked examples of every per-task verdict shape.

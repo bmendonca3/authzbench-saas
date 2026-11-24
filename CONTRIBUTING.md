@@ -1,8 +1,11 @@
 # Contributing
 
-AuthZBench-SaaS is alpha/pre-v0. Contributions are welcome, but public changes
-must preserve the benchmark's separation between public rehearsal material and
-private holdout evidence.
+Contributions are welcome. Public changes must keep public task material
+separate from private holdout evidence.
+
+The repo has two tags: `v0.0` and `v1.0-internal`. The v1 readiness fixture
+reports `v1_ready: false`, and no hosted leaderboard exists. See
+[`docs/status.md`](docs/status.md) for current state.
 
 ## Good Public Contributions
 
@@ -17,10 +20,10 @@ private holdout evidence.
 ## Do Not Contribute
 
 - private holdout task IDs, seeds, route aliases, or oracle bodies
-- raw private-run results, captures, transcripts, target logs, or panel logs
+- raw private-run results, captures, transcripts, target logs, or review logs
 - real customer data, production SaaS credentials, tokens, cookies, or secrets
-- claims that the repo is tagged v0, hosted-leaderboard-ready, or a validated
-  model benchmark before a maintainer publishes that release state
+- wording that claims external validation or hosted operation. Do not claim a
+  validated model benchmark before a maintainer publishes that release state
 - third-party product logos or screenshots that imply the fixtures are real SaaS
   integrations
 
@@ -91,13 +94,13 @@ The command should print nothing for public commits.
 
 Ignored public-safe paths include:
 
-- `tasks_private/holdout/` — maintainer-only private holdout bodies, seeds,
+- `tasks_private/holdout/`: maintainer-only private holdout bodies, seeds,
   routes, and oracles
-- `results/` — local run result bundles
-- `captures/` — local capture artifacts
-- `docs/reviews/panel-logs/` — raw model or CLI review logs
-- `harbor-jobs/`, `.harbor/` — raw Harbor job output
-- `.handoff/` — local scratch (handoff packets, run logs)
+- `results/`: local run result bundles
+- `captures/`: local capture artifacts
+- `docs/reviews/panel-logs/`: raw model or CLI review logs
+- `harbor-jobs/`, `.harbor/`: raw Harbor job output
+- `.handoff/`: local scratch (handoff packets, run logs)
 
 If you need to add a tracked public-safe example under one of these paths,
 update `.gitignore` carefully and re-run the privacy check.

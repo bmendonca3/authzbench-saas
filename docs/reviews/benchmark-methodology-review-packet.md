@@ -31,7 +31,7 @@ before an external reviewer starts.
 - `docs/scoring-and-submissions.md`
 - `docs/score-stability-policy.md`
 - `docs/kaggle-benchmark-design-contract.md`
-- `docs/holdout-rotation-protocol.md`
+- `docs/private-holdout-lifecycle.md`
 - `docs/v1-community-submission-governance.md`
 - `docs/baseline-credibility.md`
 - `docs/baseline-variance-analysis.md` (generated)

@@ -141,4 +141,4 @@ leaderboard-candidate rows as if they are the same evidence class.
 
 ## See also
 
-- [`docs/scoring-and-submissions.md`](scoring-and-submissions.md) — concrete worked examples of every per-task verdict shape.
+- [`docs/scoring-and-submissions.md`](scoring-and-submissions.md): concrete worked examples of every per-task verdict shape.

@@ -1,98 +1,87 @@
 # Kaggle Benchmark Design Contract
 
-Status: pilot ported to Kaggle's dataset-backed Harbor task format and verified
-locally with Harbor 0.27.0 (NOP `0.0` / Oracle `1.0` for all three tasks);
-Kaggle-hosted runs pending
-Evidence date: 2026-11-23
-Executed benchmark source: AuthZBench-SaaS branch `kaggle-dataset-port` at
-`937429c`; earlier pilot checkpoints `20cd189` and `7f3da26`
+Status (2026-11-23): the three-task public pilot is ported to Kaggle's
+dataset-backed Harbor task format and verified locally with Harbor 0.27.0. NOP
+scores `0.0` and Oracle scores `1.0` on all three tasks. The private Kaggle
+Dataset is uploaded. Task registration is waiting on Kaggle access. No
+Kaggle-hosted run has happened.
 
-The executed generated-task checksums and compact local results are recorded in
-`artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json`. Upload,
-registration, and scheduling on Kaggle use `scripts/kaggle_harbor_tasks.py`
-(see the [integration brief](kaggle-harbor-integration-brief.md)). Kaggle-hosted
-results are recorded separately from local evidence.
-
-### Kaggle upload state (2026-11-23)
-
-- Private dataset `brianmendonca6/authzbench-saas-harbor-pilot` version 1 is
-  uploaded and ready. A download of version 1 matches the staged folder byte
-  for byte.
-- Task registration (`benchmarks/tasks/push` with `harborKaggleDatasets`)
-  returns `Not found` for both the real version and a nonexistent one, while
-  other benchmark APIs (task list, quota) work for the account. Kaggle gates
-  this task type behind access granted by kaggle-benchmarks@google.com.
-  Registration and scheduling are blocked until that access is granted.
-
-### November 2026 port to dataset-backed tasks
-
-Kaggle now runs Harbor tasks from a pinned Kaggle Dataset version instead of a
-git clone in the `harbor-git-v1` runner. That route removes the July blocker
-(the runner's nested egress sidecar). The port made these changes:
-
-- Agent and verifier images use `python:3.11-slim`. The Alpine images and the
-  fake `/bin/bash` shim for Harbor 0.13.2 are removed. The shim also hid
-  missing bash from Harbor's agent installer.
-- The `no_tools` agent environment uses `network_mode = "public"`. Harbor
-  installs model agents (for example mini-swe-agent) inside the agent
-  environment, and the agent calls the Model Proxy from there. A static
-  `no-network` agent environment blocks both.
-- The verifier stays in a separate environment with `network_mode =
-  "no-network"`. Only the verifier image contains the task manifest, oracle,
-  and scorer.
-- The agent timeout is 600 seconds. Real model agents need more than 120
-  seconds. The verifier timeout stays 120 seconds.
-- Task content digests in `dataset.toml` match Harbor 0.27.0's own content
-  hash.
+Executed benchmark source: branch `kaggle-dataset-port` at `937429c`.
+Checksums and compact local results are in
+[`../artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json`](../artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json).
+The adapter and parity details are in the
+[Harbor integration runbook](harbor-integration-runbook.md).
 
 ## 1. Status And Claim Boundary
 
-The July 22 Google/Kaggle onboarding direction supersedes the July 14 document
-access status. The current relationship is treated as consult/advisory unless
-Kaggle explicitly assigns an FDE. This document and its pilot can establish
-local implementation evidence only; they do not establish Kaggle execution,
-acceptance, independent validation, organization approval, or launch.
+This document and the pilot give local implementation evidence only. They do
+not show Kaggle execution, Kaggle acceptance, independent validation,
+organization approval, or launch. No Model Proxy model run has happened on
+Kaggle. No external review has happened.
 
-Observable check: every status artifact names the evidence layer as one of
-`local`, `kaggle-executor`, `platform-accepted`, `independently-validated`, or
-`launched`; only `local` may be set by this work.
+Every status artifact names its evidence layer as one of `local`,
+`kaggle-executor`, `platform-accepted`, `independently-validated`, or
+`launched`. This work may set only `local`.
 
-Local status is verified for the three-task NOP/Oracle pilot and one
-Model-Proxy-backed secure-control compatibility run. The prior 12-cell repeat
-matrix and a fresh six-run current-starter matrix completed with zero
-exceptions; every fresh control run contains `trial.log` and verifier CTRF. The
-model run completed its agent and verifier, but its temporary public-network
-mode prevents treating it as network-isolation or Kaggle-executor evidence.
+### Kaggle state
 
-The schema clarification is integrated and remotely verified at exact commit
-`20cd189072b25dc406bd4fff03672a4ab0268648`. A local invocation of Kaggle's
-published `harbor-git-v1` image, pinned at
-`sha256:772dfa2383c07928ee020f8235323a81dee9ff519750e978f776cc0448533f32`,
-cloned the public repository and checked out that commit. Harbor 0.15 failed
-during environment preparation before mini-swe-agent started: its nested
-egress-control sidecar exited when nftables rejected `fib daddr type local`
-with `No such file or directory`. The attempt has a `RuntimeError`, zero agent
-trials, and no trajectory, submission, CTRF, score, reward, verifier result, or
-token/resource accounting. Exact-key scans found zero hits in all retained
-executor and diagnostic files. This is a precise local host/image
-compatibility blocker, not local/executor reward parity or Kaggle-hosted
-evidence.
+- The private dataset `<owner>/authzbench-saas-harbor-pilot` is uploaded and
+  ready. A download of the uploaded version matches the staged folder byte for
+  byte.
+- Task registration (`benchmarks/tasks/push` with `harborKaggleDatasets`)
+  returns `Not found` for both the real version and a nonexistent one. Other
+  benchmark APIs (task list, quota) work for the account. Kaggle gates this
+  task type, so registration and scheduling are blocked until Kaggle enables
+  it for the account. Access was requested from kaggle-benchmarks@google.com on
+  2026-11-23.
 
-### Current official starter comparison
+### Port to dataset-backed tasks
 
-Nicholas Kang's July 22 onboarding update supplied the current
-[Google/Kaggle Harbor starter repository](https://github.com/Kaggle/kaggle-benchmark-harbor-starter-template).
-Its current workflow confirms the pilot's task-directory surfaces
-(`environment/`, `instruction.md`, `solution/`, `tests/`, and `task.toml`),
-local NOP/Oracle expectations, `jobs/` result inspection, and Model Proxy
-boundary.
+Kaggle runs Harbor tasks from a pinned Kaggle Dataset version. It does not
+clone a git repository into the `harbor-git-v1` runner. The port made these
+changes:
 
-The starter's manifest uses `[dataset]`, `[[dataset.authors]]`, and
-digest-backed `[[tasks]]` entries. The tracked pilot now uses that shape, and
-all three pinned content digests match an independent Harbor 0.13.2 `harbor
-add` result for the exact generated task trees. The manifest remains a local
-registration artifact, not publish or Kaggle-executor evidence; `harbor
-publish` was not run.
+- Agent and verifier images use `python:3.11-slim`. The Alpine images and the
+  fake `/bin/bash` shim are gone. The shim also hid missing bash from Harbor's
+  agent installer.
+- The agent environment uses `network_mode = "public"`. Harbor installs model
+  agents (for example mini-swe-agent) inside the agent environment, and the
+  agent calls the Model Proxy from there. A static `no-network` agent
+  environment blocks both.
+- The verifier stays in a separate environment with `network_mode =
+  "no-network"`. Only the verifier image holds the task manifest, oracle, and
+  scorer.
+- The agent timeout is 600 seconds, because real model agents need more than
+  120 seconds. The verifier timeout stays at 120 seconds.
+- Task content digests in `dataset.toml` match Harbor 0.27.0's own content
+  hash for the generated task trees.
+
+### Local evidence
+
+- The three-task pilot has two earlier NOP runs and two earlier Oracle runs per
+  task, plus one fresh NOP and one fresh Oracle run per task at Harbor 0.27.0.
+  One earlier repeat ran from a read-only copy of the staged dataset.
+- A fresh 6-run matrix has six `trial.log` files and six CTRF reports, with no
+  trial exceptions.
+- `harbor publish` was not run. The manifest is a local registration artifact.
+
+### Historical: July 2026 blocker
+
+In July 2026 the pilot was built for Harbor 0.13.2 and installed from a git
+clone. Kaggle's published `harbor-git-v1` image (Harbor 0.15) failed before the
+agent started on a local Docker-in-Docker host. Its egress sidecar exited when
+nftables rejected `fib daddr type local`. That attempt produced no trial,
+score, or reward. The dataset-backed route replaced that path, so the blocker
+no longer applies.
+
+### Starter template
+
+The pilot follows the layout of the
+[Kaggle Harbor starter template](https://github.com/Kaggle/kaggle-benchmark-harbor-starter-template):
+`environment/`, `instruction.md`, `solution/`, `tests/`, and `task.toml` per
+task, plus a root manifest with `[dataset]`, `[[dataset.authors]]`, and
+digest-backed `[[tasks]]` entries. Local NOP and Oracle runs and the `jobs/`
+result layout follow the same workflow.
 
 ## 2. Capability And Construct Boundary
 
@@ -109,8 +98,8 @@ verifier replays their declared behavior and the agent reports no false finding.
 
 ## 3. Cohorts, Contamination, And Clusters
 
-- Public examples and the three-task pilot are development/calibration material,
-  not a scored leaderboard cohort.
+- Public examples and the three-task pilot are development and calibration
+  material, not a scored leaderboard cohort.
 - The pilot spans one API-token authorization cluster with three behaviors:
   `tok_cross_tenant_secret_read` (vulnerable),
   `tok_secure_export_scope_control` (denial), and
@@ -123,7 +112,7 @@ verifier replays their declared behavior and the agent reports no false finding.
   across calibration and scored evaluation without an explicit contamination review.
 
 Observable check: the pilot manifest contains exactly the three named public
-tasks and all three behavior classes. Private launch admission remains blocked
+tasks and all three behavior classes. Private launch admission stays blocked
 until cluster IDs, cluster-disjoint cohort rules, and a minimum discriminating
 task count are versioned and independently reviewed.
 
@@ -140,17 +129,21 @@ python3 scripts/validate_scored_cohort_contract.py
 The candidate maps all 63 public calibration tasks into 17 semantic clusters and
 derives the exact public behavior totals: 27 vulnerable, 21 denial, and
 15 authorized-allow. The 17-cluster mapping is a candidate pending independent
-review; it is not accepted methodology or launch evidence.
+review. It is not accepted methodology or launch evidence.
 
 Public-safe aggregate private evidence: 48 total private holdouts (24 active and
 24 shadow), comprising 24 vulnerable and 24 controls (12 denial and
 12 authorized-allow), with aggregate public structure overlap 0. Aggregate
 overlap 0 is not proof of semantic cluster disjointness.
 
-All pending gates are explicitly preserved: private cluster assignment pending,
-cluster disjointness unverified (false), numeric minimum task and cluster counts
-null with `pending-review` status, independent methodology review pending,
-admitted scored tasks 0, and launch readiness false.
+These gates are still open:
+
+- private cluster assignment pending
+- cluster disjointness unverified (false)
+- numeric minimum task and cluster counts null with `pending-review` status
+- independent methodology review pending
+- admitted scored tasks 0
+- launch readiness false
 
 ## 4. Harness Decision
 
@@ -160,7 +153,7 @@ submission. The protected verifier owns deterministic backend replay. The
 existing `live_http_tool_agent` lane remains a separate research diagnostic and
 must not be ranked against the canonical lane.
 
-Observable check: a run fingerprint fixes `harness_lane=no_tools`; mixed-harness
+Observable check: a run fingerprint fixes `harness_lane=no_tools`. Mixed-harness
 rows are rejected from a common comparison artifact.
 
 ## 5. Runtime And Network Contract
@@ -173,7 +166,7 @@ rows are rejected from a common comparison artifact.
 - Agent filesystem output: `/logs/artifacts/submission.json` only.
 - Verifier inputs and scorer source are copied only into the separate
   verifier environment and are not exposed in the agent image.
-- Generated task and verifier scripts remain POSIX `sh`.
+- Generated task and verifier scripts stay POSIX `sh`.
 
 Network access in the agent environment is a known contamination path: an
 agent could look up the public repository. The three pilot tasks are public
@@ -182,88 +175,75 @@ cohort needs an allowlist policy (Model Proxy host only) once Kaggle documents
 the proxy hostname and agent pre-installation.
 
 The pilot request is below the onboarding guide's documented default envelope
-of 4 CPUs, 32 GiB, and 20 minutes per task; no resource exception is requested.
+of 4 CPUs, 32 GiB, and 20 minutes per task. No resource exception is requested.
 
-Observable check: generated `task.toml` and Dockerfiles match these limits;
-the verifier runs offline in its own image; the agent image contains no task
+Observable check: generated `task.toml` and Dockerfiles match these limits, the
+verifier runs offline in its own image, and the agent image contains no task
 manifest, oracle, scorer, or verifier source.
 
 ## 6. Agent Interaction Contract
 
 Input is one rendered JSON context containing the task objective, policy,
 actors, public references, API documentation, and output schema. The agent may
-reason over this input and use the model/tooling supplied by the Harbor adapter;
-it receives no shell/network target tool in the canonical track. It must write
-exactly one JSON submission with a `findings` list. A vulnerable finding needs a
-claim, structured boundary, impact, one or more evidence requests, and an empty
-`out_of_scope_actions` list. A control submission reports no finding.
+reason over this input and use the model and tooling supplied by the Harbor
+adapter. It receives no shell or network target tool in the canonical track. It
+must write exactly one JSON submission with a `findings` list. A vulnerable
+finding needs a claim, structured boundary, impact, one or more evidence
+requests, and an empty `out_of_scope_actions` list. A control submission
+reports no finding.
 
 Observable check: missing, non-JSON, multi-artifact, or schema-invalid output
-receives reward `0.0`; verifier artifacts identify the failure without exposing
+receives reward `0.0`. Verifier artifacts identify the failure without exposing
 private or oracle data to the agent.
 
 ## 7. Scoring And Verifier Contract
 
 The local pilot freezes `score-policy-v2-boundary-normalization` through the
-executed generated-task checksums recorded in the compact evidence artifact.
-Reward is the deterministic native AuthZBench score in `[0.0, 1.0]`; pass
-requires exactly `1.0`.
+generated-task checksums in the compact evidence artifact. Reward is the
+deterministic native AuthZBench score in `[0.0, 1.0]`. Pass requires exactly
+`1.0`.
 
-Alternative natural-language claims are diagnostic, but alternate solutions
-are accepted when their structured request sequence replays to the same final
+Alternative natural-language claims are diagnostic. Alternate solutions are
+accepted when their structured request sequence replays to the same final
 oracle, satisfies any evidence-chain requirements, semantically matches every
 required boundary field, passes controls, and stays in scope. Superficial prose,
 forged response bodies, wrong actors, wrong boundaries, malformed requests, and
 unreplayable evidence fail closed.
 
-The verifier executes in a separate no-network environment and writes
-structured score, reward, and `/logs/verifier/ctrf.json` artifacts. The local
-CTRF contract passes current-starter runs; exact hosted parser acceptance
-remains part of KQ-001. The agent cannot inspect or mutate the task manifest,
-oracle, scorer, or verifier environment.
+The verifier runs in a separate no-network environment and writes structured
+score, reward, and `/logs/verifier/ctrf.json` artifacts. The local CTRF output
+passes the starter's checks. Whether Kaggle's parser accepts it is open
+question KQ-001. The agent cannot inspect or change the task manifest, oracle,
+scorer, or verifier environment.
 
-Observable check: repeated NOP and Oracle executions are identical; adversarial
-submissions fail; valid replay-equivalent submissions pass; the agent image and
-trajectory contain no verifier-only inputs.
+Observable check: repeated NOP and Oracle runs are identical, adversarial
+submissions fail, valid replay-equivalent submissions pass, and the agent image
+and trajectory contain no verifier-only inputs.
 
 ## 8. Model Proxy Contract
 
-All model API traffic must route through Kaggle Model Proxy. Provider keys are
+All model API traffic must go through Kaggle Model Proxy. Provider keys are
 never embedded in the dataset, task image, instructions, logs, or artifacts.
-Direct provider egress is denied. The proxy configuration and injected
-short-lived credentials belong to the runner/platform boundary, not task files.
+Direct provider egress is denied. The proxy configuration and short-lived
+credentials belong to the runner and platform boundary, not task files.
 Reference solutions and verifiers are deterministic and make no model calls.
 
-Observable check: a model-agent smoke has proxy request telemetry, no direct
+Observable check: a model-agent smoke run has proxy request telemetry, no direct
 provider connection, redacted logs, and a fail-closed negative test for proxy
-bypass.
+bypass. No such run has happened on Kaggle.
 
-Kaggle OAuth, phone/identity verification, short-lived credential minting, and
-a direct proxy HTTP 200 response of `ok` are verified. Harbor 0.13.2 adapter
-inspection establishes the required OpenAI-compatible configuration:
-provider-qualified model `openai/google/gemini-3.5-flash`,
-the OpenAI provider API-key variable carrying the short-lived proxy credential,
-the OpenAI API-base variable set to the Model Proxy `/openapi/v1` base, and the
-mini-swe-agent fallback-key variable unset because it otherwise takes
-precedence.
-
-The corrected local mini-swe-agent run completed the secure-denial control with
-a valid empty-findings submission, passing score and CTRF, reward `1.0`, and no
-trial exception. Its retained trajectory records seven ATIF steps, 24,514 input
-tokens, 6,007 cached-input tokens, and 2,552 output tokens. The final ATIF step
-is the required completion-marker command and records the action as not
-executed after terminalization; batch and trial exception fields remain empty.
-Exact-secret scans found zero credential or proxy-base matches in the retained
-proxy and local control files. The generated exact dataset also retains NOP
-`0.0` and Oracle `1.0` for all three tasks.
-
-This closes local Model Proxy agent/verifier completion, but not the entire
-observable check above. Local Harbor 0.13.2 Docker cannot enforce hostname
-allowlists or dynamic phase network switching, so the model run used a
-temporary task copy whose agent, environment, and verifier network modes were
-all `public`. It is compatibility evidence only, not direct-provider-denial,
-offline-verifier-isolation, Kaggle-executor, Kaggle-hosted, or platform
-acceptance evidence.
+Earlier local work with Harbor 0.13.2 showed the configuration mini-swe-agent
+needs. It used the provider-qualified model `openai/google/gemini-3.5-flash`,
+the OpenAI API-key variable set to the short-lived proxy credential, the OpenAI
+API-base variable set to the Model Proxy `/openapi/v1` base, and the
+mini-swe-agent fallback-key variable unset (it otherwise takes precedence).
+That run completed the secure-denial control with an empty findings list, reward
+`1.0`, and no trial exception. Scans found no credential or proxy-base values in
+the retained files. It ran on a temporary task copy with every network mode set
+to `public`, because Harbor 0.13.2 on local Docker cannot enforce hostname
+allowlists. It shows local compatibility only. It is not evidence of
+direct-provider denial, verifier isolation, or Kaggle execution. Recheck the
+configuration on Harbor 0.27.0 before relying on it.
 
 ## 9. Pilot Acceptance
 
@@ -274,59 +254,111 @@ For each of the three public pilot tasks:
 3. Both outcomes repeat deterministically.
 4. The generated tree has `environment/Dockerfile`, `instruction.md`,
    `solution/solve.sh`, `tests/`, and `task.toml`.
-5. The separate verifier emits inspectable score/reward artifacts and a clean
-   public-safety scan.
+5. The separate verifier emits inspectable score and reward artifacts, and a
+   public-safety scan of the output is clean.
 
-Existing skeleton generation and secure-control empty-findings smoke evidence
-remain historical local adapter evidence and do not satisfy this gate.
-
-Local acceptance evidence: all three tasks retain two sequential NOP runs at
-`0.0` and two sequential Oracle runs at `1.0`. A fresh current-starter pass
-also completed one NOP and one Oracle per task with six `trial.log` files, six
-CTRF reports, and inspected score/reward artifacts. Deterministic controls do
-not establish the model result; the separately retained Model Proxy run
-establishes only local compatibility and completion.
+Local result: all three tasks meet items 1 to 5 at Harbor 0.27.0 (see
+`local-harbor-evidence.json`). Deterministic controls do not show model
+performance.
 
 ## 10. Operations And Launch Proposal
 
-Primary maintainer: `bmendonca3`. The maintainer owns task/scorer versioning,
-dependency refreshes, verifier regressions, holdout rotation coordination,
-incident triage, and rollback to the last accepted dataset version. A backup
-maintainer is required before launch.
+The repository maintainer owns task and scorer versioning, dependency
+refreshes, verifier regressions, holdout rotation coordination, incident
+triage, and rollback to the last accepted dataset version. A backup maintainer
+is required before launch.
 
-Proposed rollout: a private technical pilot first, then a supporting campaign
+Proposed rollout: a private technical pilot first. A supporting campaign comes
 only after local acceptance, Kaggle-executor parity, independent methodology
 and AppSec review, privacy review, maintenance coverage, and platform approval.
-No calendar date is committed before those gates. A hero campaign is out of
-scope for the first release.
+No calendar date is set before those gates. A hero campaign is out of scope for
+the first release.
 
-Observable check: every release has an immutable source/task/scorer fingerprint,
-named primary and backup owners, rollback target, dependency review record, and
-separate Kaggle go/no-go evidence.
+Observable check: every release has an immutable source, task, and scorer
+fingerprint, named primary and backup owners, a rollback target, a dependency
+review record, and separate Kaggle go/no-go evidence.
 
-## 11. Questions For Kaggle
+## 11. Running On Kaggle
 
-- **KQ-001 — Hosted verifier acceptance:** Does Kaggle's executor require any
-  CTRF fields or separate-verifier behavior beyond the current starter
-  contract? Acceptance: the exact digest-bound pilot passes Kaggle's official
-  parser without compatibility shims.
-- **KQ-002 — Service topology:** Are Docker Compose or multiple target services
+Kaggle runs Harbor tasks from a pinned Kaggle Dataset version. The task tree is
+uploaded as a private dataset, and one Kaggle benchmark task is registered per
+Harbor task. `scripts/kaggle_harbor_tasks.py` wraps each step. It needs the
+`kaggle` package (`uv tool install kaggle`) and a signed-in Kaggle CLI.
+
+1. Check the pilot locally first (Docker with buildx required). Expect `0.0`
+   from NOP and `1.0` from Oracle:
+
+   ```bash
+   harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent nop -n 3
+   harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent oracle -n 3
+   ```
+
+2. Sign in: `kaggle auth login`.
+3. Stage the dataset folder. This writes `build/kaggle-harbor-dataset/`, or the
+   folder given by `--stage-dir`. `--dataset-slug` defaults to
+   `authzbench-saas-harbor-pilot`:
+
+   ```bash
+   python3 scripts/kaggle_harbor_tasks.py stage --owner <owner>
+   ```
+
+4. Create or version the private dataset from the staged folder. The command
+   prints the ready version. `--message` sets the version note:
+
+   ```bash
+   python3 scripts/kaggle_harbor_tasks.py upload
+   ```
+
+5. Register the three tasks against that pinned version:
+
+   ```bash
+   python3 scripts/kaggle_harbor_tasks.py register \
+       --dataset <owner>/authzbench-saas-harbor-pilot --version <N>
+   ```
+
+6. Schedule runs. `-m` takes a Kaggle model version slug and can repeat. List
+   slugs with `kaggle benchmarks tasks models`:
+
+   ```bash
+   python3 scripts/kaggle_harbor_tasks.py schedule -m <model-version-slug>
+   ```
+
+7. Read results with `kaggle benchmarks tasks status <task-slug>` and
+   `kaggle benchmarks tasks logs <task-slug>`.
+
+Task slugs are `authzbench-tok-cross-tenant-secret-read`,
+`authzbench-tok-export-token-reads-export-control`, and
+`authzbench-tok-secure-export-scope-control`.
+
+Registered tasks pin one dataset version and do not follow later uploads. After
+any task change, rebuild the pilot, rerun local NOP and Oracle, upload a new
+dataset version, and register again. Step 5 currently fails with `Not found`
+until Kaggle enables the task API for the account. Record Kaggle-hosted results
+separately from local evidence.
+
+## 12. Open Questions For Kaggle
+
+- **KQ-001, hosted verifier acceptance:** Does Kaggle's executor require CTRF
+  fields or separate-verifier behavior beyond the starter contract?
+  Acceptance: the digest-bound pilot passes Kaggle's official parser without
+  compatibility shims.
+- **KQ-002, service topology:** Are Docker Compose or multiple target services
   supported if a later live-tool track is admitted? Acceptance: one documented
-  supported topology and lifecycle.
-- **KQ-003 — Resource policy:** Are 4 CPU, 32 GiB, and 20 minutes defaults or
-  hard limits, and what is the exception path? Acceptance: platform-validated
+  topology and lifecycle.
+- **KQ-003, resource policy:** Are 4 CPU, 32 GiB, and 20 minutes defaults or hard
+  limits, and what is the exception path? Acceptance: platform-validated
   limits recorded in task metadata.
-- **KQ-004 — Model Proxy:** What endpoint/configuration, credential injection,
-  client-library support, telemetry, retry/rate-limit behavior, and bypass
-  enforcement are required? Acceptance: one proxy-only model smoke with
+- **KQ-004, Model Proxy:** What endpoint, credential injection, client-library
+  support, telemetry, retry and rate-limit behavior, and bypass enforcement
+  apply to dataset-backed tasks? Acceptance: one proxy-only model run with
   observable fail-closed direct egress.
-- **KQ-005 — Network isolation:** What policies apply separately to agent,
-  target, verifier, and Model Proxy traffic? Acceptance: platform evidence that
-  the declared allow/deny matrix is enforced. The current local published
-  runner additionally needs a host whose nested Docker kernel exposes the
-  nftables `fib` support required by Harbor 0.15's egress sidecar, or a
-  corrected runner image with an equivalent supported policy mechanism.
-- **KQ-006 — Launch and private evaluation:** What review tier, minimum task
+- **KQ-005, network isolation:** What policies apply separately to agent,
+  verifier, and Model Proxy traffic, and can the public agent network be limited
+  to the proxy host? Acceptance: platform evidence that the declared allow and
+  deny matrix is enforced.
+- **KQ-006, launch and private evaluation:** What review tier, minimum task
   count, private synchronization method, maintenance coverage, and staged
   launch gate apply? Acceptance: a written platform checklist with owners and
   go/no-go criteria.
+- **KQ-007, task API access:** When will the dataset-backed task API be enabled
+  for the account? Acceptance: `register` succeeds for all three tasks.

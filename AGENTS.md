@@ -1,29 +1,20 @@
-# AuthZBench-SaaS Agent Instructions
+# Contributor and Agent Rules
 
-These instructions apply to the entire repository. The workspace-level
-`AGENTS.md` remains authoritative for identity, approvals, GitHub safety,
-credential handling, preservation, and completion evidence.
+These rules apply to everyone who changes this repository, human or automated.
 
-## Universal Rules
-
-- Preserve the canonical checkout, all user changes, and all linked worktrees.
-- Do not reset, clean, stash, delete, reformat, or weaken tests and validators
-  as a recovery tactic.
-- Keep local evidence, Kaggle executor evidence, external review, platform
-  acceptance, organization approval, hosted operation, and launch claims
-  separate.
-- Never expose credentials, private holdout bodies, raw private results,
-  private routes/seeds, browser profiles, caches, or ignored evidence.
-- Do not commit, push, send, upload, publish, authenticate, install
-  dependencies, or perform destructive/external actions without current
-  authority for that exact effect.
-- Direct tests and readback are completion evidence; elapsed effort, model
-  output, and adjacent passing checks are not.
-
-## Codex Parent / DAD Mode
-
-Codex owns task shaping, authority decisions, worker scope, canonical edits,
-integration, verification, and final claims. It may run repository validators
-that inspect maintainer-only aggregate metadata when the current task
-authorizes that local validation. It must inspect every worker patch before
-integration.
+- Never read, copy, or expose `tasks_private/holdout/`, private task IDs, seeds,
+  routes, oracle bodies, or raw private results.
+- Never commit credentials, tokens, browser profiles, caches, or ignored
+  evidence.
+- Keep claim boundaries. Local evidence, Kaggle executor evidence, external
+  review, platform acceptance, hosted operation, and launch are separate claims.
+  Do not state one on the strength of another.
+- Do not weaken tests or validators to make a check pass.
+- Do not reset, clean, stash, or delete other people's changes.
+- Do not commit, push, publish, or upload without explicit approval.
+- Run the validators that match your change before you finish:
+  `python3 scripts/validate_public.py --include-scripted-baseline`,
+  `python3 scripts/check_claim_boundary.py`, and
+  `python3 scripts/check_markdown_links.py`.
+- Report the result of a direct check. Do not report effort or adjacent passing
+  checks as proof.

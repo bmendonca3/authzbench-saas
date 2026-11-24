@@ -1,18 +1,15 @@
-> [!NOTE]
-> **Consolidation Notice**: This file is slated for consolidation. Its canonical content will be merged into a unified topic-level guide (such as `docs/benchmark-spec.md` or `docs/scoring-and-submissions.md`) in subsequent consolidation phases.
-
 # v1 Community Submission Governance
 
-Status: governance specification for future v1/community operation. This
-document defines the intended process; it does not claim that hosted
-infrastructure or community submissions are already live.
+Status: specification for future v1/community operation. This document
+defines the intended process. It does not claim that hosted infrastructure or
+community submissions are already live.
 
 ## Claim Boundary
 
 AuthZBench-SaaS can accept public diagnostic artifacts today, but it is not
 leaderboard-ready until private-holdout evaluation is operated through either:
 
-- a maintainer-hosted runner with protected private packs; or
+- a maintainer-hosted runner with protected private packs, or
 - a fully containerized submission path where submitters provide agent code or
   a locked runner image and maintainers execute it against private packs.
 
@@ -60,7 +57,7 @@ A v1 leaderboard candidate must satisfy all gates below:
 7. Live HTTP tool-agent rows include target-request coverage when the harness
    permits it.
 8. Protected execution evidence shows that public submitter code could not read
-   private manifests, raw private results, captures, panel logs, credentials, or
+   private manifests, raw private results, captures, review logs, credentials, or
    unrelated local data.
 9. No private task IDs, bodies, seeds, routes, or raw per-task private outcomes
    appear in the public artifact.
@@ -116,15 +113,16 @@ python3 scripts/containerized_submission_smoke.py \
 
 The smoke entrypoint records `runner_image_or_hosted_version` from Docker image
 inspection. If that inspection reports the image missing, it pulls the image
-and inspects again; use `--image` for a non-default pinned runner image.
+and inspects again. Use `--image` for a non-default pinned runner image.
 
 Public CI runs the same isolation mechanism with an ephemeral rehearsal pack.
-That rehearsal verifies container constraints, rendered-context-only mounting,
+The rehearsal checks container constraints, rendered-context-only mounting,
 private-manifest read denial, scorer-controlled evaluation, cleanup, and
 public-output redaction. It cannot satisfy the release gate because the emitted
 scope is `rehearsal`, not `release_candidate`.
+
 Release-candidate smoke evidence must replace all angle-bracket placeholders
-with concrete values; placeholders embedded inside required strings, such as
+with concrete values. Placeholders embedded inside required strings, such as
 `runner:<digest>` or `--private-pack <active-pack>`, are rejected. The
 validator also rejects unresolved text markers such as `TODO`, `TBD`,
 `unknown`, and `n/a`, plus local absolute paths, anywhere in hosted smoke
@@ -132,7 +130,7 @@ evidence before it can count toward the release gate.
 
 ## Rotating Private Packs
 
-Private packs follow `docs/holdout-rotation-protocol.md`.
+Private packs follow [`private-holdout-lifecycle.md`](private-holdout-lifecycle.md).
 
 The public-safe operation checklist is tracked at
 `artifact/private-holdout-operation-runbook.json`. It is runbook evidence only,
@@ -140,12 +138,12 @@ not private holdout evidence.
 
 For community operation, each release must declare:
 
-- active private-pack version;
-- shadow private-pack version, if any;
-- score-policy version;
-- evidence-contract version;
-- benchmark fingerprint;
-- pack compatibility statement;
+- active private-pack version,
+- shadow private-pack version, if any,
+- score-policy version,
+- evidence-contract version,
+- benchmark fingerprint,
+- pack compatibility statement,
 - retirement date or next review trigger.
 
 When a pack rotates, older accepted rows become `legacy_snapshot` unless the
@@ -172,15 +170,15 @@ baselines.
 A reviewable run bundle should follow `artifact/run-bundle.md`. For v1, the
 attestable bundle should additionally include:
 
-- submitter identity or organization handle;
-- runner image digest or hosted runner version;
-- private-pack version, redacted to version only;
-- benchmark fingerprint;
-- comparability key;
-- source-summary hashes;
-- repeated-run source IDs;
-- maintainer validation timestamp;
-- reviewer decision status;
+- submitter identity or organization handle,
+- runner image digest or hosted runner version,
+- private-pack version, redacted to version only,
+- benchmark fingerprint,
+- comparability key,
+- source-summary hashes,
+- repeated-run source IDs,
+- maintainer validation timestamp,
+- reviewer decision status,
 - declaration that no private artifacts are included in public output.
 
 Signing can be added later, but unsigned bundles must still be hash-addressable
@@ -190,10 +188,10 @@ and tied to immutable source summaries.
 
 Maintainers should accept appeals only for:
 
-- infrastructure failures;
-- documented runner misconfiguration;
-- scorer bug;
-- private-pack flaw;
+- infrastructure failures,
+- documented runner misconfiguration,
+- scorer bug,
+- private-pack flaw,
 - row metadata or attribution error.
 
 Appeals should not reveal private tasks. If an appeal identifies a real scoring
@@ -204,19 +202,19 @@ with a public-safe explanation.
 
 Before calling the benchmark v1/community-ready, maintainers need:
 
-- at least one active and one candidate or shadow private pack;
-- protected private execution on the intended maintainer platform;
-- repeated no-tools and tool-agent private-holdout baselines;
-- public validation and privacy scans passing on the release commit;
-- external AppSec, benchmark/evals, and AI-agent/tooling review dispositions;
+- at least one active and one candidate or shadow private pack,
+- protected private execution on the intended maintainer platform,
+- repeated no-tools and tool-agent private-holdout baselines,
+- public validation and privacy scans passing on the release commit,
+- external AppSec, benchmark/evals, and AI-agent/tooling review dispositions,
 - a documented hosted or fully containerized submission path with a passing
-  smoke check;
+  smoke check,
 - a public row publication policy that separates accepted, stale, legacy, and
   deprecated rows.
 
 The final report and IEEE scaffold refresh procedure is tracked in
 `artifact/v1-paper-readiness-runbook.json`. That file is a checklist for
-claim-boundary, table, chart, LaTeX, and publication-rule checks; it is not
+claim-boundary, table, chart, LaTeX, and publication-rule checks. It is not
 release-candidate paper readiness evidence. Release-candidate paper readiness
 also requires `docs/v1-paper-readiness.json` to record the exact table-refresh,
 chart-refresh, chart-diff, paper-table-diff, and `latexmk` verification
@@ -224,7 +222,7 @@ commands plus a concrete LaTeX result and `YYYY-MM-DD` verification date.
 
 The final release-candidate validation procedure is tracked in
 `artifact/v1-release-candidate-validation-runbook.json`. That file is a
-checklist for collecting external release evidence; it is not release evidence
+checklist for collecting external release evidence. It is not release evidence
 and does not make the repository v1/community-ready.
 
 Until then, repository submissions and public runs should be labeled diagnostic

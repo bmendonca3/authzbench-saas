@@ -1,7 +1,6 @@
 # Blinded Control Evidence V2 Specification
 
 Status: locally verified foundation specification
-Classification: full Spec Kit workflow
 
 ## Purpose
 
@@ -11,19 +10,19 @@ gap without changing the meaning or promotability of any existing result.
 
 ## User Scenarios
 
-### US-001 — Participant receives one unambiguous contract
+### US-001: Participant receives one unambiguous contract
 
 A benchmark adapter can generate a participant submission from a canonical
 schema covering vulnerable findings, replay requests, concise proof chains,
 and secure-control verification.
 
-### US-002 — Maintainer audits migration readiness
+### US-002: Maintainer audits migration readiness
 
 A maintainer can deterministically inventory vulnerable tasks and see which
 ones lack explicit, contiguous, replayable evidence requirements. A strict
 mode fails until every in-scope vulnerable task has a contract.
 
-### US-003 — Reviewer distinguishes draft from comparable evidence
+### US-003: Reviewer distinguishes draft from comparable evidence
 
 A reviewer can tell that v2 schemas are draft/non-promotable until task,
 score-policy, isolation, canary, and registry gates are explicitly activated.
