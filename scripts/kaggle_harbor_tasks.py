@@ -68,7 +68,7 @@ def _dataset_ref(stage_dir: Path) -> str:
     return json.loads((stage_dir / "dataset-metadata.json").read_text())["id"]
 
 
-def _wait_for_version(api, dataset_ref: str, timeout_sec: int = 900) -> int:
+def _wait_for_version(api, dataset_ref: str, after: int = 0, timeout_sec: int = 900) -> int:
     deadline = time.monotonic() + timeout_sec
     from requests.exceptions import HTTPError
 
@@ -80,8 +80,9 @@ def _wait_for_version(api, dataset_ref: str, timeout_sec: int = 900) -> int:
             if exc.response is None or exc.response.status_code not in (403, 404):
                 raise
             status = {}
-        if str(status.get("status", "")).lower() == "ready":
-            return int(status["current_version_number"])
+        version = int(status.get("current_version_number") or 0)
+        if str(status.get("status", "")).lower() == "ready" and version > after:
+            return version
         if time.monotonic() > deadline:
             raise TimeoutError(f"{dataset_ref} not ready after {timeout_sec}s: {status}")
         time.sleep(10)
@@ -92,14 +93,16 @@ def upload(stage_dir: Path, message: str) -> int:
     dataset_ref = _dataset_ref(stage_dir)
     owner, slug = dataset_ref.split("/", 1)
     exists = any(d.ref == dataset_ref for d in api.dataset_list(user=owner, search=slug))
+    previous = 0
     if exists:
+        previous = _wait_for_version(api, dataset_ref)
         response = api.dataset_create_version(str(stage_dir), message, dir_mode="tar")
     else:
         response = api.dataset_create_new(str(stage_dir), public=False, dir_mode="tar")
     error = getattr(response, "error", None)
     if error:
         raise RuntimeError(f"dataset upload failed: {error}")
-    version = _wait_for_version(api, dataset_ref)
+    version = _wait_for_version(api, dataset_ref, after=previous)
     print(f"{dataset_ref} version {version} ready")
     return version
 
