@@ -30,7 +30,8 @@ network_mode = "no-network"
 
 [agent]
 timeout_sec = 600.0
-network_mode = "public"
+network_mode = "allowlist"
+allowed_hosts = ["mp-staging.kaggle.net"]
 
 [environment]
 network_mode = "public"

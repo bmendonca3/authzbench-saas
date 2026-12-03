@@ -626,7 +626,7 @@ def validate_harbor_dataset_skeleton(dataset_dir: Path) -> dict[str, Any]:
                 if verifier.get("network_mode") != "no-network":
                     errors.append(f"{rel_task_dir}: verifier.network_mode must be no-network")
                 live_lane = manifest.get("harness_lane") == "live_http_tool_agent"
-                expected_agent_network = "allowlist" if live_lane else "public"
+                expected_agent_network = "allowlist"
                 expected_environment_network = "no-network" if live_lane else "public"
                 if agent.get("network_mode") != expected_agent_network:
                     errors.append(f"{rel_task_dir}: agent.network_mode must be {expected_agent_network}")

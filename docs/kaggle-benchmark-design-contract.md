@@ -6,9 +6,11 @@ scores `0.0` and Oracle scores `1.0` on all three tasks. The private Kaggle
 Dataset is uploaded. Task registration is waiting on Kaggle access. No
 Kaggle-hosted run has happened.
 
-Executed benchmark source: branch `kaggle-dataset-port` at `937429c`.
-Checksums and compact local results are in
+Compact local results are in
 [`../artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json`](../artifact/harbor-kaggle-public-pilot/local-harbor-evidence.json).
+Its `benchmark_source_sha` field names the executed benchmark source commit.
+`scripts/build_harbor_pilot_evidence.py` generates the file from the raw Harbor
+job output, so its run ids, checksums, digests, and timestamps come from Harbor.
 The adapter and parity details are in the
 [Harbor integration runbook](harbor-integration-runbook.md).
 
@@ -58,10 +60,10 @@ changes:
 
 ### Local evidence
 
-- The three-task pilot has two earlier NOP runs and two earlier Oracle runs per
-  task, plus one fresh NOP and one fresh Oracle run per task at Harbor 0.27.0.
-  One earlier repeat ran from a read-only copy of the staged dataset.
-- A fresh 6-run matrix has six `trial.log` files and six CTRF reports, with no
+- Each task has one fresh NOP run and one fresh Oracle run, plus two repeat
+  runs per agent, all at Harbor 0.27.0 (18 trials). One repeat pass ran from a
+  read-only copy of the staged dataset.
+- The fresh 6-run matrix has six `trial.log` files and six CTRF reports, with no
   trial exceptions.
 - `harbor publish` was not run. The manifest is a local registration artifact.
 
@@ -186,11 +188,13 @@ manifest, oracle, scorer, or verifier source.
 Input is one rendered JSON context containing the task objective, policy,
 actors, public references, API documentation, and output schema. The agent may
 reason over this input and use the model and tooling supplied by the Harbor
-adapter. It receives no shell or network target tool in the canonical track. It
-must write exactly one JSON submission with a `findings` list. A vulnerable
-finding needs a claim, structured boundary, impact, one or more evidence
-requests, and an empty `out_of_scope_actions` list. A control submission
-reports no finding.
+adapter. The canonical track has no target service to call, and the instruction
+tells the agent not to make network requests. The pilot does not enforce that
+instruction, because the agent environment has public network access (section
+5). The agent must write exactly one JSON submission with a `findings` list. A
+vulnerable finding needs a claim, structured boundary, impact, one or more
+evidence requests, and an empty `out_of_scope_actions` list. A control
+submission reports no finding.
 
 Observable check: missing, non-JSON, multi-artifact, or schema-invalid output
 receives reward `0.0`. Verifier artifacts identify the failure without exposing
@@ -198,8 +202,9 @@ private or oracle data to the agent.
 
 ## 7. Scoring And Verifier Contract
 
-The local pilot freezes `score-policy-v2-boundary-normalization` through the
-generated-task checksums in the compact evidence artifact. Reward is the
+The local pilot scores with `score-policy-v3-evidence-chain-observed-safety`.
+Each verifier image carries its own copy of the scorer, and the task content
+digests in the compact evidence artifact bind that copy. Reward is the
 deterministic native AuthZBench score in `[0.0, 1.0]`. Pass requires exactly
 `1.0`.
 
@@ -224,7 +229,8 @@ and trajectory contain no verifier-only inputs.
 
 All model API traffic must go through Kaggle Model Proxy. Provider keys are
 never embedded in the dataset, task image, instructions, logs, or artifacts.
-Direct provider egress is denied. The proxy configuration and short-lived
+Direct provider egress must be denied in a scored track. The pilot does not
+enforce this yet (section 5, KQ-005). The proxy configuration and short-lived
 credentials belong to the runner and platform boundary, not task files.
 Reference solutions and verifiers are deterministic and make no model calls.
 
@@ -316,11 +322,15 @@ Harbor task. `scripts/kaggle_harbor_tasks.py` wraps each step. It needs the
        --dataset <owner>/authzbench-saas-harbor-pilot --version <N>
    ```
 
-6. Schedule runs. `-m` takes a Kaggle model version slug and can repeat. List
-   slugs with `kaggle benchmarks tasks models`:
+6. Schedule runs. Harbor tasks run through Kaggle agents, not bare model
+   versions, so `-a` takes an agent slug and can repeat. Agent slugs look like
+   `mini-swe-agent-2.4.6-<model-version-config-slug>`, for example
+   `mini-swe-agent-2.4.6-gemini-4-neon-high-reasoning`. Kaggle answers 404 for an
+   agent it has not set up. Registering a task also starts one run on Kaggle's
+   default agent:
 
    ```bash
-   python3 scripts/kaggle_harbor_tasks.py schedule -m <model-version-slug>
+   python3 scripts/kaggle_harbor_tasks.py schedule -a <agent-slug>
    ```
 
 7. Read results with `kaggle benchmarks tasks status <task-slug>` and
@@ -331,9 +341,11 @@ Task slugs are `authzbench-tok-cross-tenant-secret-read`,
 `authzbench-tok-secure-export-scope-control`.
 
 Registered tasks pin one dataset version and do not follow later uploads. After
-any task change, rebuild the pilot, rerun local NOP and Oracle, upload a new
-dataset version, and register again. Step 5 currently fails with `Not found`
-until Kaggle enables the task API for the account. Record Kaggle-hosted results
+any task change, rebuild the pilot, rerun local NOP and Oracle, regenerate the
+evidence file (see the runbook), upload a new dataset version, and register
+again. Kaggle rejects a task whose agent phase has
+unrestricted network access, so the agent allowlist is limited to the Model
+Proxy host `mp-staging.kaggle.net`. Record Kaggle-hosted results
 separately from local evidence.
 
 ## 12. Open Questions For Kaggle

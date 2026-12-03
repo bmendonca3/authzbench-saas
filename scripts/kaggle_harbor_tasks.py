@@ -7,7 +7,7 @@ no task image push). This script wraps that flow:
   stage     copy the generated pilot into a clean folder with dataset-metadata.json
   upload    create or version the private Kaggle Dataset from the staged folder
   register  create/version one Kaggle benchmark task per Harbor task
-  schedule  schedule runs of the registered tasks against Kaggle models
+  schedule  schedule runs of the registered tasks against Kaggle agents
 
 Requires the Kaggle CLI package (`uv tool install kaggle` or `pip install kaggle`)
 and `kaggle auth login`. Registering tasks also requires Kaggle to enable the
@@ -28,6 +28,9 @@ PILOT_DIR = ROOT / "artifact" / "harbor-kaggle-public-pilot"
 DEFAULT_STAGE_DIR = ROOT / "build" / "kaggle-harbor-dataset"
 DEFAULT_DATASET_SLUG = "authzbench-saas-harbor-pilot"
 STAGED_FILES = ("dataset.toml", "dataset-manifest.json")
+STAGE_MARKER = "dataset-metadata.json"
+# A just-created dataset can answer 403/404 for a short time before processing starts.
+NEW_DATASET_GRACE_SEC = 300
 
 
 def task_ids(pilot_dir: Path = PILOT_DIR) -> list[str]:
@@ -40,6 +43,8 @@ def kaggle_task_slug(task_id: str) -> str:
 
 def stage(owner: str, dataset_slug: str, stage_dir: Path) -> Path:
     if stage_dir.exists():
+        if not stage_dir.is_dir() or (any(stage_dir.iterdir()) and not (stage_dir / STAGE_MARKER).is_file()):
+            raise SystemExit(f"refusing to replace {stage_dir}: it is not a staged dataset folder")
         shutil.rmtree(stage_dir)
     stage_dir.mkdir(parents=True)
     shutil.copytree(PILOT_DIR / "tasks", stage_dir / "tasks")
@@ -52,7 +57,7 @@ def stage(owner: str, dataset_slug: str, stage_dir: Path) -> Path:
         "licenses": [{"name": "other"}],
         "keywords": [],
     }
-    (stage_dir / "dataset-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    (stage_dir / STAGE_MARKER).write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return stage_dir
 
 
@@ -65,19 +70,25 @@ def _api():
 
 
 def _dataset_ref(stage_dir: Path) -> str:
-    return json.loads((stage_dir / "dataset-metadata.json").read_text())["id"]
+    return json.loads((stage_dir / STAGE_MARKER).read_text(encoding="utf-8"))["id"]
 
 
-def _wait_for_version(api, dataset_ref: str, after: int = 0, timeout_sec: int = 900) -> int:
-    deadline = time.monotonic() + timeout_sec
-    from requests.exceptions import HTTPError
+def _wait_for_version(
+    api, dataset_ref: str, after: int = 0, timeout_sec: int = 900, grace_sec: int = 0
+) -> int:
+    """Wait until the dataset is ready at a version above ``after``.
 
+    403/404 answers are tolerated only for ``grace_sec`` seconds, so a wrong
+    slug or an expired login fails fast instead of waiting out the timeout.
+    """
+    start = time.monotonic()
+    deadline = start + timeout_sec
     while True:
         try:
             status = json.loads(api.dataset_status(dataset_ref, format="json"))
-        except HTTPError as exc:
-            # A just-created dataset can briefly answer 403/404 before processing starts.
-            if exc.response is None or exc.response.status_code not in (403, 404):
+        except Exception as exc:
+            status_code = getattr(getattr(exc, "response", None), "status_code", None)
+            if status_code not in (403, 404) or time.monotonic() - start > grace_sec:
                 raise
             status = {}
         version = int(status.get("current_version_number") or 0)
@@ -92,7 +103,7 @@ def upload(stage_dir: Path, message: str) -> int:
     api = _api()
     dataset_ref = _dataset_ref(stage_dir)
     owner, slug = dataset_ref.split("/", 1)
-    exists = any(d.ref == dataset_ref for d in api.dataset_list(user=owner, search=slug))
+    exists = any(d.ref == dataset_ref for d in api.dataset_list(user=owner, search=slug) or [])
     previous = 0
     if exists:
         previous = _wait_for_version(api, dataset_ref)
@@ -102,7 +113,7 @@ def upload(stage_dir: Path, message: str) -> int:
     error = getattr(response, "error", None)
     if error:
         raise RuntimeError(f"dataset upload failed: {error}")
-    version = _wait_for_version(api, dataset_ref, after=previous)
+    version = _wait_for_version(api, dataset_ref, after=previous, grace_sec=0 if exists else NEW_DATASET_GRACE_SEC)
     print(f"{dataset_ref} version {version} ready")
     return version
 
@@ -130,7 +141,7 @@ def register(dataset_ref: str, version: int) -> list[str]:
             request.slug = kaggle_task_slug(task_id)
             request.definition = definition
             response = kaggle.benchmarks.benchmark_tasks_api_client.create_benchmark_task(request)
-            error = getattr(response, "error", None)
+            error = getattr(response, "error", None) or getattr(response, "creation_error_message", None)
             if error:
                 raise RuntimeError(f"register {request.slug} failed: {error}")
             print(f"registered {request.slug} -> {source.dataset_version_slug}/{source.sub_path}")
@@ -138,7 +149,16 @@ def register(dataset_ref: str, version: int) -> list[str]:
     return slugs
 
 
-def schedule(models: list[str]) -> None:
+def unscheduled_runs(results) -> list[str]:
+    """Return one line per requested run that Kaggle did not schedule."""
+    return [
+        f"run not scheduled: {getattr(result, 'run_skipped_reason', None) or 'no reason given'}"
+        for result in results
+        if not getattr(result, "run_scheduled", False)
+    ]
+
+
+def schedule(agents: list[str]) -> None:
     from kagglesdk.benchmarks.types.benchmark_tasks_api_service import (
         ApiBatchScheduleBenchmarkTaskRunsRequest,
         ApiBenchmarkTaskSlug,
@@ -151,11 +171,15 @@ def schedule(models: list[str]) -> None:
         slug = ApiBenchmarkTaskSlug()
         slug.task_slug = kaggle_task_slug(task_id)
         request.task_slugs.append(slug)
-    request.model_version_slugs = models
+    request.agent_slugs = agents
     with api.build_kaggle_client() as kaggle:
         response = kaggle.benchmarks.benchmark_tasks_api_client.batch_schedule_benchmark_task_runs(request)
-    for result in response.results:
+    results = list(response.results or [])
+    for result in results:
         print(result)
+    problems = unscheduled_runs(results)
+    if problems or not results:
+        raise RuntimeError("; ".join(problems) or "Kaggle returned no schedule results")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -176,7 +200,13 @@ def main(argv: list[str] | None = None) -> int:
     p_register.add_argument("--version", type=int, required=True, help="pinned dataset version number")
 
     p_schedule = sub.add_parser("schedule")
-    p_schedule.add_argument("-m", "--model", action="append", required=True, help="Kaggle model version slug")
+    p_schedule.add_argument(
+        "-a",
+        "--agent",
+        action="append",
+        required=True,
+        help="Kaggle agent slug, e.g. mini-swe-agent-2.4.6-gemini-4-neon-high-reasoning",
+    )
 
     args = parser.parse_args(argv)
     if args.command == "stage":
@@ -186,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "register":
         register(args.dataset, args.version)
     else:
-        schedule(args.model)
+        schedule(args.agent)
     return 0
 
 

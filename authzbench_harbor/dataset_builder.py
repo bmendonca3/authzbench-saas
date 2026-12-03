@@ -21,6 +21,7 @@ from authzbench_harbor.public_pilot import (
 
 
 SCHEMA_VERSION = "harbor-dataset-skeleton-v1"
+KAGGLE_MODEL_PROXY_HOSTS = ["mp-staging.kaggle.net"]
 
 
 def verifier_source_set_sha256(root: Path) -> str:
@@ -374,11 +375,15 @@ def _task_toml(
                 "preserve AUTHZBENCH_AGENT_ID-equivalent request correlation",
             ]
         )
-    # Harbor installs and runs model agents inside the agent environment, so the
-    # no_tools lane needs egress for agent setup and Model Proxy inference. It
-    # has no target service; the oracle and scorer stay in the offline verifier.
+    # The no_tools lane has no target service, so the agent only needs to reach
+    # Kaggle's Model Proxy for inference. Kaggle rejects tasks whose agent phase
+    # has unrestricted network access. The oracle and scorer stay in the
+    # offline verifier.
     if harness_lane == "no_tools":
-        agent_network_lines = ['network_mode = "public"']
+        agent_network_lines = [
+            'network_mode = "allowlist"',
+            f"allowed_hosts = {_toml_list(KAGGLE_MODEL_PROXY_HOSTS)}",
+        ]
     else:
         agent_network_lines = [
             'network_mode = "allowlist"',

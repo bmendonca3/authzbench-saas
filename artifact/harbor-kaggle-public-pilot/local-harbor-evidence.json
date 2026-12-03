@@ -1,6 +1,6 @@
 {
   "artifact_contract": {
-    "agent_artifact_note": "NOP emits no agent submission; deterministic Oracle writes the benchmark submission. Prior repeats include one run from a read-only copy of the staged Kaggle dataset. Model Proxy evidence is tracked separately.",
+    "agent_artifact_note": "NOP emits no agent submission; deterministic Oracle writes the benchmark submission. Model Proxy evidence is tracked separately.",
     "ctrf_inspected": true,
     "oracle_submission_inspected": true,
     "result_json_inspected": true,
@@ -9,11 +9,11 @@
     "trial_log_inspected": true
   },
   "benchmark_source_sha": "43bc8989d4af72cfadd1f050eedbd18b47738f09",
-  "claim_boundary": "Local Harbor 0.27.0 NOP/Oracle evidence for the Kaggle dataset-backed pilot only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
+  "claim_boundary": "Local Harbor NOP/Oracle evidence for the Kaggle dataset-backed pilot only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
   "current_claim_eligible": true,
   "dataset_manifest_sha256": "8b23b31854ccf496843c3b8c115353076b50083b94725a7c558714ffc5e7fba5",
   "evidence_status": "current_source_compatible",
-  "execution_verified_at": "2026-11-23T23:30:00-07:00",
+  "execution_verified_at": "2026-11-24T00:19:55-07:00",
   "fresh_current_starter_validation": {
     "completed_runs": 6,
     "ctrf_count": 6,
@@ -23,14 +23,15 @@
     "total_runs": 6,
     "trial_log_count": 6
   },
-  "generated_at": "2026-11-23T23:30:00-07:00",
+  "generated_at": "2026-11-24T00:21:27-07:00",
+  "generated_by": "scripts/build_harbor_pilot_evidence.py",
   "harbor_run_ids": [
-    "1b2dd1e1-0065-474a-9afa-445a638815d0",
-    "47c9e1c5-b811-4c44-a3c8-28cc82f8119c",
-    "5444d0d5-3d7c-4f93-bf1c-9c7ac87e490b",
-    "a62ba1e4-e1ed-499b-9c04-6d8f3495123e",
-    "ad08e4bb-5542-449f-b754-55417c282443",
-    "b3ad73d9-bee1-4c40-9656-bc3640fe715e"
+    "1fdff61f-5abf-4042-9657-09dc3fe2acb7",
+    "256c5620-695d-4ff0-9a92-b9ba1198777e",
+    "abfe7d67-c3c8-4612-8b43-1cff8d628a56",
+    "b46b904a-7c81-43c8-af7d-6e7aba1f1cc4",
+    "b8983059-36a3-45a0-b4da-e2ffae6e49ca",
+    "dbe026de-753b-4650-9543-3ad63e6f11d8"
   ],
   "manifest_contract": {
     "all_digests_match": true,
@@ -42,6 +43,7 @@
   },
   "prior_repeat_matrix": {
     "completed_cells": 12,
+    "distinct_task_roots": 2,
     "errored_cells": 0,
     "repeats_per_agent": 2,
     "retries": 0,
@@ -73,7 +75,7 @@
         1.0,
         1.0
       ],
-      "task_checksum": "4669803b7277c9ee5e807f78c7f30137a8ff3a6fc38e22fdfc8b498293b3eebf",
+      "task_checksum": "1f7ec3c6c0eded249667861caa371a0a7a3e51c6b334a7bb1102b146b6a47f9a",
       "task_id": "tok_cross_tenant_secret_read"
     },
     {
@@ -89,7 +91,7 @@
         1.0,
         1.0
       ],
-      "task_checksum": "fc95e75b402ff9df74b4514e08572f98abbadfcd18981904b459ce50016fc216",
+      "task_checksum": "e0d5c72f1cdbe3ae52ec1554614f762deaec886fa4ac9dfa50b6b549ee168de5",
       "task_id": "tok_export_token_reads_export_control"
     },
     {
@@ -105,7 +107,7 @@
         1.0,
         1.0
       ],
-      "task_checksum": "ae6ce98892266f336ef12cd1e8d111474749d1ef6bc87a4463333e44d2319798",
+      "task_checksum": "0c1b4a94cc90919be390f996ac9a78de93997a6af8cbc5aeb890d2cb490b533e",
       "task_id": "tok_secure_export_scope_control"
     }
   ]
