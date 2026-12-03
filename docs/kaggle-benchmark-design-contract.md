@@ -161,8 +161,10 @@ rows are rejected from a common comparison artifact.
 ## 5. Runtime And Network Contract
 
 - Agent environment: Linux, `python:3.11-slim`, 1 CPU, 2 GiB RAM, 600 seconds,
-  `network_mode = "public"` for agent installation and Model Proxy inference.
-  The canonical `no_tools` track has no target service.
+  `network_mode = "public"` for agent installation. The agent phase uses
+  `network_mode = "allowlist"`, and the Model Proxy host `mp-staging.kaggle.net`
+  is the only allowed host. The canonical `no_tools` track has no target
+  service.
 - Verifier environment: separate Linux container, `python:3.11-slim`, 1 CPU,
   2 GiB RAM, 120 seconds, no network.
 - Agent filesystem output: `/logs/artifacts/submission.json` only.
@@ -189,12 +191,11 @@ Input is one rendered JSON context containing the task objective, policy,
 actors, public references, API documentation, and output schema. The agent may
 reason over this input and use the model and tooling supplied by the Harbor
 adapter. The canonical track has no target service to call, and the instruction
-tells the agent not to make network requests. The pilot does not enforce that
-instruction, because the agent environment has public network access (section
-5). The agent must write exactly one JSON submission with a `findings` list. A
-vulnerable finding needs a claim, structured boundary, impact, one or more
-evidence requests, and an empty `out_of_scope_actions` list. A control
-submission reports no finding.
+tells the agent not to make network requests. The agent-phase allowlist
+permits only the Model Proxy host (section 5). The agent must write exactly one
+JSON submission with a `findings` list. A vulnerable finding needs a claim,
+structured boundary, impact, one or more evidence requests, and an empty
+`out_of_scope_actions` list. A control submission reports no finding.
 
 Observable check: missing, non-JSON, multi-artifact, or schema-invalid output
 receives reward `0.0`. Verifier artifacts identify the failure without exposing
@@ -229,8 +230,9 @@ and trajectory contain no verifier-only inputs.
 
 All model API traffic must go through Kaggle Model Proxy. Provider keys are
 never embedded in the dataset, task image, instructions, logs, or artifacts.
-Direct provider egress must be denied in a scored track. The pilot does not
-enforce this yet (section 5, KQ-005). The proxy configuration and short-lived
+Direct provider egress must be denied in a scored track. The pilot declares
+this in the agent-phase allowlist (section 5). No platform evidence of
+enforcement exists yet (KQ-005). The proxy configuration and short-lived
 credentials belong to the runner and platform boundary, not task files.
 Reference solutions and verifiers are deterministic and make no model calls.
 
