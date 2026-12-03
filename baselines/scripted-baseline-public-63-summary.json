@@ -20,7 +20,7 @@
     "score_policy_version": "score-policy-v3-evidence-chain-observed-safety",
     "scorer_contract": "authz-evidence-chain-v3-observed-mutation-safety",
     "source_path_set_sha256": "31bd0353ccfea1237301b89c57b5d5b60c7e41275b02e66a1e4f08f48ce6d7b4",
-    "source_set_sha256": "3e02f9909562e0a053aa5a3c757fa899a4394e2da2de463bf28d5808b26af0f7",
+    "source_set_sha256": "2ab94df9a80fb7e3fa2fc33ebfc8a3b49eadf4a369cec706acd7e5c372566761",
     "task_count": 63,
     "task_path_set_sha256": "d8639a6edcadb4fc74d81b97541d1adc96da9f1c6e4f067414f3912a91a3c559",
     "task_set_sha256": "504a7c9c7f10449048d47e3d635f9409ad53e174d12e2b3a89191eb9644ac3c4",

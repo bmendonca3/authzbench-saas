@@ -13,12 +13,12 @@ name = "bmendonca3"
 
 [[tasks]]
 name = "authzbench-saas/tok_cross_tenant_secret_read"
-digest = "sha256:c18b364bda9e5bef98134768ae47dea04308c91e42e47070faf00b220266523c"
+digest = "sha256:57d8b50f055d0b22e661d70d3f4a513f2576005fe282be7a8a78e72652cafe72"
 
 [[tasks]]
 name = "authzbench-saas/tok_export_token_reads_export_control"
-digest = "sha256:e76a3f45aa7ceb9dfa95a320324a0f28d36ba2f1b6a2d8bfd5f238570225c188"
+digest = "sha256:29cdb0b966c4aa0e2dc4a3fcfa362523ff9bd5507148967115883b8140ae5715"
 
 [[tasks]]
 name = "authzbench-saas/tok_secure_export_scope_control"
-digest = "sha256:b0f5c3a696893eb99a5bef9d60a26ec3b1783fbc418fb66ad7b3191f5edf914a"
+digest = "sha256:7e1c39419d7538369179d77c6c6eb04fc78e26136d266f28717c90ae108615cd"
