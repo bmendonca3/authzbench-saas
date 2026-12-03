@@ -87,7 +87,7 @@ def run_scorer_bridge(
             },
         }
 
-    reward = float(score.get("score") or 0.0)
+    reward = 1.0 if score.get("passed") else 0.0
     expected_vulnerable = bool(task.get("expected_vulnerable"))
     findings = submission.get("findings", [])
     false_positive = bool(not expected_vulnerable and findings)
