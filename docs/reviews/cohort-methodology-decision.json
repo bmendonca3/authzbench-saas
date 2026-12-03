@@ -4,7 +4,7 @@
   "public_claim_boundary": "This is a public-safe pending methodology decision. It does not expose private task details, prove public/private cluster disjointness, establish a numeric minimum, admit a scored cohort, or make the benchmark launch-ready.",
   "source_bindings": {
     "cohort_contract_path": "artifact/scored-cohort-contract.v1.json",
-    "cohort_contract_sha256": "10c748ff334824eada15801384395aba8957cfb15150980a69c11b25a0962b0c",
+    "cohort_contract_sha256": "e14e4aea3ceaa1625f2aa9dd9363d28fb8c656239d955684ecac1d3c317dd733",
     "public_manifest_set_sha256": "b8324849e983b2a130eaa3d203e0a8f33654c4622340d04c9bdf2fdabbe92c0e",
     "private_summary_paths": [
       "artifact/private-holdout-active-public-summary.json",

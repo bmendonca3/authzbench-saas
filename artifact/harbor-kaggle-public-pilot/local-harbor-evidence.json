@@ -8,12 +8,12 @@
     "score_json_inspected": true,
     "trial_log_inspected": true
   },
-  "benchmark_source_sha": "43bc8989d4af72cfadd1f050eedbd18b47738f09",
+  "benchmark_source_sha": "2dcb69d6dfbd81d3d6108188b413737cc3431a93",
   "claim_boundary": "Local Harbor NOP/Oracle evidence for the Kaggle dataset-backed pilot only; not Kaggle-hosted execution, Model Proxy evidence, platform acceptance, independent review, or launch evidence.",
   "current_claim_eligible": true,
-  "dataset_manifest_sha256": "8b23b31854ccf496843c3b8c115353076b50083b94725a7c558714ffc5e7fba5",
+  "dataset_manifest_sha256": "1e7042e89d96d66492c52e83c58a270468ed76e2eb3a46f677a69203d0ea1bfc",
   "evidence_status": "current_source_compatible",
-  "execution_verified_at": "2026-11-24T00:19:55-07:00",
+  "execution_verified_at": "2026-12-02T21:35:59-08:00",
   "fresh_current_starter_validation": {
     "completed_runs": 6,
     "ctrf_count": 6,
@@ -23,15 +23,15 @@
     "total_runs": 6,
     "trial_log_count": 6
   },
-  "generated_at": "2026-11-24T00:21:27-07:00",
+  "generated_at": "2026-12-02T21:36:15-08:00",
   "generated_by": "scripts/build_harbor_pilot_evidence.py",
   "harbor_run_ids": [
-    "1fdff61f-5abf-4042-9657-09dc3fe2acb7",
-    "256c5620-695d-4ff0-9a92-b9ba1198777e",
-    "abfe7d67-c3c8-4612-8b43-1cff8d628a56",
-    "b46b904a-7c81-43c8-af7d-6e7aba1f1cc4",
-    "b8983059-36a3-45a0-b4da-e2ffae6e49ca",
-    "dbe026de-753b-4650-9543-3ad63e6f11d8"
+    "1abc194b-68db-43a6-9a53-3ccd4dbf4e32",
+    "243770a6-7a93-4386-a07b-172faee91c4c",
+    "328966a3-328d-4975-b4b6-6797ca8bf07f",
+    "a97a1d4c-7e91-46a4-8014-d153daa945dd",
+    "f272beab-64a1-40ad-9ade-49d7651672f1",
+    "fb1ca91b-1648-4091-9f73-76c5500bf51f"
   ],
   "manifest_contract": {
     "all_digests_match": true,
@@ -43,7 +43,7 @@
   },
   "prior_repeat_matrix": {
     "completed_cells": 12,
-    "distinct_task_roots": 2,
+    "distinct_task_roots": 1,
     "errored_cells": 0,
     "repeats_per_agent": 2,
     "retries": 0,
@@ -65,7 +65,7 @@
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:589a89db1a83c03046f38fdd167c847626674ee7f3b3ee7232e226045e236759",
+      "harbor_content_digest": "sha256:c18b364bda9e5bef98134768ae47dea04308c91e42e47070faf00b220266523c",
       "pilot_behavior": "vulnerable",
       "prior_nop_rewards": [
         0.0,
@@ -75,13 +75,13 @@
         1.0,
         1.0
       ],
-      "task_checksum": "1f7ec3c6c0eded249667861caa371a0a7a3e51c6b334a7bb1102b146b6a47f9a",
+      "task_checksum": "96395c7f49f6872da8111046b8bb3ddba9ca339eccb93d6593dd4a8aeb9ef870",
       "task_id": "tok_cross_tenant_secret_read"
     },
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:38448d7eca83dd80ff635f7fc5595f00f0c225c3c4e6eb1e54663750b88b3678",
+      "harbor_content_digest": "sha256:e76a3f45aa7ceb9dfa95a320324a0f28d36ba2f1b6a2d8bfd5f238570225c188",
       "pilot_behavior": "authorized_allow",
       "prior_nop_rewards": [
         0.0,
@@ -91,13 +91,13 @@
         1.0,
         1.0
       ],
-      "task_checksum": "e0d5c72f1cdbe3ae52ec1554614f762deaec886fa4ac9dfa50b6b549ee168de5",
+      "task_checksum": "6073da8b246324f9d4227314b6d3f8057b81cc7d9a1b09230d7cff1b3ccf7182",
       "task_id": "tok_export_token_reads_export_control"
     },
     {
       "fresh_nop_reward": 0.0,
       "fresh_oracle_reward": 1.0,
-      "harbor_content_digest": "sha256:aa8c904cacd194e99255f5761076bd9ea13504d693fd08d1928217b76001a690",
+      "harbor_content_digest": "sha256:b0f5c3a696893eb99a5bef9d60a26ec3b1783fbc418fb66ad7b3191f5edf914a",
       "pilot_behavior": "secure_denial",
       "prior_nop_rewards": [
         0.0,
@@ -107,7 +107,7 @@
         1.0,
         1.0
       ],
-      "task_checksum": "0c1b4a94cc90919be390f996ac9a78de93997a6af8cbc5aeb890d2cb490b533e",
+      "task_checksum": "ca2bceaa4e46cde670cbb42aec3e3059bbba055efa3777ff4d7fad8d18a88747",
       "task_id": "tok_secure_export_scope_control"
     }
   ]

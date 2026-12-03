@@ -1,5 +1,6 @@
 {
   "adapter_version": "0.1.0",
+  "benchmark_source_sha": "2dcb69d6dfbd81d3d6108188b413737cc3431a93",
   "claim_boundary": "This generated dataset skeleton is not Harbor execution evidence, not Harbor acceptance, and not v1 readiness.",
   "dataset_toml": "dataset.toml",
   "evidence_status": "generated_public_skeleton",
