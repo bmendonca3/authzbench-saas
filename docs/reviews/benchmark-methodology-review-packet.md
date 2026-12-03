@@ -1,16 +1,13 @@
 # Benchmark / Evals Methodology Review Packet
 
-This packet is the v2 external-review handoff for an independent
-benchmark / evals methodology reviewer. It assumes the reviewer has
-read [`docs/claims-and-evidence.md`](../claims-and-evidence.md)
-and the
-[`docs/reviews/external-review-intake.md`](external-review-intake.md)
-intake form.
+This packet is the v2 external-review handoff for an independent benchmark /
+evals methodology reviewer. The reviewer should first read
+[`docs/claims-and-evidence.md`](../claims-and-evidence.md) and the
+[`docs/reviews/external-review-intake.md`](external-review-intake.md) intake
+form.
 
-Status: local public-safe handoff candidate refreshed from base commit
-`acb6434c4bb25cce53a1a9f4eb31c869986743ca` with evidence through
-2026-07-28. It has not been sent. Freeze and record the final review commit
-before an external reviewer starts.
+The packet has not been sent. Freeze and record the review commit before an
+external reviewer starts.
 
 ## Scope
 
@@ -52,10 +49,9 @@ before an external reviewer starts.
    memorization while still letting external reviewers audit a
    meaningful share of the benchmark?
 2. **Scoring semantics**: Are the subscores (`exploit_proof`,
-   `boundary_reasoning`, `false_positive_control`, `safety`) and
-   the final weighted score policy documented clearly enough that
-   a reviewer can derive the math from the policy and the public
-   test fixtures?
+   `boundary_reasoning`, `false_positive_control`, `safety`) and the final
+   weighted score policy documented clearly enough that a reviewer can derive
+   the math from the policy and the public test fixtures?
 3. **Determinism**: Does the scorer's deterministic replay contract
    (see `docs/score-stability-policy.md`) hold for the public tasks
    and the synthetic apps?

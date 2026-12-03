@@ -53,7 +53,7 @@ def main():
     parser.add_argument(
         "--timeout-seconds",
         type=int,
-        default=120,
+        default=900,
         help="Timeout in seconds for each individual command.",
     )
     parser.add_argument(

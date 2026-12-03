@@ -1,7 +1,7 @@
 # Publish Checklist
 
 Publish only from a clean, scrubbed working tree after local validation. The
-intended public host is the public `github.com` account.
+public host is `github.com`.
 
 ## Pre-Publish Gate
 
@@ -21,8 +21,7 @@ intended public host is the public `github.com` account.
 - [ ] release-candidate eligible leaderboard rows live under
       `leaderboard_submissions/**/*.json` or an equivalent protected submission
       bundle, not as repurposed public harness-check examples
-- [ ] baseline registry reports the intended current evidence state before any release claim
-      tag
+- [ ] baseline registry reports the intended current evidence state before any release tag
 - [ ] for any real `v0` tag, rerun strict
       `python3 scripts/validate_v0_release.py` and require `v0_ready: true`
 - [ ] for any real `v0` tag, update `docs/release-evidence.json` only after the
@@ -33,10 +32,8 @@ intended public host is the public `github.com` account.
       passes and no private manifests are staged
 - [ ] private holdout validation reports `leaderboard_suitable: true` for any
       real holdout pack; rehearsal packs must remain `leaderboard_suitable: false`
-- [ ] if using the rehearsal generator, confirm it is treated only as a workflow
-      test and not as private leaderboard evidence
-- [ ] older model/live baseline snapshots are clearly labeled, or rerun before a
-      tagged release
+- [ ] if you use the rehearsal generator, treat its output as a workflow test, not private leaderboard evidence
+- [ ] older model/live baseline snapshots are labeled as such, or rerun before a tagged release
 - [ ] Docker daemon running; if debugging manually, `python3 scripts/container_smoke.py`
       passes against `docker compose up --build -d`
 - [ ] `docs/launch-report.md` updated with the latest verified baseline results
@@ -55,21 +52,6 @@ intended public host is the public `github.com` account.
 - License: MIT
 - Topics: `ai-agents`, `benchmark`, `appsec`, `authorization`, `saas-security`, `owasp-api`
 
-## Suggested Alpha Tag
+## Release Tags
 
-Tag: `alpha-0.0.1-public-scaffold`
-
-Release notes:
-
-- 6 Docker-ready intentionally vulnerable SaaS targets
-- 46 public seeded tasks, including the first public multi-step workflow wave
-- deterministic scorer with backend replay transcripts
-- secure-control tasks for false-positive measurement
-- scripted baseline and stale public model/tool-agent snapshots
-- baseline registry that labels current, stale, and legacy snapshots honestly
-- leaderboard submission validator and ineligible public harness-check example
-- draft launch methodology and leaderboard schema
-
-Do not use a new release label until the relevant release gates in
-[`v0-release-plan.md`](v0-release-plan.md) or [`ROADMAP.md`](../ROADMAP.md) are
-satisfied.
+The tags `v0.0` and `v1.0-internal` exist. Do not create a new release tag until the gates in [`v0-release-plan.md`](v0-release-plan.md) or [`ROADMAP.md`](../ROADMAP.md) are met.

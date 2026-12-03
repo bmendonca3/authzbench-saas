@@ -1,9 +1,6 @@
 # IEEE S&P Paper Scaffold
 
-This folder is a working paper scaffold for the current v1-prep research
-artifact. It is intentionally claim-disciplined: the paper should describe
-AuthZBench-SaaS as a released v0.0 benchmark artifact plus active v1-prep
-methodology foundation, not as a hosted leaderboard or v1/community benchmark.
+This folder is a working scaffold for the paper. The paper describes AuthZBench-SaaS as a released v0.0 benchmark artifact plus the v1-prep methodology. It does not describe a hosted leaderboard or a v1/community benchmark.
 
 ## Source Documents
 
@@ -24,22 +21,17 @@ Shared tables are generated from repository artifacts:
 python3 scripts/generate_paper_tables.py
 ```
 
-After generation, tracked table files should be stable:
+Afterward, the tracked table files should be unchanged:
 
 ```bash
 git diff --exit-code -- paper/shared
 ```
 
-Treat both commands as a reproducibility check before paper commits. A clean
-diff means the shared LaTeX tables still match the tracked benchmark artifacts.
+Run both commands before paper commits. A clean diff means the shared LaTeX tables still match the tracked benchmark artifacts.
 
 ## Figures
 
-Public-safe chart sources live under:
-
-```text
-docs/assets/benchmark-charts/
-```
+Public-safe chart sources are in `docs/assets/benchmark-charts/`.
 
 Likely paper figures:
 
@@ -50,37 +42,24 @@ Likely paper figures:
 - `task-mix`
 - `evidence-readiness`
 
-The current scaffold documents these charts but does not require conversion to
-compile the draft. If figures are added to `main.tex`, convert SVG sources to
-PDF under `paper/ieee-sp/figures/` first and keep the conversion command in this
-README.
+The draft compiles without converting these charts. No figure is included yet. To add one to `main.tex`, convert its SVG source to PDF under `paper/ieee-sp/figures/` and record the conversion command in this README. The sources are:
 
-Figure inclusion is deferred for the current scaffold. The SVG chart sources are
-public-safe and useful for draft planning, but the paper needs a deliberate
-conversion choice before committing figure PDFs:
+- task mix: `docs/assets/benchmark-charts/task-mix.svg`
+- exploit proof vs boundary reasoning: `docs/assets/benchmark-charts/exploit-proven-success.svg` and `docs/assets/benchmark-charts/boundary-reasoning.svg`
+- false-positive rate: `docs/assets/benchmark-charts/false-positive-rate.svg`
+- evidence readiness: `docs/assets/benchmark-charts/evidence-readiness.svg`
 
-- task mix: source `docs/assets/benchmark-charts/task-mix.svg`
-- exploit proof vs boundary reasoning: sources
-  `docs/assets/benchmark-charts/exploit-proven-success.svg` and
-  `docs/assets/benchmark-charts/boundary-reasoning.svg`
-- false-positive rate: source
-  `docs/assets/benchmark-charts/false-positive-rate.svg`
-- evidence readiness: source
-  `docs/assets/benchmark-charts/evidence-readiness.svg`
-
-Before enabling figures in `main.tex`, verify that the converted files are
-readable in a two-column IEEE layout and that they do not imply hosted
-leaderboard operation or private-holdout rankings.
+Before enabling a figure, check that it is readable in a two-column IEEE layout and does not imply hosted leaderboard operation or private-holdout rankings.
 
 ## Build
 
-When the local LaTeX toolchain is available:
+When a LaTeX toolchain is available:
 
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error paper/ieee-sp/main.tex
 ```
 
-The intended class is:
+The class is:
 
 ```tex
 \documentclass[conference,compsoc]{IEEEtran}

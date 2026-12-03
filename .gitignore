@@ -42,3 +42,4 @@ paper/ieee-sp/*.pdf
 # (or similar) and is ignored here as a guardrail.
 docs/release-evidence.v1.json
 /build/
+*.egg-info/

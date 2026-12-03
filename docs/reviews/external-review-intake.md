@@ -1,10 +1,8 @@
 # External Review Intake
 
-Status: public-safe intake form for independent reviewers. This file helps a
-reviewer return evidence in the same shape that
-`docs/reviews/external-review-summary.json` and
-its validator require. It is not review evidence by
-itself.
+This is a public-safe intake form for independent reviewers. It helps a
+reviewer return evidence in the shape that `docs/reviews/external-review-summary.json`
+and its validator require. It is not review evidence by itself.
 
 ## Reviewer Response Form
 
@@ -63,7 +61,7 @@ run provenance, and run-bundle evidence.
   cited tracked path. A pre-existing file is not remediation evidence.
 - A rejected finding needs a concrete public-safe rationale.
 - If the reviewer reports no findings, record one explicit no-finding decision
-  and an accepting overall disposition; do not encode “no findings” as a
+  and an accepting overall disposition. Do not record “no findings” as a
   rejected finding.
 - Run `python3 scripts/validate_v2_external_validation.py` for the public-safe
   pending structure. Run it again with `--require-complete` only after all
@@ -71,8 +69,8 @@ run provenance, and run-bundle evidence.
 
 ## Template-To-Summary Transformation
 
-`external-review-response.template.json` is deliberately not the public summary
-schema. To prepare the canonical summary:
+`external-review-response.template.json` is not the public summary schema. To
+prepare the canonical summary:
 
 1. Start from the template and replace every placeholder with review facts.
 2. Set the top-level `schema_version` to `external-review-summary-v1`.
@@ -82,7 +80,7 @@ schema. To prepare the canonical summary:
    impact.
 5. Keep the corresponding registry lane and summary lane coherent.
 6. Validate the JSON and Markdown summary together with the combined command
-   above. The summary is canonical public evidence; the template is never
+   above. The summary is the canonical public evidence. The template is never
    evidence.
 
 ## Public-Safety Rules

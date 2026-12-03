@@ -1,8 +1,6 @@
 # Host Decision Log Template
 
-Status: Template. Not a completed host decision record.
-
-This decision log tracks key platform configuration choices and policy adoptions decided by the competition host prior to public benchmark launch.
+This is a template, not a completed host decision record. The host fills it in with the platform and policy decisions made before a public benchmark launch.
 
 ## 1. Packet Identity
 - **Repository Commit**: 

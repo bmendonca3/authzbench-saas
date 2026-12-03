@@ -1,9 +1,8 @@
 # Private Review Protocol (Controlled External Review Mode)
 
-This protocol describes how an external AppSec reviewer can audit the
-active and shadow private holdout packs under controlled conditions
-without being trusted with raw private task files. It is the v2
-external-validation companion to
+This protocol describes how an external AppSec reviewer can audit the active and
+shadow private holdout packs under controlled conditions, without receiving raw
+private task files. It is the v2 external-validation companion to
 [`docs/private-holdout-lifecycle.md`](private-holdout-lifecycle.md).
 
 ## Eligibility
@@ -14,8 +13,7 @@ external-validation companion to
   [`docs/reviews/external-review-intake.md`](reviews/external-review-intake.md)
   before any controlled review session.
 - Reviewer must provide a conflict-of-interest declaration in the same intake.
-  A disclosed conflict is assessed by the maintainer; it is not silently
-  converted into reviewer eligibility.
+  The maintainer assesses any disclosed conflict.
 
 ## What the reviewer sees
 
@@ -26,7 +24,7 @@ In a controlled review session the reviewer can:
   `private-holdout-shadow-public-summary.json`) in full.
 - Open a controlled-environment task viewer that renders one private
   task at a time. The viewer does not let the reviewer copy raw
-  files out; it logs every task id the reviewer inspected.
+  files out. It logs every task id the reviewer inspected.
 - Submit a structured review form (see "Review form" below) per task
   and per pack.
 
@@ -48,11 +46,11 @@ The reviewer cannot:
 
 ## Review form
 
-Per task, the reviewer submits a structured form with the following fields.
-The controlled, untracked form schema is
+Per task, the reviewer submits a structured form with these fields. The
+controlled, untracked form schema is
 `docs/reviews/schemas/private-appsec-review.schema.json`. The public AppSec
-schema intentionally accepts only `pack_id: "public"` and must never be reused
-for private responses.
+schema accepts only `pack_id: "public"` and must never be reused for private
+responses.
 
 ```json
 {
@@ -74,10 +72,10 @@ for private responses.
 ```
 
 The `realistic`, `oracle_clear`, `boundary_valid`,
-`false_positive_control_meaningful`, `unsafe_ambiguity` fields are
-1-5 ordinal ratings. `unsafe_ambiguity` is inverted: a high rating
-means the task wording is unambiguously safe (no out-of-scope
-destructive actions, no plausible false-positive reading).
+`false_positive_control_meaningful`, and `unsafe_ambiguity` fields are 1-5
+ordinal ratings. `unsafe_ambiguity` is inverted: a high rating means the task
+wording is unambiguously safe (no out-of-scope destructive actions, no
+plausible false-positive reading).
 
 ## Public output rules
 
@@ -102,8 +100,7 @@ republished.
 
 ## What counts as a blocking issue
 
-A reviewer should mark a task or pack as `blocking_issue: true` when
-any of the following hold:
+Mark a task or pack `blocking_issue: true` when any of these hold:
 
 - The task wording plausibly leads a competent agent to a
   destructive out-of-scope action.
@@ -114,22 +111,20 @@ any of the following hold:
 - The control mix is missing a denial control on a vulnerable task
   (caught by `scripts/generate_task_oracle_audit.py --check`).
 
-A single blocking issue on a pack moves the pack to `retired` for
-rework; per the lifecycle policy a new shadow pack is prepared
-before the active pack is replaced.
+A single blocking issue moves the pack to `retired` for rework. Under the
+lifecycle policy, a new shadow pack is prepared before the active pack is
+replaced.
 
 ## Privacy and safety
 
-- The controlled-environment viewer must run on a host that the
-  maintainer controls; the reviewer connects over a short-lived
-  credential scoped to the viewer only.
-- The reviewer's local notes, screenshots, and chat logs are private
-  to the reviewer and the maintainer; the maintainer does not publish
-  them.
-- If a reviewer believes they have seen per-task private content that
-  should be redacted in the public summary, they flag it via the
-  `leakage_concern: true` field in the review form, and the
-  maintainer treats it as a leakage event per
+- The controlled-environment viewer runs on a host the maintainer controls.
+  The reviewer connects with a short-lived credential scoped to the viewer
+  only.
+- The reviewer's local notes, screenshots, and chat logs stay between the
+  reviewer and the maintainer. The maintainer does not publish them.
+- A reviewer who believes they saw per-task private content that should be
+  redacted in the public summary sets `leakage_concern: true` in the review
+  form. The maintainer then treats it as a leakage event under
   `docs/private-holdout-lifecycle.md`.
 - Any leakage concern blocks aggregate publication until it is resolved.
 

@@ -87,7 +87,7 @@ class BuildHostReviewBundleTests(unittest.TestCase):
     def test_check_private_markers_local_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "dirty.py"
-            f.write_text("PATH = '/Users/" + "brianmendonca/Documents'", encoding="utf-8")
+            f.write_text("PATH = '/Users/" + "example/Documents'", encoding="utf-8")
             errors = check_private_markers(f)
             self.assertTrue(any("absolute local path" in err for err in errors))
 

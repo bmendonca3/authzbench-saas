@@ -168,6 +168,9 @@ VALID_REVIEW_DISPOSITIONS = {"findings", "no_findings"}
 VALID_REVIEW_OVERALL_DISPOSITIONS = {"accept", "accept_with_minor_changes", "reject"}
 VALID_REVIEW_STATUSES = {"pending", "complete"}
 
+# Paths that may change after the release source pin without making the pinned
+# benchmark source stale. They are docs, validators, tests, evidence records,
+# and generated tables. None of them changes tasks, scoring, or baselines.
 POST_SOURCE_EVIDENCE_ONLY_PATHS = {
     EXTERNAL_REVIEW_EVIDENCE_PATH,
     EXTERNAL_REVIEW_RESPONSE_TEMPLATE_PATH,
@@ -195,67 +198,27 @@ POST_SOURCE_EVIDENCE_ONLY_PATHS = {
     RELEASE_VALIDATION_RUNBOOK_PATH,
     RELEASE_VALIDATION_TEMPLATE_PATH,
     SCALE_ROADMAP_PATH,
-    "artifact/expected-output/v1-readiness-public-view.json",
-    "scripts/validate_v1_readiness.py",
-    "tests/test_v1_readiness_validator.py",
-    # Harbor adapter v2 implementation paths: these are post-source evidence/tooling
-    # files that do not change the benchmark source, tasks, scoring, or baselines.
-    "artifact/harbor-adapter-smoke.json",
-    "artifact/harbor-parity-experiment.json",
-    "scripts/run_harbor_adapter_smoke.py",
-    "scripts/run_harbor_parity_experiment.py",
-    "scripts/validate_harbor_adapter_blockers.py",
-    "scripts/validate_harbor_adapter_metadata.py",
-    "scripts/validate_harbor_dataset.py",
-    "scripts/validate_harbor_parity_experiment.py",
-    "tests/test_harbor_adapter_build.py",
-    "tests/test_harbor_parity_evidence.py",
-    "tests/test_harbor_redaction.py",
-    "tests/test_harbor_scorer_bridge.py",
-    "tests/test_validate_harbor_adapter_blockers.py",
+    ".env.example",
+    ".github/workflows/validate.yml",
     ".gitignore",
-    # Generated paper tables: output of scripts/generate_paper_tables.py.
-    # Regenerated after leaderboard source/submission changes to reflect
-    # current eligibility counts. Does not change benchmark source, tasks,
-    # scoring policy, or baseline substance.
-    "paper/shared/evidence-map-table.tex",
-    # Claim-safe release framing docs: updated after source pin to clarify
-    # v1 internal-RC vs v2 external-validation boundaries without changing
-    # benchmark source, tasks, scoring, or baselines.
+    ".python-version",
+    "Dockerfile",
     "README.md",
     "ROADMAP.md",
-    "docs/goal.md",
-    "docs/reviews/external-review-summary.md",
-    # Claim-boundary wording fixes: updated after source pin to rename
-    # ambiguous readiness gates, add the canonical single-table claim ledger,
-    # and split the scripted sanity baseline from the model/tool-agent
-    # baseline. These do not change benchmark source, tasks, scoring, or
-    # baselines, only the framing and forbidden-phrase enforcement.
-    "docs/releases/v1.0-internal.md",
-    "docs/v0-release-plan.md",
-    "scripts/check_claim_boundary.py",
-    "scripts/validate_baseline_registry.py",
-    "scripts/validate_public.py",
-    "tests/test_claim_boundary_check.py",
-    # Scoring/oracle hardening and reproducibility tooling added after the
-    # v1-readiness source pin. These are claim-boundary, scoring-shape,
-    # and reproducibility artifacts that do not change benchmark source,
-    # tasks, scoring policy, or baseline substance.
-    "authzbench/score.py",
-    "scripts/analyze_baseline_variance.py",
-    "scripts/generate_task_oracle_audit.py",
-    "scripts/generate_task_taxonomy.py",
-    "tests/test_scorer_adversarial_submissions.py",
-    "tests/test_baseline_variance_analysis.py",
+    "artifact/INDEX.md",
     "artifact/baseline-variance-summary.json",
+    "artifact/expected-output/v1-readiness-public-view.json",
+    "artifact/external-blockers-issue-tracker.json",
+    "artifact/harbor-adapter-metadata.json",
+    "artifact/harbor-adapter-readiness-blockers.json",
+    "artifact/harbor-adapter-smoke.json",
+    "artifact/harbor-parity-experiment.json",
+    "artifact/historical/harbor-parity-experiment-aggregate-means.json",
+    "artifact/reproduction/public-reproduction-summary.json",
+    "artifact/run-public-validation.sh",
     "artifact/task-oracle-audit.json",
     "artifact/task-taxonomy.json",
-    "docs/baseline-variance-analysis.md",
-    "docs/task-oracle-audit.md",
-    "docs/task-taxonomy.md",
-    # Baseline registry and 60-task baseline summary fingerprints
-    # refreshed after the boundary_aliases addition changed the public
-    # task-set SHA. Substance (point estimates, run counts) is unchanged.
+    "authzbench/score.py",
     "baselines/baseline-registry.json",
     "baselines/kiro-claude-haiku-4.5-current-public-60-run1-summary.json",
     "baselines/kiro-claude-haiku-4.5-current-public-60-run2-summary.json",
@@ -271,70 +234,48 @@ POST_SOURCE_EVIDENCE_ONLY_PATHS = {
     "baselines/kiro-qwen3-coder-next-current-public-60-run2-summary.json",
     "baselines/live-scripted-baseline-summary.json",
     "baselines/scripted-baseline-public-60-summary.json",
-    # Historical review-panel summary reference cleanups (branch-era
-    # mentions removed) after the source pin. These are not benchmark
-    # source changes; they are comment/reference text in panel logs.
-    "docs/reviews/2026-06-06-host-isolated-private-evidence-panel-summary.md",
-    "docs/reviews/2026-06-06-host-isolated-private-tool-agent-panel-summary.md",
-    "docs/reviews/2026-06-06-leaderboard-schema-v1-panel-summary.md",
-    # Reviewer / governance / claim-boundary wording and tooling
-    # added after the source pin. These do not change benchmark
-    # source, tasks, scoring, or baselines; they add the
-    # reviewer walkthrough, lifecycle policy, controlled review
-    # protocol, leaderboard anti-gaming policy, eligibility tiers,
-    # glossary, benchmark comparison, inspect-one-task guide, the
-    # external review registry, the external review summary
-    # validator, the external review packets and schemas, the
-    # reviewer-side runner Dockerfile and env files, the artifact
-    # index, the submission bundle validator and its test, the
-    # Harbor non-claim test, the new CI workflow steps, and the
-    # claim-boundary text updates.
-    ".github/workflows/validate.yml",
-    "artifact/INDEX.md",
-    "artifact/harbor-adapter-readiness-blockers.json",
-    "artifact/expected-output/v1-readiness-public-view.json",
+    "docs/authzbench-saas-v0.0-evidence-map.md",
+    "docs/baseline-variance-analysis.md",
+    "docs/benchmark-card.md",
     "docs/benchmark-comparison.md",
+    "docs/benchmark-spec.md",
+    "docs/boundary-reasoning-calibration-plan.md",
+    "docs/claims-and-evidence.md",
     "docs/container-digests.md",
+    "docs/current-claim-boundary.md",
+    "docs/current-status-for-kaggle.md",
+    "docs/evaluation-for-hosts.md",
+    "docs/evidence-and-claims.md",
     "docs/glossary.md",
+    "docs/goal.md",
+    "docs/harbor-parity-per-task-contract.md",
+    "docs/holdout-and-contamination.md",
+    "docs/holdout-rotation-protocol.md",
+    "docs/host-architecture.md",
+    "docs/host-baseline-summary.md",
+    "docs/host-facing-one-page-summary.md",
+    "docs/host-packet-versioning.md",
+    "docs/host-private-leakage-response.md",
+    "docs/host-reproducibility-matrix.md",
+    "docs/host-review-package.md",
+    "docs/host-review-walkthrough-transcript.md",
+    "docs/host/README.md",
+    "docs/host/host-operations-runbook.md",
+    "docs/host/host-review-package.md",
+    "docs/host/host-review-walkthrough.md",
+    "docs/host/host-status-and-reproducibility.md",
+    "docs/host/hosting-model.md",
     "docs/inspect-one-task.md",
-    # Score-policy, score-stability-policy, and the new scoring-examples
-    # doc land here so post-source evidence-only checks accept the
-    # reviewer-facing score-shape clarifications. These are scoring-shape
-    # and reviewer-wording docs; they do not change benchmark source,
-    # tasks, scoring policy, or baseline substance.
-    "docs/score-stability-policy.md",
+    "docs/kaggle-harbor-integration-brief.md",
+    "docs/kaggle-hosting-model.md",
+    "docs/kaggle-presentation-todo.md",
+    "docs/leaderboard-anti-gaming-policy.md",
+    "docs/leaderboard-schema.md",
+    "docs/methodology.md",
+    "docs/multi-step-discovery-task-spec.md",
+    "docs/privacy-and-holdout-custody.md",
     "docs/private-holdout-lifecycle.md",
     "docs/private-review-protocol.md",
-    "docs/reviewer-walkthrough.md",
-    "docs/reviews/appsec-review-packet.md",
-    "docs/reviews/benchmark-methodology-review-packet.md",
-    "docs/reviews/agent-tooling-review-packet.md",
-    "docs/reviews/external-review-registry.json",
-    "docs/reviews/schemas/appsec-review.schema.json",
-    "docs/reviews/schemas/evals-review.schema.json",
-    "docs/reviews/schemas/agent-tooling-review.schema.json",
-    "scripts/reproduce_public_artifact.py",
-    "artifact/reproduction/public-reproduction-summary.json",
-    # Clean-checkout leaderboard validation fallback: public-safe
-    # metadata compatibility for CI/reviewer clones without tracked
-    # private manifests. This does not change benchmark source, tasks,
-    # scoring, or baseline substance.
-    "scripts/validate_leaderboard_submission.py",
-    "tests/test_build_leaderboard_submission.py",
-    "tests/test_leaderboard_submission.py",
-    "scripts/validate_submission_bundle.py",
-    "scripts/validate_external_review_summary.py",
-    "tests/test_submission_bundle_validator.py",
-    "tests/test_harbor_claim_boundary.py",
-    "Dockerfile",
-    ".python-version",
-    "requirements.lock",
-    ".env.example",
-    # Section 4.3/4.4/6 follow-on: realism notes per app, multi-step discovery
-    # task spec, Harbor parity per-task pairing contract, and the historical
-    # aggregate-means artifact moved to artifact/historical/. These are
-    # framing or contract docs and a per-task pairing contract stub; they do
-    # not change benchmark source, tasks, scoring, or baselines.
     "docs/realism-notes/README.md",
     "docs/realism-notes/api_tokens.md",
     "docs/realism-notes/audit_settings.md",
@@ -342,134 +283,92 @@ POST_SOURCE_EVIDENCE_ONLY_PATHS = {
     "docs/realism-notes/file_sharing.md",
     "docs/realism-notes/project_mgmt.md",
     "docs/realism-notes/support.md",
-    "docs/multi-step-discovery-task-spec.md",
-    "docs/harbor-parity-per-task-contract.md",
-    "artifact/historical/harbor-parity-experiment-aggregate-means.json",
+    "docs/releases/v1.0-internal.md",
+    "docs/result-schema.md",
+    "docs/reviewer-walkthrough.md",
+    "docs/reviews/2026-06-06-host-isolated-private-evidence-panel-summary.md",
+    "docs/reviews/2026-06-06-host-isolated-private-tool-agent-panel-summary.md",
+    "docs/reviews/2026-06-06-leaderboard-schema-v1-panel-summary.md",
+    "docs/reviews/agent-tooling-review-packet.md",
+    "docs/reviews/appsec-review-packet.md",
+    "docs/reviews/benchmark-methodology-review-packet.md",
+    "docs/reviews/external-review-registry.json",
+    "docs/reviews/external-review-summary.md",
+    "docs/reviews/saas-provider-review-packet.md",
+    "docs/reviews/schemas/agent-tooling-review.schema.json",
+    "docs/reviews/schemas/appsec-review.schema.json",
+    "docs/reviews/schemas/evals-review.schema.json",
+    "docs/score-policy.md",
+    "docs/score-stability-policy.md",
+    "docs/scoring-and-submissions.md",
+    "docs/scoring-examples.md",
+    "docs/solution-file-contract.md",
+    "docs/task-oracle-audit.md",
+    "docs/task-quality-rubric.md",
+    "docs/task-taxonomy.md",
+    "docs/v0-release-plan.md",
+    "docs/v1-community-submission-governance.md",
     "docs/v1-readiness-checklist.md",
-    "scripts/check_claim_boundary.py",
-    "tests/test_v11_prep_multistep_discovery.py",
-    # Host-presentation packaging, validation, and public-safe examples added
-    # after the benchmark source pin; they do not change benchmark tasks,
-    # scorer policy, baselines, or private-holdout evidence.
+    "docs/v2-external-validation-roadmap.md",
     "docs/validation-commands.md",
+    "paper/shared/evidence-map-table.tex",
+    "requirements.lock",
+    "scripts/analyze_baseline_variance.py",
+    "scripts/build_harbor_dataset_skeleton.py",
     "scripts/build_host_review_bundle.py",
+    "scripts/check_claim_boundary.py",
     "scripts/check_markdown_links.py",
+    "scripts/generate_task_oracle_audit.py",
+    "scripts/generate_task_taxonomy.py",
+    "scripts/reproduce_public_artifact.py",
+    "scripts/run_harbor_adapter_smoke.py",
+    "scripts/run_harbor_parity_experiment.py",
+    "scripts/validate_baseline_registry.py",
+    "scripts/validate_external_review_summary.py",
+    "scripts/validate_harbor_adapter_blockers.py",
+    "scripts/validate_harbor_adapter_metadata.py",
+    "scripts/validate_harbor_dataset.py",
+    "scripts/validate_harbor_dataset_skeleton.py",
+    "scripts/validate_harbor_parity_experiment.py",
     "scripts/validate_host_presentation.py",
     "scripts/validate_host_review_bundle.py",
     "scripts/validate_host_review_docs.py",
     "scripts/validate_kaggle_dry_run_bundle.py",
     "scripts/validate_kaggle_sample_submission.py",
     "scripts/validate_kaggle_toy_solution_file.py",
+    "scripts/validate_leaderboard_submission.py",
+    "scripts/validate_public.py",
+    "scripts/validate_submission_bundle.py",
+    "scripts/validate_v0_release.py",
+    "scripts/validate_v1_readiness.py",
+    "tests/test_baseline_variance_analysis.py",
+    "tests/test_build_harbor_dataset_skeleton.py",
     "tests/test_build_host_review_bundle.py",
+    "tests/test_build_leaderboard_submission.py",
     "tests/test_check_markdown_links.py",
+    "tests/test_claim_boundary_check.py",
+    "tests/test_harbor_adapter_build.py",
+    "tests/test_harbor_claim_boundary.py",
+    "tests/test_harbor_parity_evidence.py",
+    "tests/test_harbor_redaction.py",
+    "tests/test_harbor_scorer_bridge.py",
+    "tests/test_leaderboard_submission.py",
+    "tests/test_scorer_adversarial_submissions.py",
+    "tests/test_submission_bundle_validator.py",
+    "tests/test_v11_prep_multistep_discovery.py",
+    "tests/test_v1_readiness_validator.py",
+    "tests/test_validate_harbor_adapter_blockers.py",
     "tests/test_validate_host_presentation.py",
     "tests/test_validate_host_review_bundle.py",
     "tests/test_validate_host_review_docs.py",
     "tests/test_validate_kaggle_dry_run_bundle.py",
     "tests/test_validate_kaggle_sample_submission.py",
     "tests/test_validate_kaggle_toy_solution_file.py",
-    "artifact/run-public-validation.sh",
-    # Harbor Option B implementation: mixed-dataset skeleton builder,
-    # validator, and tests modified to support secure-control-empty-findings
-    # mode for parity verification. These do not change benchmark source,
-    # tasks, scoring, or baselines.
-    "scripts/build_harbor_dataset_skeleton.py",
-    "scripts/validate_harbor_dataset_skeleton.py",
-    "tests/test_build_harbor_dataset_skeleton.py",
-    # Gap-assessment documentation and review packets added after the source
-    # pin. These are host-review, status, and review-packet docs that do not
-    # change benchmark source, tasks, scoring, or baselines.
-    "artifact/harbor-adapter-metadata.json",
-    "artifact/external-blockers-issue-tracker.json",
-    "docs/kaggle-harbor-integration-brief.md",
-    "docs/reviews/saas-provider-review-packet.md",
-    "docs/holdout-rotation-protocol.md",
-    "docs/task-quality-rubric.md",
-    "docs/boundary-reasoning-calibration-plan.md",
-    "docs/v1-community-submission-governance.md",
-    # Host-facing docs consolidation. These are documentation relocations and
-    # redirect stubs only; they do not change benchmark source, tasks, scorer
-    # policy, baselines, or private-holdout evidence.
-    "docs/host/README.md",
-    "docs/host/host-review-package.md",
-    "docs/host/host-status-and-reproducibility.md",
-    "docs/host/hosting-model.md",
-    "docs/host/host-operations-runbook.md",
-    "docs/host/host-review-walkthrough.md",
-    # Core benchmark spec, claims, and scoring/submissions consolidation.
-    # These are documentation consolidations and relocations only; they do
-    # not change benchmark source, tasks, scorer policy, baselines, or
-    # private-holdout evidence.
-    "docs/benchmark-spec.md",
-    "docs/claims-and-evidence.md",
-    "docs/scoring-and-submissions.md",
-    "docs/authzbench-saas-v0.0-evidence-map.md",
-    "scripts/validate_v0_release.py",
-    # Deleted redirect stubs (Phase 4 Docs consolidation)
-    "docs/current-status-for-kaggle.md",
-    "docs/host-reproducibility-matrix.md",
-    "docs/host-packet-versioning.md",
-    "docs/kaggle-presentation-todo.md",
-    "docs/kaggle-hosting-model.md",
-    "docs/evaluation-for-hosts.md",
-    "docs/host-facing-one-page-summary.md",
-    "docs/host-private-leakage-response.md",
-    "docs/privacy-and-holdout-custody.md",
-    "docs/host-review-walkthrough-transcript.md",
-    "docs/host-review-package.md",
-    "docs/host-architecture.md",
-    "docs/host-baseline-summary.md",
-    "docs/solution-file-contract.md",
-    "docs/benchmark-card.md",
-    "docs/methodology.md",
-    "docs/holdout-and-contamination.md",
-    "docs/current-claim-boundary.md",
-    "docs/evidence-and-claims.md",
-    "docs/v2-external-validation-roadmap.md",
-    "docs/score-policy.md",
-    "docs/scoring-examples.md",
-    "docs/result-schema.md",
-    "docs/leaderboard-schema.md",
-    "docs/leaderboard-anti-gaming-policy.md",
 }
+# The paper gate also tolerates changes to these paths.
 PAPER_POST_SOURCE_EVIDENCE_ONLY_PATHS = POST_SOURCE_EVIDENCE_ONLY_PATHS | {
-    "docs/goal.md",
-    "docs/goal-external-validation-coverage.md",
-    # Post-consolidation stale-reference polish. These are documentation-only
-    # path updates to point reviewer-facing text at the canonical consolidated
-    # docs; they do not change benchmark source, tasks, scoring policy,
-    # baselines, or private-holdout evidence.
-    "CONTRIBUTING.md",
-    "docs/post-v0-todo.md",
-    "docs/release-evidence.json",
-    "docs/reviews/external-review-packet.md",
-    "docs/v1-task-expansion-plan.md",
-    "paper/ieee-sp/README.md",
-    "tasks_private/README.md",
-    # Round 1 / 1.5 claim-boundary doc tighten + reviewer-readable readiness
-    # summary work. CHANGELOG.md and docs/index.md are CHANGELOG and label
-    # text only; scripts/check_v1_overclaim.py and its test are the new
-    # positive-claim over-claim checker. None change benchmark source, tasks,
-    # scoring policy, or baseline substance.
     "CHANGELOG.md",
-    "docs/index.md",
-    "scripts/check_v1_overclaim.py",
-    "tests/test_v1_overclaim_check.py",
-    # Leaderboard/release test infrastructure. These tests use public blocker
-    # metadata or synthetic public-view inputs, so public CI executes the
-    # assertions instead of skipping the classes when gitignored private
-    # rotation metadata is absent. They are non-benchmark-source tests, with
-    # the same justification as the other tests/test_*.py files allow-listed
-    # above.
-    "tests/test_build_leaderboard_submission.py",
-    "tests/test_leaderboard_submission.py",
-    "tests/test_v0_release_validator.py",
-    # v1.1 public promotion evidence and docs generated after the benchmark
-    # source pin. The promoted task manifests themselves are already present
-    # at the source pin; these files record the 63-task scripted sanity
-    # evidence, generated charts/tables, public-safe private leaderboard rows,
-    # and validator/test/doc framing for the promoted split. They do not add or
-    # modify public task manifests, scorer policy, or private holdout contents.
+    "CONTRIBUTING.md",
     "baselines/scripted-baseline-public-63-summary.json",
     "docs/assets/benchmark-charts/boundary-reasoning.svg",
     "docs/assets/benchmark-charts/chart-data.json",
@@ -481,26 +380,36 @@ PAPER_POST_SOURCE_EVIDENCE_ONLY_PATHS = POST_SOURCE_EVIDENCE_ONLY_PATHS | {
     "docs/assets/benchmark-charts/task-mix.svg",
     "docs/authzbench-saas-v1-prep-technical-report.md",
     "docs/baseline-credibility.md",
+    "docs/goal-external-validation-coverage.md",
+    "docs/goal.md",
+    "docs/index.md",
     "docs/multi-step-discovery-task-spec.md",
+    "docs/post-v0-todo.md",
+    "docs/release-evidence.json",
+    "docs/reviews/external-review-packet.md",
     "docs/status.md",
     "docs/task-quality-matrix.json",
     "docs/task-quality-matrix.md",
+    "docs/v1-task-expansion-plan.md",
+    "paper/ieee-sp/README.md",
     "paper/shared/authzbench-macros.tex",
+    "paper/shared/evidence-map-table.tex",
     "paper/shared/task-mix-table.tex",
+    "scripts/check_v1_overclaim.py",
     "scripts/promote_public_baseline_delta.py",
     "scripts/scripted_baseline_agent.py",
+    "tasks_private/README.md",
     "tests/test_baseline_registry.py",
+    "tests/test_build_leaderboard_submission.py",
     "tests/test_harness.py",
+    "tests/test_leaderboard_submission.py",
     "tests/test_promote_public_baseline_delta.py",
     "tests/test_runner.py",
     "tests/test_task_quality_matrix.py",
+    "tests/test_v0_release_validator.py",
+    "tests/test_v1_overclaim_check.py",
     "tests/test_validate_manifests.py",
     "tests/test_validate_task_quality_gate.py",
-    # Generated paper tables: output of scripts/generate_paper_tables.py.
-    # Regenerated after leaderboard source/submission changes to reflect
-    # current eligibility counts. Does not change benchmark source, tasks,
-    # scoring policy, or baseline substance.
-    "paper/shared/evidence-map-table.tex",
 }
 POST_SOURCE_EVIDENCE_ONLY_PREFIXES = (
     "leaderboard_sources/",
@@ -3011,14 +2920,8 @@ def validate_v1_readiness(
         scale_unmet,
     )
 
-    # Always use the paper-readiness-specific allow-list. The previous
-    # behavior (fall back to the narrower POST_SOURCE_EVIDENCE_ONLY_PATHS
-    # in release-evidence mode) was a validator bug: it made the
-    # post-source allow-list added in the round 1 / 1.5 work
-    # (CHANGELOG.md, docs/index.md, scripts/check_v1_overclaim.py,
-    # tests/test_v1_overclaim_check.py) silently ignored exactly when
-    # the user is supplying release evidence. See round 2 amendment in
-    # docs/release-evidence-tracking.md.
+    # The paper gate always uses its own allow-list, including when release
+    # evidence is supplied.
     paper_allowed_paths = PAPER_POST_SOURCE_EVIDENCE_ONLY_PATHS
     paper_result = _validate_paper_readiness_evidence(
         benchmark_source_sha=_benchmark_source_sha_from_release_evidence(release_evidence_path),

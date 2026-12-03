@@ -1,6 +1,6 @@
 # Host Status and Reproducibility
 
-Status page for host reviewers. It lists what is ready, what waits on others, and how to reproduce the checks. For the project state, see [`../status.md`](../status.md). This page does not claim platform acceptance, hosted leaderboard operation, external validation, or third-party submissions.
+This page lists what is ready, what waits on others, and how to reproduce the checks. For the project state, see [`../status.md`](../status.md). It does not claim platform acceptance, hosted leaderboard operation, external validation, or third-party submissions.
 
 Last updated: 2026-11-23
 
@@ -39,7 +39,7 @@ Ready in the repo:
 
 ## 4. Reproducibility matrix
 
-Run each command from the repo root on the exact commit under review. This page records no results. Record results in your own review notes.
+Run each command from the repo root on the commit under review. This page records no results. Keep results in your own review notes.
 
 | Surface | Command |
 | --- | --- |
@@ -56,8 +56,8 @@ Run each command from the repo root on the exact commit under review. This page 
 
 - **Latest Verified Commit**: the commit under review must match the latest green run of the branch.
 - Branch runs: https://github.com/bmendonca3/authzbench-saas/actions/workflows/validate.yml?query=branch%3Amain
-- **Conclusion** required before freezing a package: `success` on the exact commit under review.
-- Older runs show history only. One example is Actions Workflow Run ID `28057052847` on commit `bba7007e7bac50ac69d32f650e461869228baa1d`.
+- **Conclusion**: `success` on the commit under review, required before freezing a package.
+- Older runs are history only. One example is Actions Workflow Run ID `28057052847` on commit `bba7007e7bac50ac69d32f650e461869228baa1d`.
 
 ## 5. Packet versioning
 
@@ -65,7 +65,7 @@ Run each command from the repo root on the exact commit under review. This page 
 - Host review bundle manifest SHA-256: generated at build time.
 - Active private pack public-summary fingerprint SHA-256: `6b8b51c03492238c881b737029e7802d4127ab2a53655db2b7d5bf25032ba7c8`
 
-Freeze the packet only after exact-commit public validation, host-presentation validation, privacy checks, and CI pass. Any later change to tasks, scorers, or rules needs a new freeze.
+Freeze the packet only after public validation, host-presentation validation, privacy checks, and CI pass on the exact commit. Any later change to tasks, scorers, or rules needs a new freeze.
 
 ## 6. Quick start for reviewers
 

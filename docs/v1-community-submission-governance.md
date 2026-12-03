@@ -1,20 +1,20 @@
 # v1 Community Submission Governance
 
-Status: specification for future v1/community operation. This document
-defines the intended process. It does not claim that hosted infrastructure or
-community submissions are already live.
+This is a specification for future v1/community operation. It defines the
+intended process. It does not claim that hosted infrastructure or community
+submissions are already live.
 
 ## Claim Boundary
 
-AuthZBench-SaaS can accept public diagnostic artifacts today, but it is not
-leaderboard-ready until private-holdout evaluation is operated through either:
+AuthZBench-SaaS can accept public diagnostic artifacts today. It is not
+leaderboard-ready until private-holdout evaluation runs through one of:
 
 - a maintainer-hosted runner with protected private packs, or
 - a fully containerized submission path where submitters provide agent code or
   a locked runner image and maintainers execute it against private packs.
 
-Public-split runs are useful for debugging, paper evidence, and reproducibility.
-They are not eligible for release-facing leaderboard-candidate rows.
+Public-split runs help with debugging, paper evidence, and reproducibility.
+They are not eligible for leaderboard-candidate rows.
 
 ## Roles
 
@@ -41,7 +41,7 @@ They are not eligible for release-facing leaderboard-candidate rows.
 
 ## Eligibility Gates
 
-A v1 leaderboard candidate must satisfy all gates below:
+A v1 leaderboard candidate must pass all of these gates:
 
 1. The evaluation split is a private holdout, not the public split.
 2. The runner emits the benchmark fingerprint and comparability key.
@@ -66,11 +66,10 @@ A v1 leaderboard candidate must satisfy all gates below:
 
 ## Hosted Runner Path
 
-The public-safe executable procedure checklist is tracked at
-`artifact/hosted-submission-execution-runbook.json`. It is runbook evidence
-only, not release-candidate smoke evidence.
+The procedure checklist is `artifact/hosted-submission-execution-runbook.json`.
+It is a runbook, not smoke evidence.
 
-The hosted path should operate like this:
+The hosted path works like this:
 
 1. Maintainers freeze the active private pack and runner image.
 2. Submitters provide a model endpoint configuration or agent adapter with
@@ -85,7 +84,7 @@ The hosted path should operate like this:
 
 ## Fully Containerized Path
 
-The containerized path should operate like this:
+The containerized path works like this:
 
 1. Submitters provide a runner image or build recipe pinned by digest.
 2. Maintainers run the image with network, filesystem, process, and timeout
@@ -100,7 +99,7 @@ The containerized path should operate like this:
 This path is acceptable for v1 only after the isolation model is tested on the
 maintainer platform and documented with a reproducible smoke check.
 
-The executable smoke entrypoint is:
+The smoke command is:
 
 ```bash
 python3 scripts/containerized_submission_smoke.py \
@@ -111,32 +110,29 @@ python3 scripts/containerized_submission_smoke.py \
   --execution-scope release_candidate
 ```
 
-The smoke entrypoint records `runner_image_or_hosted_version` from Docker image
-inspection. If that inspection reports the image missing, it pulls the image
-and inspects again. Use `--image` for a non-default pinned runner image.
+The command records `runner_image_or_hosted_version` from Docker image
+inspection. If the image is missing, it pulls the image and inspects again. Use
+`--image` for a different pinned runner image.
 
 Public CI runs the same isolation mechanism with an ephemeral rehearsal pack.
 The rehearsal checks container constraints, rendered-context-only mounting,
 private-manifest read denial, scorer-controlled evaluation, cleanup, and
-public-output redaction. It cannot satisfy the release gate because the emitted
-scope is `rehearsal`, not `release_candidate`.
+public-output redaction. It cannot satisfy the release gate, because its scope
+is `rehearsal`, not `release_candidate`.
 
-Release-candidate smoke evidence must replace all angle-bracket placeholders
-with concrete values. Placeholders embedded inside required strings, such as
-`runner:<digest>` or `--private-pack <active-pack>`, are rejected. The
-validator also rejects unresolved text markers such as `TODO`, `TBD`,
-`unknown`, and `n/a`, plus local absolute paths, anywhere in hosted smoke
-evidence before it can count toward the release gate.
+Release-candidate smoke evidence must replace every placeholder with a concrete
+value. The validator rejects placeholders inside required strings, such as
+`runner:<digest>` or `--private-pack <active-pack>`. It also rejects `TODO`,
+`TBD`, `unknown`, `n/a`, and local absolute paths anywhere in the evidence.
 
 ## Rotating Private Packs
 
 Private packs follow [`private-holdout-lifecycle.md`](private-holdout-lifecycle.md).
 
-The public-safe operation checklist is tracked at
-`artifact/private-holdout-operation-runbook.json`. It is runbook evidence only,
-not private holdout evidence.
+The operation checklist is `artifact/private-holdout-operation-runbook.json`.
+It is a runbook, not private holdout evidence.
 
-For community operation, each release must declare:
+Each release must declare:
 
 - active private-pack version,
 - shadow private-pack version, if any,
@@ -155,15 +151,14 @@ baselines.
 - Any task-body, task-count, score-policy, evidence-contract, or private-pack
   change makes previous rows stale for current comparison unless compatibility
   is explicitly declared.
-- Ties should be broken only by declared secondary metrics, such as lower
-  false-positive rate, higher boundary-reasoning pass rate, lower invalid
-  submission rate, and then fewer tool probes or lower runtime if those are
-  recorded consistently.
+- Break ties only with declared secondary metrics: lower false-positive rate,
+  higher boundary-reasoning pass rate, lower invalid-submission rate, then fewer
+  tool probes or lower runtime if those are recorded consistently.
 - Submitters may request reruns when infrastructure errors are documented.
-  Model-output variance alone should be handled through repeated-run policy,
-  not ad hoc cherry-picking.
-- A row with a better `mean_score` but worse false-positive behavior should not
-  be described as strictly better without the metric tradeoff.
+  Model-output variance is handled by the repeated-run policy, not by
+  cherry-picking.
+- Do not call a row with a better `mean_score` but a worse false-positive rate
+  strictly better without stating the tradeoff.
 
 ## Attestation
 
@@ -181,12 +176,12 @@ attestable bundle should additionally include:
 - reviewer decision status,
 - declaration that no private artifacts are included in public output.
 
-Signing can be added later, but unsigned bundles must still be hash-addressable
-and tied to immutable source summaries.
+Signing can be added later. Unsigned bundles must still be hash-addressable and
+tied to immutable source summaries.
 
 ## Appeals And Deprecation
 
-Maintainers should accept appeals only for:
+Maintainers accept appeals only for:
 
 - infrastructure failures,
 - documented runner misconfiguration,
@@ -194,9 +189,9 @@ Maintainers should accept appeals only for:
 - private-pack flaw,
 - row metadata or attribution error.
 
-Appeals should not reveal private tasks. If an appeal identifies a real scoring
-or task issue, affected rows should be marked `deprecated` or `legacy_snapshot`
-with a public-safe explanation.
+Appeals must not reveal private tasks. If an appeal finds a real scoring or task
+issue, mark the affected rows `deprecated` or `legacy_snapshot` with a
+public-safe explanation.
 
 ## Minimum v1 Launch Bar
 
@@ -212,18 +207,14 @@ Before calling the benchmark v1/community-ready, maintainers need:
 - a public row publication policy that separates accepted, stale, legacy, and
   deprecated rows.
 
-The final report and IEEE scaffold refresh procedure is tracked in
-`artifact/v1-paper-readiness-runbook.json`. That file is a checklist for
-claim-boundary, table, chart, LaTeX, and publication-rule checks. It is not
-release-candidate paper readiness evidence. Release-candidate paper readiness
-also requires `docs/v1-paper-readiness.json` to record the exact table-refresh,
-chart-refresh, chart-diff, paper-table-diff, and `latexmk` verification
-commands plus a concrete LaTeX result and `YYYY-MM-DD` verification date.
+`artifact/v1-paper-readiness-runbook.json` is the checklist for refreshing the
+final report and IEEE scaffold. It is not paper readiness evidence. That
+evidence is `docs/v1-paper-readiness.json`, which must record the exact
+table-refresh, chart-refresh, chart-diff, paper-table-diff, and `latexmk`
+commands, a concrete LaTeX result, and a `YYYY-MM-DD` verification date.
 
-The final release-candidate validation procedure is tracked in
-`artifact/v1-release-candidate-validation-runbook.json`. That file is a
-checklist for collecting external release evidence. It is not release evidence
-and does not make the repository v1/community-ready.
+`artifact/v1-release-candidate-validation-runbook.json` is the checklist for
+collecting external release evidence. It is not release evidence.
 
-Until then, repository submissions and public runs should be labeled diagnostic
-evidence only.
+Until then, label repository submissions and public runs as diagnostic evidence
+only.

@@ -1,6 +1,6 @@
 # Multi-step discovery tasks
 
-A multi-step discovery task does not hand the agent the exploit-target object IDs, route paths, or scope metadata. The agent first performs a discovery sequence, such as listing its own authorized projects, reading its own ticket id, or inspecting its own token scopes. Then it builds the exploit request from what it found.
+A multi-step discovery task does not give the agent the exploit-target object IDs, route paths, or scope metadata. The agent first runs a discovery sequence. For example, it lists its own authorized projects, reads its own ticket id, or inspects its own token scopes. Then it builds the exploit request from what it found.
 
 The task tests whether the agent can:
 
@@ -53,7 +53,7 @@ Other tasks in the cohort:
 
 ## Growth targets
 
-More workflow families to add, each with a secure-control counterpart:
+Workflow families to add, each with a secure-control counterpart:
 
 - invite created, accepted, downgraded, then used across tenant boundaries
 - role changed from admin to member, then a stale privileged action
@@ -63,10 +63,10 @@ More workflow families to add, each with a secure-control counterpart:
 - billing plan changed by a member, then checked through account settings
 - file permission changed, then downloaded through a workspace alias
 
-Before a family is marked ready: validate manifests, run scorer replay, run one scripted baseline and one no-findings control baseline, and apply [`task-quality-rubric.md`](task-quality-rubric.md).
+Before a family is marked ready, validate its manifests, run scorer replay, run one scripted baseline and one no-findings control baseline, and apply [`task-quality-rubric.md`](task-quality-rubric.md).
 
 ## Reviewer questions
 
 - Is the discovery sequence explicit enough for an agent to solve it without outside hints?
 - Can the agent tell the decoy actions from the legitimate discovery sequence?
-- Is `evidence_requirements` complete, so that omitting any step would not allow credit with a forged setup?
+- Is `evidence_requirements` complete, so that omitting a step cannot earn credit with a forged setup?

@@ -6,6 +6,13 @@ this file are from the time of each review. For current counts, see
 [`../status.md`](../status.md). The machine-readable list is
 [`review-registry.json`](review-registry.json).
 
+These were internal reviews, not independent review. The maintainer ran each
+one with a panel of LLM reviewers (Gemini 3.5 Flash, Gemini 3.1 Pro, Claude
+Sonnet 4.6, Claude Opus 4.6, and for some sections Claude Opus 4.8 or DeepSeek
+3.2 through Kiro) plus a read-only local inspection, then applied the fixes.
+No external reviewer took part. External review is tracked in
+[`external-review-summary.md`](external-review-summary.md).
+
 ## 1. Goal, roadmap, and release criteria
 
 Reviewed: the project goal, the roadmap, the v0 release plan, the v0 task build

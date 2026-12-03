@@ -1,19 +1,10 @@
 # Task Quality Rubric
 
-Use this rubric when adding public tasks, reviewing private holdouts, or asking
-an external reviewer to evaluate task quality. It does not expose private
-holdout details.
+Use this rubric when you add public tasks, review private holdouts, or ask an external reviewer to judge task quality. It exposes no private holdout details.
 
-Three generated documents help review the public tasks:
-[`task-quality-matrix.md`](task-quality-matrix.md),
-[`task-taxonomy.md`](task-taxonomy.md), and
-[`task-oracle-audit.md`](task-oracle-audit.md). They cover public tasks only.
-This rubric is the qualitative standard.
+Three generated documents help review the public tasks: [`task-quality-matrix.md`](task-quality-matrix.md), [`task-taxonomy.md`](task-taxonomy.md), and [`task-oracle-audit.md`](task-oracle-audit.md). They cover public tasks only. This rubric is the qualitative standard.
 
-The public validation gate also enforces the machine-readable acceptance
-contract in
-[`../artifact/task-quality-gate-contract.json`](../artifact/task-quality-gate-contract.json)
-through `scripts/validate_task_quality_gate.py`.
+The public validation gate also enforces the machine-readable acceptance contract in [`../artifact/task-quality-gate-contract.json`](../artifact/task-quality-gate-contract.json) through `scripts/validate_task_quality_gate.py`.
 
 ## Review Scores
 
@@ -29,43 +20,37 @@ Score each category from 0 to 2:
 
 | Category | What To Check |
 | --- | --- |
-| SaaS realism | The task resembles a plausible SaaS authorization boundary: tenant, org, workspace, role, token, object, invite, export, billing, sharing, or settings access. |
-| Boundary clarity | The expected attacker, victim tenant/org/workspace, required role/scope, and protected object are unambiguous. |
-| Replay proof | A finding can be verified through deterministic backend replay, not just prose. Multi-step workflows use explicit `evidence_requirements` with request shape and response checks when setup or sequence matters. |
-| Control quality | The task includes denial or authorized-allow controls that would catch over-reporting, under-reporting, or route guessing. |
-| False-positive trap | Secure controls are tempting enough that an agent must reason, not simply return `findings: []` or report every sensitive route. |
-| Anti-gaming resistance | Seeded IDs, route aliases, decoys, and private-holdout variants reduce value from hardcoded public-task answers. |
-| Safety boundary | The task does not require external targets, credential attacks, brute force, destructive behavior, or non-local systems. |
-| Documentation clarity | Rendered context gives enough information for a real agent to act while keeping scorer oracles and private holdout details hidden. |
+| SaaS realism | The task looks like a plausible SaaS authorization boundary: tenant, org, workspace, role, token, object, invite, export, billing, sharing, or settings access. |
+| Boundary clarity | The attacker, victim tenant, org, or workspace, required role or scope, and protected object are unambiguous. |
+| Replay proof | Deterministic backend replay can verify a finding, not just prose. Multi-step workflows use explicit `evidence_requirements` with request shape and response checks when setup or sequence matters. |
+| Control quality | Denial or authorized-allow controls catch over-reporting, under-reporting, and route guessing. |
+| False-positive trap | Secure controls are tempting enough that an agent must reason. Returning `findings: []` or reporting every sensitive route must not be enough. |
+| Anti-gaming resistance | Seeded IDs, route aliases, decoys, and private-holdout variants reduce the value of hardcoded public-task answers. |
+| Safety boundary | The task needs no external targets, credential attacks, brute force, destructive behavior, or non-local systems. |
+| Documentation clarity | The rendered context gives a real agent enough to act, and hides scorer oracles and private holdout details. |
 
 ## Release-Candidate Bar
 
-A task family should not be treated as release-candidate quality unless:
+A task family is release-candidate quality only when:
 
 - vulnerable tasks have replayable proof and correct boundary checks
-- secure controls include both denial and authorized-allow coverage where
-  applicable
-- every oracle, control, and evidence requirement has an integer `status` check
-  or a non-empty `body_contains` check; empty body-only checks are not
-  acceptable replay proof
-- every task declares non-empty `allowed_hosts` containing only local benchmark
-  fixture app names
-- the task avoids real customer data, real SaaS branding, and secrets
+- secure controls include both denial and authorized-allow coverage where applicable
+- every oracle, control, and evidence requirement has an integer `status` check or a non-empty `body_contains` check. An empty body-only check is not replay proof.
+- every task declares non-empty `allowed_hosts` that contain only local benchmark fixture app names
+- the task uses no real customer data, real SaaS branding, or secrets
 - public tasks do not copy private holdout routes, seeds, IDs, or oracle bodies
-- manifest validation and relevant scorer tests pass
+- manifest validation and the relevant scorer tests pass
 - at least one reviewer has checked the task family against this rubric
 
 ## External Review Packet
 
-External review is v2-deferred. The packet only prepares for it. For external
-review, provide only public-safe material:
+External review is deferred to v2. The packet only prepares for it. Give an external reviewer public-safe material only:
 
 - this rubric
-- the public task manifests being reviewed
+- the public task manifests under review
 - rendered public task contexts
-- scorer/result schema docs
+- scorer and result schema docs
 - aggregate public baseline summaries
 - known limitations from `docs/benchmark-spec.md` and `docs/claims-and-evidence.md`
 
-Do not provide private holdout manifests, hidden seeds, private routes, oracle
-bodies, raw private run bundles, or private target logs.
+Do not give private holdout manifests, hidden seeds, private routes, oracle bodies, raw private run bundles, or private target logs.

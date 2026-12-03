@@ -1,11 +1,9 @@
-# Host Reviewer Guidelines
+# Host review
 
-Welcome to the AuthZBench-SaaS host review workspace. This folder contains all the materials, metrics, operational procedures, and versioning matrices required for a Kaggle or Kaggle-like evaluation pilot.
+These pages support a Kaggle or Kaggle-like review of AuthZBench-SaaS.
 
-## Navigation
-
-* **[Host Review Package](host-review-package.md)**: Main entry point explaining the evaluation scope and review questions.
-* **[Host Status & Reproducibility Matrix](host-status-and-reproducibility.md)**: Live status, verification commands, and reproducibility tracking.
-* **[Hosting Model Options](hosting-model.md)**: Decisions on data custody, metric details, and display policies.
-* **[Host Operations Runbook](host-operations-runbook.md)**: Leakage response protocols and rotation guidelines.
-* **[Host Walkthrough Transcript](host-review-walkthrough.md)**: Walkthrough script of validator execution.
+- [Host review package](host-review-package.md): the entry point. Scope, review questions, and the validation commands.
+- [Host status and reproducibility](host-status-and-reproducibility.md): current status and the commands to reproduce each check.
+- [Hosting model](hosting-model.md): hosting options, metrics, and the solution-file contract.
+- [Host operations runbook](host-operations-runbook.md): private holdout custody and leakage response.
+- [Host review walkthrough](host-review-walkthrough.md): the commands a reviewer runs, in order.

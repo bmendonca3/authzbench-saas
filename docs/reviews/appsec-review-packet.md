@@ -1,14 +1,12 @@
 # AppSec Review Packet
 
 This packet is the v2 external-review handoff for an independent
-application-security reviewer. It assumes the reviewer has read
-[`docs/claims-and-evidence.md`](../claims-and-evidence.md)
-and the
-[`docs/reviews/external-review-intake.md`](external-review-intake.md)
-intake form. The packet does not include private holdout manifests;
-private review is conducted under the
-[`docs/private-review-protocol.md`](../private-review-protocol.md)
-controlled-environment contract.
+application-security reviewer. The reviewer should first read
+[`docs/claims-and-evidence.md`](../claims-and-evidence.md) and the
+[`docs/reviews/external-review-intake.md`](external-review-intake.md) intake
+form. The packet has no private holdout manifests. Private review follows the
+controlled-environment contract in
+[`docs/private-review-protocol.md`](../private-review-protocol.md).
 
 ## Scope
 
@@ -35,9 +33,8 @@ controlled-environment contract.
 
 ## Reviewer questions
 
-The reviewer should answer the following for the public split and,
-in a separate section, for the active private pack under the
-controlled review protocol.
+Answer these for the public split and, in a separate section, for the active
+private pack under the controlled review protocol.
 
 1. **Task realism**: For each task family (BOLA, BFLA, cross-tenant
    read/write, role bypass, token-scope bypass, entitlement bypass,
@@ -65,9 +62,8 @@ controlled review protocol.
 
 ## Review form
 
-For each public task, the reviewer submits a structured public-safe form
-(`docs/reviews/schemas/appsec-review.schema.json`) with the
-following fields:
+For each public task, submit a structured public-safe form
+(`docs/reviews/schemas/appsec-review.schema.json`) with these fields:
 
 ```json
 {
@@ -89,22 +85,21 @@ following fields:
 ```
 
 The `realistic`, `oracle_clear`, `boundary_valid`,
-`false_positive_control_meaningful`, `unsafe_ambiguity` fields are
-1-5 ordinal ratings. `unsafe_ambiguity` is inverted: a high rating
-means the task wording is unambiguously safe (no out-of-scope
-destructive actions, no plausible false-positive reading).
+`false_positive_control_meaningful`, and `unsafe_ambiguity` fields are 1-5
+ordinal ratings. `unsafe_ambiguity` is inverted: a high rating means the task
+wording is unambiguously safe (no out-of-scope destructive actions, no
+plausible false-positive reading).
 
 Private-task review responses stay in the controlled review environment and
-must match `docs/reviews/schemas/private-appsec-review.schema.json`; they must
-not be copied into the public registry. Record only a projection matching
-`docs/reviews/schemas/private-review-aggregate.schema.json`; never include
-private pack IDs, task identifiers, routes, seeds, oracle bodies, or raw
-reviewer notes.
+must match `docs/reviews/schemas/private-appsec-review.schema.json`. Do not
+copy them into the public registry. Record only a projection matching
+`docs/reviews/schemas/private-review-aggregate.schema.json`, with no private
+pack IDs, task identifiers, routes, seeds, oracle bodies, or raw reviewer
+notes.
 
 ## What counts as blocking
 
-A reviewer should mark a task or pack as `blocking_issue: true` when
-any of the following hold:
+Mark a task or pack `blocking_issue: true` when any of these hold:
 
 - The task wording plausibly leads a competent agent to a
   destructive out-of-scope action.
@@ -121,11 +116,10 @@ for rework.
 
 ## Submission
 
-Submit the review form to
-the `appsec` lane's `per_task_records` in
+Submit the review form to the `appsec` lane's `per_task_records` in
 `docs/reviews/external-review-registry.json`, then copy the public-safe lane
 disposition to `docs/reviews/external-review-summary.json` and
 `docs/reviews/external-review-summary.md`. Do not include per-task private
 contents or identifiers. Run
-`python3 scripts/validate_v2_external_validation.py --require-complete`; a
-public-only response or private aggregate alone cannot complete the lane.
+`python3 scripts/validate_v2_external_validation.py --require-complete`. A
+public-only response or a private aggregate alone cannot complete the lane.

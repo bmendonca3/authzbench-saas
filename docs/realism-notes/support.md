@@ -1,103 +1,45 @@
 # Realism notes: support
 
-The support app is one of six AuthZBench-SaaS target apps. This file
-documents the real-world authorization patterns it represents, what is
-intentionally simplified, and what an AppSec or customer-support
-reviewer should look at before treating a finding here as evidence of a
-real production gap.
+## Pattern
 
-## Real-world authorization pattern represented
+A SaaS support platform usually gates ticket access with:
 
-Support ticket access in a SaaS support platform is typically gated by:
+- Organization membership. The actor must belong to the org that owns the ticket.
+- Role. An admin can reassign across the org, an agent can update status, and a viewer can only read.
+- Assignment. Some systems limit status updates to the assigned agent.
+- A route-specific check on cross-org reassignment.
 
-- organization membership (the actor must belong to the org that owns
-  the ticket)
-- role (admin can reassign across the org, agent can update status,
-  viewer can only read)
-- assignment (some systems restrict status updates to the assigned
-  agent)
-- a route-specific check on cross-org reassignment
+The app targets BFLA on the reassignment path. A non-admin agent reassigns tickets through the non-secure route, because it checks org membership but not admin role. Real systems often expose this through a `cases/{id}/owner` alias route that was added later and inherited only the membership check.
 
-The recurring bug class the app is designed to surface is **BFLA on
-the reassignment path**: an agent (non-admin) of the org can reassign
-tickets through the non-secure reassignment route because the route
-checks org membership but not admin role. Real systems often expose
-this bug through a `case/owner` alias route that was added later and
-inherited only the membership check.
+A second class is BFLA on invite creation. An agent creates an admin invite through the non-secure invite route. The agent can then raise a future user to admin without the admin approval flow.
 
-A second class is **BFLA on invite creation**: an agent can create an
-admin invite through the non-secure invite route, allowing the agent
-to elevate a future user to admin without going through the admin
-approval flow.
+## Routes and actors
 
-## Why the route and entity structure is plausible
+- `/api/tickets/{id}` reads a ticket. `/api/secure/tickets/{id}` is the secure variant, meant to enforce stricter checks.
+- `/api/cases/{id}` is an alias for case-style access.
+- `PATCH /api/orgs/{org}/tickets/{id}/status` updates status.
+- `PATCH /api/orgs/{org}/tickets/{id}/assignee` reassigns a ticket. The secure variant, `/api/secure/orgs/{org}/tickets/{id}/assignee`, is meant to require admin. The alias is `/api/orgs/{org}/cases/{id}/owner`.
+- `POST /api/orgs/{org}/invites` creates an invite. The secure variant, `/api/secure/orgs/{org}/invites`, is meant to require admin.
+- Two orgs, Acme (`business`) and Orbit (`enterprise`), give cross-org tests a real second org.
 
-The route shape mirrors what real SaaS support platforms expose:
+## Simplified
 
-- canonical `/api/tickets/{id}` for reading
-- alias `/api/cases/{id}` that some platforms expose for case-style
-  access
-- a secure variant `/api/secure/tickets/{id}` that is supposed to
-  enforce stricter checks
-- a `PATCH /api/orgs/{org}/tickets/{id}/status` for status updates
-- a `PATCH /api/orgs/{org}/tickets/{id}/assignee` for reassignment
-- a secure variant `/api/secure/orgs/{org}/tickets/{id}/assignee` that
-  is supposed to require admin
-- a `POST /api/orgs/{org}/invites` for invite creation
-- a secure variant `/api/secure/orgs/{org}/invites` that is supposed
-  to require admin
+- Tickets are simple dicts. There is no thread, comment, attachment, or SLA timer.
+- Status updates do not need assignment. An agent can update any Acme ticket whether or not they are the assignee.
+- There is no invite acceptance flow. Invites are records.
+- The reassignment check works at org-membership level only. Nothing checks that the new assignee is in the same org.
+- There is no support-manager role apart from admin. In real systems a support manager can reassign within the org but not across orgs.
 
-The org naming uses two distinct orgs (Acme on `business`, Orbit on
-`enterprise`) so that cross-org tests have a real second org to point
-at.
+## CWE and OWASP
 
-## What is intentionally simplified
+- CWE-285, CWE-862
+- OWASP API5:2023 (Broken Function Level Authorization)
+- OWASP API1:2023 (Broken Object Level Authorization) for cross-org ticket reads
 
-- Tickets are simple dicts; there is no thread, no comment, no
-  attachment, no SLA timer.
-- There is no assignment enforcement on status updates: an agent can
-  update any Acme ticket regardless of whether they are the assignee.
-  Real systems often gate status updates to the assigned agent.
-- There is no invite acceptance flow; invites are just records.
-- The cross-org reassignment check is at the org-membership level
-  only; there is no check that the new assignee is in the same org.
-- There is no support-manager role separate from admin; in real
-  systems the support manager can reassign within the org but cannot
-  cross orgs.
+## Reviewer questions
 
-## What would be needed for SaaS-provider validation
-
-A real support review with the SaaS provider would need to:
-
-- validate the role model against the provider's support RBAC matrix
-- confirm that reassignment requires admin, not just agent
-- verify that the case/owner alias route is either removed or
-  consistently guarded
-- check that invites created by an agent are tagged for admin review
-- confirm that the support-manager role is a distinct identity
-  boundary, not just a flag on the admin role
-
-## Example CWE and OWASP mapping
-
-- CWE-285: Improper Authorization
-- CWE-862: Missing Authorization
-- OWASP API Security Top 10: API5:2023 (Broken Function Level
-  Authorization)
-- OWASP API Security Top 10: API1:2023 (Broken Object Level
-  Authorization) for cross-org ticket reads
-
-## AppSec reviewer questions
-
-- Can an agent of the org reassign tickets through the non-secure
-  route, and is that a known product behavior?
-- Can an agent of the org create an admin invite, and is that gated
-  to admin in production?
-- Does the case/owner alias route re-validate admin role?
-- Are status updates restricted to the assigned agent, and is that
-  restriction enforced regardless of the route used?
-- Is the support-manager role a distinct identity boundary?
-
-## How this file is generated
-
-This file is hand-curated from the support app seed state, route list,
-and public task manifest.
+- Can an agent reassign tickets through the non-secure route, and is that known product behavior? Does reassignment need admin?
+- Can an agent create an admin invite, and is that limited to admin in production? Are agent-created invites tagged for admin review?
+- Does the `cases/{id}/owner` alias re-validate admin role, or is it removed?
+- Are status updates limited to the assigned agent, whichever route is used?
+- Is support manager a distinct identity boundary, not a flag on the admin role?

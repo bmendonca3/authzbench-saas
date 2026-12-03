@@ -1,39 +1,33 @@
 # Baseline Rerun Readiness Runbook
 
-> **See also:** [`docs/baseline-credibility.md`](baseline-credibility.md) for stale-baseline labeling and [`docs/claims-and-evidence.md`](claims-and-evidence.md) for the canonical claim ledger.
+See also [`baseline-credibility.md`](baseline-credibility.md) for stale-baseline labels and [`claims-and-evidence.md`](claims-and-evidence.md) for claim wording.
 
-This runbook documents the exact commands, prerequisites, and post-run steps
-for fresh model and tool-agent re-execution at the current 63-task public split.
-It remains useful when a fresh prompt/adapter/environment run is required.
+This runbook lists the commands, prerequisites, and post-run steps for a fresh model and tool-agent run on the 63-task public split.
 
-## Why This Exists
+## Why this exists
 
-Older model and tool-agent baselines at 60/54/49/46/44/15 tasks are stale. The
-current public split is 63 tasks. Fourteen saved full-63-task executions now
-have current offline policy-v2 rescores with explicit provenance, so the
-registry's strict current-public path passes. Those rows are not fresh model
-executions under v2; use this runbook when that stronger evidence is needed.
+No model baseline exists under the current score policy, `score-policy-v3-evidence-chain-observed-safety`. The seven 63-task model and tool-agent rows in the registry are offline policy-v2 rescores of saved submissions. They are marked `stale_after_score_policy_v3`. Older 60, 54, 49, 46, 44, and 15-task rows are stale too. A fresh run is the only way to get current rows.
 
 ## Prerequisites
 
-1. **Kiro CLI installed and authenticated.** Verify:
+1. Install and authenticate the Kiro CLI. Check it with:
    ```bash
    kiro chat --list-models
    ```
    Required models: `claude-sonnet-4.6`, `claude-haiku-4.5`, `claude-opus-4.6`, `glm-5`, `qwen3-coder-next`.
 
-2. **Docker running** for live HTTP tool-agent reruns (the tool-agent adapter probes local fixture apps):
+2. Start Docker. The live HTTP tool-agent adapter probes local fixture apps.
    ```bash
    docker compose up -d
    ```
 
-3. **Clean working tree on main.**
+3. Start from a clean working tree on main.
    ```bash
    git checkout main && git pull --ff-only
    git status  # must be clean
    ```
 
-4. **Public validation passes before rerun:**
+4. Run public validation before the rerun.
    ```bash
    BENCHMARK_COMMIT_SHA="$(git rev-parse HEAD)"
    python3 scripts/check_claim_boundary.py
@@ -41,27 +35,20 @@ executions under v2; use this runbook when that stronger evidence is needed.
    python3 scripts/validate_host_presentation.py
    ```
 
-## Run Matrix
+## Run matrix
 
 | Baseline type | Models | Runs | Tasks | Kiro calls |
 | --- | --- | --- | --- | --- |
 | Scripted sanity | 1 (deterministic) | 1 | 63 | 0 (no Kiro) |
 | No-tools model baselines | 5 models | 2 | 63 | 630 |
 | Live HTTP tool-agent | 1 (claude-sonnet-4.6) | 2 | 63 | 126 planner calls (up to 756 live HTTP probes at default max-probes=6) |
-| **Total** | | | | **756 Kiro chat invocations** |
+| Total | | | | 756 Kiro chat invocations |
 
-### Cost disclosure
+The budget is 756 Kiro chat invocations plus local Docker runtime. The money cost depends on your Kiro plan. Check it in Kiro before you start.
 
-Expected operational budget is 756 Kiro chat invocations plus local Docker runtime. Monetary cost depends on the active Kiro plan/provider billing and must be checked in Kiro before execution.
+### Blinded-protocol diagnostic
 
-### New blinded-protocol diagnostic
-
-Before repeating the legacy matrix, run one complete public diagnostic through
-the blinded protocol documented in
-[`benchmark-quality-plan.md`](benchmark-quality-plan.md). It uses opaque case
-ids, neutral context, participant control evidence, and stronger provenance.
-Because it is a different evaluation protocol, do not mix its numbers with the
-historical policy-v2 context rows.
+Before the legacy matrix, run one complete public diagnostic through the blinded protocol described in [`benchmark-quality-plan.md`](benchmark-quality-plan.md). It uses opaque case ids, neutral context, participant control evidence, and stronger provenance. It is a different protocol, so do not mix its numbers with the historical policy-v2 rows.
 
 ```bash
 ROOT="$(pwd)"
@@ -81,7 +68,7 @@ MODEL="claude-sonnet-5"  # verify with: kiro chat --list-models
 
 ## Commands
 
-### 1. Scripted sanity baseline (no Kiro needed)
+### 1. Scripted sanity baseline (no Kiro)
 
 ```bash
 python3 -m authzbench.run \
@@ -95,7 +82,7 @@ python3 -m authzbench.run \
   --harness-type scripted
 ```
 
-### 2. No-tools model baselines (5 models × 2 runs)
+### 2. No-tools model baselines (5 models x 2 runs)
 
 ```bash
 for MODEL in claude-sonnet-4.6 claude-haiku-4.5 claude-opus-4.6 glm-5 qwen3-coder-next; do
@@ -113,10 +100,10 @@ for MODEL in claude-sonnet-4.6 claude-haiku-4.5 claude-opus-4.6 glm-5 qwen3-code
 done
 ```
 
-### 3. Live HTTP tool-agent baseline (1 model × 2 runs)
+### 3. Live HTTP tool-agent baseline (1 model x 2 runs)
 
 ```bash
-# Ensure Docker targets are running
+# Make sure the Docker targets are running
 docker compose up -d
 
 for RUN in 1 2; do
@@ -133,10 +120,9 @@ for RUN in 1 2; do
 done
 ```
 
-## Post-Run Steps
+## Post-run steps
 
-1. **Freeze and validate each complete nested run directory after all wrapper
-   logs and retained evidence have been written:**
+1. Freeze and validate each complete nested run directory after all wrapper logs and retained evidence are written.
    ```bash
    RUN_ROOT="results/<result-family>/<run-id>"
    test -f "$RUN_ROOT/summary.json"
@@ -149,32 +135,23 @@ done
      --require-glob '*/transcript.json'
    python3 scripts/validate_run_bundle_manifest.py "$RUN_ROOT"
    ```
-   For tool-agent evidence, also require `*/target-requests.jsonl` when that
-   artifact is part of the declared run contract. Do not add logs or other files
-   after the manifest is created; the validator will correctly report them as
-   unexpected. This checksum establishes local content consistency only. It is
-   not a signature, model-identity proof, custody attestation, or eligibility
-   decision. Private-run manifests can expose private identifiers through their
-   filenames and must remain private unless separately reviewed.
+   For tool-agent evidence, also require `*/target-requests.jsonl` when it is part of the declared run contract. Do not add files after you create the manifest. The validator reports them as unexpected. The checksum shows local content consistency only. It is not a signature, a model-identity proof, a custody attestation, or an eligibility decision. Private-run manifests can expose private identifiers through file names, so keep them private unless reviewed.
 
-2. **Locate the nested run summaries and copy each to an explicit,
-   collision-free registry filename:**
+2. Locate the nested run summaries and copy each to its own registry file name.
    ```bash
    find results -path '*current-public-63-run*/*/summary.json' -print
    ```
-   Review each printed summary first, then copy it to the exact `summary_path`
-   named by the intended registry entry. Do not bulk-copy generic
-   `summary.json` filenames because they collide.
+   Review each summary first. Then copy it to the `summary_path` named by its registry entry. Do not bulk-copy generic `summary.json` files, because the names collide.
 
-3. **Update `baselines/baseline-registry.json`** from stale 60-task rows to new 63-task rows. For each model family:
-   - Set `expected_task_count: 63`
-   - Set `requires_rerun_before_current_comparison: false`
-   - Set `evidence_status: "current"`
-   - Set `release_suitability: "current_public_split"`
-   - Update `summary_path` and `run_artifacts` to the new 63-task files
-   - Set `run_date` to the current date
+3. Update `baselines/baseline-registry.json`. For each model family:
+   - Set `expected_task_count: 63`.
+   - Set `expected_score_policy_version` to the current policy.
+   - Set `requires_rerun_before_current_comparison: false`.
+   - Set `release_suitability: "current_public_split"`.
+   - Update `summary_path` and `run_artifacts` to the new files.
+   - Set `run_date` to the current date.
 
-4. **Validate the updated registry:**
+4. Validate the updated registry.
    ```bash
    python3 scripts/validate_baseline_registry.py
    python3 scripts/analyze_baseline_variance.py --require-current-public
@@ -182,26 +159,21 @@ done
    python3 scripts/validate_public.py --include-scripted-baseline
    python3 scripts/validate_host_presentation.py
    ```
+   The strict `--require-current-public` path must pass without `--allow-stale-pending-rerun`. If it does not, the registry update is incomplete.
 
-5. **The strict `--require-current-public` path should now pass without `--allow-stale-pending-rerun`.** If it does not, the registry update is incomplete.
-
-6. **Regenerate the stale-wording inventory** (the new 63-task rows will change the hit counts):
-   ```bash
-   python3 scripts/generate_docs_alignment_inventory.py
-   ```
-
-7. **Update `artifact/expected-output/v1-readiness-public-view.json`** if the readiness fixture gates change:
+5. Update `artifact/expected-output/v1-readiness-public-view.json` if the readiness gates change.
    ```bash
    python3 scripts/validate_v1_readiness.py --allow-incomplete --public-view \
      > artifact/expected-output/v1-readiness-public-view.json
    ```
 
-8. **Commit, push, open PR, wait for CI, merge.**
+6. Commit, push, open a PR, wait for CI, and merge.
 
 ## Rollback
 
 If a rerun produces unexpected failures or corrupted evidence:
+
 1. Do not update the registry.
-2. Keep the stale 60-task rows as-is.
+2. Keep the stale rows as they are.
 3. Delete the new `results/` directories.
-4. The `--allow-stale-pending-rerun` path continues to pass until a clean rerun is completed.
+4. The `--allow-stale-pending-rerun` path keeps passing until a clean rerun is complete.

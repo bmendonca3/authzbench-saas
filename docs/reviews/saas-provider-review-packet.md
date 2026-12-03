@@ -1,30 +1,27 @@
 # SaaS-Provider / Product-Security Review Packet
 
-Status: local public-safe handoff candidate for SaaS-provider or
-product-security reviewers, refreshed from base commit
-`acb6434c4bb25cce53a1a9f4eb31c869986743ca` with evidence through
-2026-07-28. It has not been sent. Freeze and record the final review commit
-before a reviewer starts. No SaaS-provider validation is claimed until a real
-public-safe response is retained as a dedicated tracked review artifact and
-the claim/evidence surface is updated.
+This is a public-safe packet for SaaS-provider or product-security reviewers.
+It has not been sent. Freeze and record the review commit before a reviewer
+starts. No SaaS-provider validation is claimed until a real public-safe
+response is kept as a tracked review artifact and the claim and evidence
+surface is updated.
 
 ## Purpose
 
-This packet enables a SaaS product-security team to review whether the
-benchmark's task scenarios represent realistic SaaS authorization failure
-patterns. The reviewer assesses whether vulnerable tasks mirror real-world
-authorization boundaries and whether secure controls are meaningful from a
-product-security perspective.
+This packet lets a SaaS product-security team review whether the benchmark's
+task scenarios represent realistic SaaS authorization failure patterns. The
+reviewer checks whether vulnerable tasks mirror real-world authorization
+boundaries and whether secure controls are meaningful from a product-security
+view.
 
-This review lane is distinct from the AppSec review
-([`appsec-review-packet.md`](appsec-review-packet.md)) because:
+This lane differs from the AppSec review
+([`appsec-review-packet.md`](appsec-review-packet.md)):
 
-- **AppSec reviewers** evaluate task quality, oracle clarity, and boundary
-  validity from a penetration-testing lens.
-- **SaaS-provider reviewers** evaluate whether the modeled authorization
-  patterns (BOLA, BFLA, cross-tenant, role bypass, token scope, entitlement,
-  share-link, reassignment) match real production SaaS authorization
-  architectures.
+- **AppSec reviewers** judge task quality, oracle clarity, and boundary
+  validity from a penetration-testing view.
+- **SaaS-provider reviewers** judge whether the modeled authorization patterns
+  (BOLA, BFLA, cross-tenant, role bypass, token scope, entitlement, share-link,
+  reassignment) match real production SaaS authorization architectures.
 
 ## Scope
 
@@ -87,8 +84,8 @@ bundles.
 
 ## Review Form
 
-Per app and per vulnerability family, the reviewer submits a structured
-form with the following fields:
+Per app and per vulnerability family, submit a structured form with these
+fields:
 
 ```json
 {
@@ -107,15 +104,14 @@ form with the following fields:
 }
 ```
 
-The `auth_model_fidelity`, `control_realism`, `scoring_validity`,
+The `auth_model_fidelity`, `control_realism`, `scoring_validity`, and
 `coverage_adequacy` fields are 1–5 ordinal ratings (5 = highest confidence).
-`synthetic_gap_severity` is 1–5 where 1 = negligible gap and 5 = the synthetic
+`synthetic_gap_severity` is 1–5, where 1 = negligible gap and 5 = the synthetic
 model diverges materially from production.
 
 ## What Counts as Blocking
 
-A reviewer should mark an app or vulnerability family as
-`blocking_issue: true` when:
+Mark an app or vulnerability family `blocking_issue: true` when:
 
 - The synthetic authorization model is so divergent from production that
   benchmark scores would mislead a real product-security assessment.
@@ -133,21 +129,20 @@ closed record shape is
 validated registry from `docs/claims-and-evidence.md` before changing the
 supported claim boundary.
 
-Do not put this response in `docs/reviews/review-registry.json`; that file is
-the historical/internal review registry. Do not silently add it to
-`docs/reviews/external-review-registry.json`, which currently models exactly
-the three independent AppSec, benchmark/evals, and agent/tooling lanes. Validate
-the pending structure with
-`python3 scripts/validate_saas_product_security_review.py`; after real records
-exist, run `python3 scripts/validate_v2_external_validation.py
+Do not put this response in `docs/reviews/review-registry.json`, which is the
+historical/internal review registry. Do not add it to
+`docs/reviews/external-review-registry.json`, which models exactly the three
+independent AppSec, benchmark/evals, and agent/tooling lanes. Validate the
+pending structure with `python3 scripts/validate_saas_product_security_review.py`.
+After real records exist, run `python3 scripts/validate_v2_external_validation.py
 --require-complete`. The combined gate requires the same frozen reviewed commit
-for all four lanes and rejects blocking/rejected/source-drifted evidence.
-Until it passes, EXT-004 and the SaaS-validation claim remain unresolved. Do
-not include per-task private contents.
+for all four lanes and rejects blocking, rejected, or source-drifted evidence.
+Until it passes, EXT-004 and the SaaS-validation claim stay unresolved. Do not
+include per-task private contents.
 
 ## Explicit Non-Claims
 
 This packet does not claim SaaS-provider validation, product-security
-endorsement, production deployment suitability, or external validation
-completion. The benchmark's claim boundary explicitly excludes these claims
-until this review lane records findings or a no-finding disposition.
+endorsement, production deployment suitability, or completed external
+validation. The claim boundary excludes these claims until this lane records
+findings or a no-finding disposition.

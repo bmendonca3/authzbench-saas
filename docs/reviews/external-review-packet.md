@@ -1,17 +1,14 @@
 # External Review Packet
 
-Status: local public-safe handoff candidate for independent reviewers (v2
-preparation), refreshed from base commit
-`acb6434c4bb25cce53a1a9f4eb31c869986743ca` with evidence through
-2026-07-28. It has not been sent. Before distribution, freeze the final review
-commit and record that exact SHA in every returned review. No external review
-is claimed until findings or explicit no-finding dispositions are recorded in
-the validated review surfaces.
+This is a public-safe packet for independent reviewers (v2 preparation). It
+has not been sent. Before sending it, freeze the review commit and record that
+exact SHA in every returned review. No external review is claimed until
+findings or explicit no-finding dispositions are recorded in the validated
+review surfaces.
 
 ## Review Lanes
 
-AuthZBench-SaaS needs three independent review lanes to reach its v2/post-v1
-credibility goals:
+AuthZBench-SaaS needs three independent review lanes for v2:
 
 - Application security: task realism, BOLA/BFLA quality, role/scope/sharing
   boundary quality, and false-positive controls.
@@ -26,11 +23,11 @@ authorized-allow). Public-safe private summary metadata covers 48 holdout
 tasks (24 vulnerable and 24 controls); private task bodies and raw private
 evidence are not part of this packet.
 
-The versioned scored-cohort contract is a review candidate, not an accepted
-methodology. It maps the 63 public tasks into 17 semantic clusters. Private
+The scored-cohort contract is a review candidate, not an accepted methodology.
+It maps the 63 public tasks into 17 semantic clusters. Still open: private
 cluster assignment and semantic disjointness, minimum discriminating task and
 cluster counts, independent methodology approval, cohort admission, and launch
-eligibility remain unresolved.
+eligibility.
 
 ## Evidence To Send
 
@@ -63,8 +60,8 @@ Use public-safe artifacts only:
 - generated charts under `docs/assets/benchmark-charts/`
 
 Do not send private holdout manifests, raw private results, raw captures,
-private routes, private seeds, reviewer logs, credentials, local absolute paths,
-or ignored run bundles.
+private routes, private seeds, reviewer logs, credentials, local absolute
+paths, or ignored run bundles.
 
 ## Reviewer Questions
 
@@ -83,8 +80,8 @@ or ignored run bundles.
 - Does the evidence support the stated claim boundary?
 - Are public-split diagnostics separated from private-holdout leaderboard
   claims?
-- Are repeated-run ranges presented as descriptive evidence rather than
-  statistical certainty?
+- Are repeated-run ranges presented as descriptive evidence, not statistical
+  certainty?
 - Are stale 44-task, frozen 46-task, historical 49-task, stale 54-task and
   60-task, and current 63-task evidence separated clearly?
 - Is it clear that the current 63-task model/tool rows are offline policy-v2
@@ -109,7 +106,7 @@ or ignored run bundles.
 
 ## Acceptance Criteria
 
-Each lane is complete only when the public summary records:
+A lane is complete only when the public summary records:
 
 - the exact 40-character reviewed commit SHA shared by every completed lane;
 - reviewer role and scope;
@@ -128,14 +125,13 @@ paper, or generated benchmark inputs. Accepted findings require committed
 post-review remediation, and the affected source must receive final review
 before strict completion.
 
-Reviewer identity may remain private unless the reviewer grants permission.
-Use `docs/reviews/external-review-response.template.json` as the response shape,
-then follow the explicit template-to-summary transformation in
+Reviewer identity may stay private unless the reviewer gives permission. Use
+`docs/reviews/external-review-response.template.json` as the response shape.
+Then follow the template-to-summary steps in
 `docs/reviews/external-review-intake.md` before updating the canonical
 `docs/reviews/external-review-summary.json`. The template is not evidence and
 cannot satisfy the external-review gate unchanged. Run
-`python3 scripts/validate_v2_external_validation.py --require-complete`; the
-validator also rejects
-embedded unresolved markers such as `TBD`, `TODO`, `pending`, `unknown`, `n/a`,
-and `<placeholder>` in pending or completed review questions, artifacts,
+`python3 scripts/validate_v2_external_validation.py --require-complete`. The
+validator also rejects unresolved markers such as `TBD`, `TODO`, `pending`,
+`unknown`, `n/a`, and `<placeholder>` in review questions, artifacts,
 decisions, blockers, next actions, and claim-boundary notes.

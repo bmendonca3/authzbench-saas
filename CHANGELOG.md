@@ -18,6 +18,8 @@ internal snapshot. The current public-view readiness fixture reports
   the pilot on Kaggle.
 - Local Harbor 0.27.0 runs score NOP 0.0 and Oracle 1.0 on every pilot task.
   The compatibility evidence is bound to the rebuilt digests.
+- New `scripts/build_harbor_pilot_evidence.py` generates the pilot evidence file
+  from raw Harbor job output.
 - The Kaggle upload is recorded. Task registration is pending Kaggle API access.
 
 ### Scoring and evidence

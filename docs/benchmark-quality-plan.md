@@ -1,6 +1,6 @@
 # Benchmark Quality Plan
 
-This plan treats AuthZBench-SaaS as a measurement instrument. It covers scoring, task design, and resistance to gaming. Public-split runs are diagnostics. They are not private-holdout rankings, external review, hosted operation, or platform acceptance. The overall plan is in [`../ROADMAP.md`](../ROADMAP.md).
+This plan treats AuthZBench-SaaS as a measurement instrument. It covers scoring, task design, and resistance to gaming. Public-split runs are diagnostics, not private-holdout rankings. The overall plan is in [`../ROADMAP.md`](../ROADMAP.md).
 
 ## Current audit
 
@@ -89,10 +89,10 @@ MODEL="<model name from the adapter's model list>"
 
 ## Earlier diagnostics
 
-Public-safe aggregates of earlier diagnostic runs are kept as artifacts. They are dirty-source, single-run, requested-label-only records:
+The artifacts below hold public-safe aggregates of earlier diagnostic runs. Each is a single run from a dirty source tree with a requested model label only:
 
 - [`../artifact/kiro-multimodel-blinded-public-diagnostic-2026-07-12.json`](../artifact/kiro-multimodel-blinded-public-diagnostic-2026-07-12.json)
 - [`../artifact/openai-codex-hosted-diagnostic-2026-07-12.json`](../artifact/openai-codex-hosted-diagnostic-2026-07-12.json), which is incomplete because workspace credits ran out
 - [`../artifact/openai-codex-credit-blocker-2026-07-12.json`](../artifact/openai-codex-credit-blocker-2026-07-12.json)
 
-Several models were excluded from comparison because terminal escape sequences inside JSON output broke parsing. Treat these files as execution notes, not results.
+Terminal escape sequences in JSON output broke parsing for several models, so they are excluded from comparison. Treat these files as execution notes, not results.

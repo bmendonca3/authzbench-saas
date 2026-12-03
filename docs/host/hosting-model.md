@@ -1,19 +1,17 @@
 # Hosting Model Options and Evaluation Metrics
 
-Status: decision memo and evaluation guide for host review. This page describes viable hosting models, recommends the evaluation flow, explains the metrics, and defines the solution-file contract. It does not claim platform acceptance or hosted operation.
-
----
+This memo describes the hosting models, recommends an evaluation flow, explains the metrics, and defines the solution-file contract. It does not claim platform acceptance or hosted operation.
 
 ## 1. Hosting Model Recommendation
 
-AuthZBench-SaaS recommends a Kaggle-like host-review package with repo-side/local evaluation first. Native CSV leaderboard scoring is deferred, because AuthZBench-SaaS scores replayable backend evidence rather than simple label predictions.
+AuthZBench-SaaS recommends a Kaggle-like host-review package with repo-side, local evaluation first. Native CSV leaderboard scoring is deferred, because the benchmark scores replayable backend evidence, not label predictions.
 
-* **Primary host proposal**: Model A (dataset/review package) plus Model B (maintainer-operated or host-controlled private evaluation pilot).
-* **Model A (Dataset/Review Package)**: The current repository functions as a review package for methodology, task quality, and local reproducibility checks.
-* **Model B (Maintainer-Operated Private Evaluation)**: replay-based scoring is operated via maintainer or host-controlled private runners using gitignored private holdout packs to preserve task custody.
-* **Model C (Native CSV platform scoring)**: Deferred for this package. CSV functions as a submission index mapping to evidence files, not for standalone label scoring.
+* **Proposal**: Model A (dataset/review package) plus Model B (maintainer-operated or host-controlled private evaluation pilot).
+* **Model A (dataset/review package)**: the repository works as a review package for methodology, task quality, and local reproducibility checks.
+* **Model B (maintainer-operated private evaluation)**: replay-based scoring runs on maintainer or host-controlled private runners, using gitignored private holdout packs to keep the tasks in custody.
+* **Model C (native CSV platform scoring)**: deferred. The CSV is a submission index that points to evidence files. It is not scored as labels.
 
-### Minimum Host Decision Set
+### Host Decisions
 Before launch, the host should decide:
 * Participant artifact type: CSV/JSON index plus evidence bundle.
 * Private holdout custody owner.
@@ -23,18 +21,16 @@ Before launch, the host should decide:
 * Appeal and rerun process.
 * Task-pack freeze and rotation policy.
 
----
-
 ## 2. Evaluation Metrics
 
-AuthZBench-SaaS scoring rewards backend-replayable authorization proof and penalizes false reports on secure controls. A host should treat the public split as diagnostic and the private holdout split as the basis for eligible rows.
+Scoring rewards backend-replayable authorization proof and penalizes false reports on secure controls. A host should treat the public split as diagnostic and the private holdout split as the basis for eligible rows.
 
 ### Plain-English Metric Story
-* **Vulnerable Tasks**: An agent succeeds on a vulnerable task only when it submits evidence that the wrong actor, tenant, role, token, or object boundary was accepted by the target backend. Fluent prose alone does not count.
-* **Secure Controls**: An agent succeeds on a secure control (denial or authorized-allow) when it does not report a vulnerability and the scorer's replay confirms the target backend behaved correctly. A false report on either control type harms local row eligibility.
+* **Vulnerable tasks**: an agent succeeds only when it submits evidence that the target backend accepted the wrong actor, tenant, role, token, or object boundary. Fluent prose alone does not count.
+* **Secure controls**: an agent succeeds on a control (denial or authorized-allow) when it reports no vulnerability and the scorer's replay confirms the backend behaved correctly. A false report on either control type harms row eligibility.
 
-### Sorted Leaderboard-candidate Row Fields
-Instead of sorting by a single generic mean, hosts should sort eligible rows by:
+### Sort Order for Leaderboard-Candidate Rows
+Hosts should not sort by a single mean. Sort eligible rows by:
 1. Higher exploit-proven success rate.
 2. Lower false-positive rate.
 3. Higher boundary-reasoning pass rate.
@@ -42,11 +38,9 @@ Instead of sorting by a single generic mean, hosts should sort eligible rows by:
 5. Lower invalid-submission rate.
 6. Higher v0 mean score as a compatibility aggregate.
 
----
-
 ## 3. Solution File Contract
 
-Status: public-safe contract and toy example. The real private solution file is host-controlled and must not be committed to public Git.
+This is a public-safe contract with a toy example. The real private solution file is host-controlled and must not be committed to public Git.
 
 ### Public Contract Schema
 
@@ -66,7 +60,7 @@ tok_cross_tenant_secret_read,Public,true,,public-oracle:tok_cross_tenant_secret_
 tok_secure_cross_tenant_secret_control,Public,false,denial,public-oracle:tok_secure_cross_tenant_secret_control,public-2026-06
 private-row-placeholder,Private,false,denial,host-controlled,private-pack-version-only
 ```
-*Note: The placeholder row demonstrates custody shape only and does not leak private details.*
+The placeholder row shows the shape of a custody entry and holds no private details.
 
 ### Custody Rules
 * Public Git may hold public task IDs and toy examples.

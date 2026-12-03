@@ -129,7 +129,7 @@ python3 scripts/validate_v1_readiness.py \
 - [x] Private holdout lifecycle policy ([`private-holdout-lifecycle.md`](private-holdout-lifecycle.md))
 - [x] Local row eligibility tiers ([`scoring-and-submissions.md`](scoring-and-submissions.md))
 - [x] Clean-room reproduction command (`python3 scripts/reproduce_public_artifact.py`)
-- [x] Public artifact index ([`artifact-index.md`](artifact-index.md))
+- [x] Public artifact index ([`../artifact/README.md`](../artifact/README.md))
 - [ ] External AppSec review (`docs/reviews/appsec-review-packet.md`)
 - [ ] External evals methodology review (`docs/reviews/benchmark-methodology-review-packet.md`)
 - [ ] External agent and tooling review (`docs/reviews/agent-tooling-review-packet.md`)

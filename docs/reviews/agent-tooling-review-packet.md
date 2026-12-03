@@ -1,11 +1,10 @@
 # Agent / Tooling Review Packet
 
-This packet is the v2 external-review handoff for an independent
-AI-agent / tooling reviewer. It assumes the reviewer has read
-[`docs/claims-and-evidence.md`](../claims-and-evidence.md)
-and the
-[`docs/reviews/external-review-intake.md`](external-review-intake.md)
-intake form.
+This packet is the v2 external-review handoff for an independent AI-agent /
+tooling reviewer. The reviewer should first read
+[`docs/claims-and-evidence.md`](../claims-and-evidence.md) and the
+[`docs/reviews/external-review-intake.md`](external-review-intake.md) intake
+form.
 
 ## Scope
 
@@ -96,8 +95,7 @@ intake form.
 
 ## Submission
 
-Submit the review form to
-the `agent_tooling` lane's `per_task_records` in
+Submit the review form to the `agent_tooling` lane's `per_task_records` in
 `docs/reviews/external-review-registry.json`, then copy the public-safe lane
 disposition to `docs/reviews/external-review-summary.json` and
 `docs/reviews/external-review-summary.md`.

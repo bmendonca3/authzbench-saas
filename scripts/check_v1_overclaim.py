@@ -38,7 +38,6 @@ from pathlib import Path
 
 # Phrases that, if used in a positive v1-status voice, would be an
 # over-claim. Match case-insensitive, word-boundary where it makes sense.
-# Order matches the Round 1 over-claim grep so CI output is stable.
 POSITIVE_V1_OVERCLAIM_PHRASES: tuple[str, ...] = (
     "externally reviewed",
     "hosted leaderboard ready",

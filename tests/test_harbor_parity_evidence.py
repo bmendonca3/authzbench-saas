@@ -679,7 +679,7 @@ class TestValidateParityExperiment(unittest.TestCase):
         import subprocess
         result = subprocess.run(
             [
-                "python3.11",
+                sys.executable,
                 "scripts/run_harbor_parity_experiment.py",
                 "--help",
             ],

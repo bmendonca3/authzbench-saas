@@ -14,9 +14,9 @@ packaged CLI fails closed if it is selected.
 
 This runbook records local Harbor evidence only. It
 does not claim Harbor platform acceptance, external review, hosted leaderboard
-readiness, or `v1` readiness in the external sense. Harbor platform acceptance,
-publishing, and endorsement are external gates and are not claimed. The internal gate state is
-in `artifact/expected-output/v1-readiness-public-view.json`. See
+readiness, or `v1` readiness in the external sense. Harbor publishing and
+endorsement are also external gates and are not claimed. The internal gate
+state is in `artifact/expected-output/v1-readiness-public-view.json`. See
 [`claims-and-evidence.md`](claims-and-evidence.md).
 
 ## Status
@@ -195,14 +195,54 @@ summary is historical. It used a public secure-control Oracle that wrote
 `tok_cross_tenant_secret_read` (vulnerable), `tok_secure_export_scope_control`
 (denial), and `tok_export_token_reads_export_control` (authorized allow). It was
 rebuilt from the current source and verified with Harbor 0.27.0. NOP scored
-`0.0` and Oracle scored `1.0` on every task, with repeats (one from a read-only
-copy of the staged dataset). The evidence file records the checksums, Harbor
-digests, and run IDs. Check it locally with:
+`0.0` and Oracle scored `1.0` on every task, with repeats (one pass from a
+read-only copy of the staged dataset). Check it locally with:
 
 ```bash
 harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent nop -n 3
 harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent oracle -n 3
 ```
+
+To rebuild the pilot after a source change, commit the change first, then run
+the builder with that commit as the source SHA. The call replaces the whole
+folder, including the evidence file:
+
+```bash
+python3 - <<'PY'
+import subprocess
+from pathlib import Path
+from authzbench_harbor.adapter import build_dataset
+from authzbench_harbor.public_pilot import PUBLIC_PILOT_TASKS
+
+build_dataset(
+    ["tasks/*/*.json"],
+    Path("artifact/harbor-kaggle-public-pilot"),
+    task_ids=sorted(PUBLIC_PILOT_TASKS),
+    oracle_solution_mode="public-pilot-reference",
+    benchmark_source_sha=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+    overwrite=True,
+)
+PY
+```
+
+`local-harbor-evidence.json` is generated, not written by hand. Run one fresh
+job and two repeat jobs per agent with `--jobs-dir` set to a folder outside the
+repository, then build the file from that raw output:
+
+```bash
+harbor run --path artifact/harbor-kaggle-public-pilot/tasks --agent nop \
+    -n 3 --max-retries 0 --jobs-dir <jobs> --job-name fresh-nop --yes
+
+python3 scripts/build_harbor_pilot_evidence.py \
+    --fresh-nop <jobs>/fresh-nop --fresh-oracle <jobs>/fresh-oracle \
+    --repeat-nop <jobs>/repeat1-nop --repeat-nop <jobs>/repeat2-nop \
+    --repeat-oracle <jobs>/repeat1-oracle --repeat-oracle <jobs>/repeat2-oracle
+```
+
+The script reads run ids, rewards, task checksums, content digests, the Harbor
+version, and the completion time from Harbor's `result.json` and `lock.json`
+files. It marks the evidence stale if a content digest differs from the
+manifest.
 
 `scripts/kaggle_harbor_tasks.py` stages, uploads, registers, and schedules the
 pilot on Kaggle. Its steps are in section 11 of the design contract.
@@ -418,9 +458,8 @@ Done in this repository:
   evidence, and embedded-placeholder checks in release-facing runbooks and
   smoke evidence.
 - the three-task pilot, verified locally with Harbor 0.27.0.
-- one aggregate 24-task private pack that validates in this checkout. Rotating
-  holdouts still need a separate shadow or candidate pack and rotation
-  metadata.
+- active and shadow 24-task private packs in maintainer-only storage. Public Git
+  holds aggregate summaries only.
 
 Still open:
 

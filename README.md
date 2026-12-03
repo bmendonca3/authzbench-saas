@@ -183,8 +183,9 @@ the baseline rows.
 
 - The scripted baseline solves all 63 public tasks. It checks the harness. It
   is not a model result.
-- The 14 model and tool-agent rows are score-policy-v2 rescores of saved
-  submissions. Each row is marked `stale_after_score_policy_v3`.
+- The 7 current-split model and tool-agent rows (14 run summaries) are
+  score-policy-v2 rescores of saved submissions. Each row is marked
+  `stale_after_score_policy_v3`.
 - No score-policy-v3 model or tool-agent baseline exists. Do not compare the
   stale rows with new results.
 

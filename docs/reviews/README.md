@@ -3,7 +3,8 @@
 This directory holds the review trail for the benchmark.
 
 - [`v0-section-reviews.md`](v0-section-reviews.md) records the six internal
-  reviews that gated v0.0. Task counts there are from the time of each review.
+  reviews that gated v0.0. The maintainer ran them with LLM reviewer panels.
+  Task counts there are from the time of each review.
 - [`review-registry.json`](review-registry.json) lists those sections for the
   v0 release validator.
 - [`public-task-quality-evaluation.md`](public-task-quality-evaluation.md)

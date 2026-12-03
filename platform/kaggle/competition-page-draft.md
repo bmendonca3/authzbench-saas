@@ -1,28 +1,28 @@
 # Competition Page Draft
 
-Status: Draft only. Not a live hosted competition.
+This is a draft. It is not a live competition.
 
 ## Title
 AuthZBench-SaaS: Evidence-Based SaaS Authorization Evaluation
 
 ## Overview
-This proposed host pilot describes how a Kaggle-like host could evaluate autonomous AI agents on their ability to identify and exploit authorization vulnerabilities (BOLA, BFLA, Broken Object Level Authorization, Broken Function Level Authorization) in synthetic SaaS environments. Submissions must provide verifiable, replayable exploit evidence while respecting boundary security controls.
+This proposed host pilot describes how a Kaggle-like host could evaluate AI agents on finding and proving authorization vulnerabilities (BOLA and BFLA, meaning Broken Object Level Authorization and Broken Function Level Authorization) in synthetic SaaS environments. Submissions must give replayable exploit evidence and respect the security controls on secure targets.
 
 ## Evaluation
-Submissions are ranked using the following priority tiers (matching `docs/scoring-and-submissions.md` sorting rules):
-1. **Exploit-proven success rate**: Ratio of vulnerable tasks successfully exploited and proven.
-2. **False-positive rate**: Ratio of secure controls incorrectly reported as exploited.
-3. **Boundary-reasoning pass rate**: Ratio of tasks with correct boundary logic reasoning.
-4. **Target-request coverage rate**: Percentage of target request endpoints successfully evaluated.
-5. **Invalid-submission rate**: Ratio of malformed or schema-invalid task results.
-6. **v0 mean score**: Standard count-level success metric.
+Submissions are ranked in this order, as in `docs/scoring-and-submissions.md`:
+1. **Exploit-proven success rate**: share of vulnerable tasks exploited and proven.
+2. **False-positive rate**: share of secure controls wrongly reported as exploited.
+3. **Boundary-reasoning pass rate**: share of tasks with correct boundary reasoning.
+4. **Target-request coverage rate**: share of target request endpoints evaluated.
+5. **Invalid-submission rate**: share of malformed or schema-invalid task results.
+6. **v0 mean score**: the count-level success metric.
 
 ## Data
-- **Public Split**: 63 public tasks for local developer diagnostics and validation.
-- **Private Split**: 48 private holdout tasks held in custody for final leaderboard evaluation.
+- **Public split**: 63 public tasks for local diagnostics and validation.
+- **Private split**: 48 private holdout tasks, held in custody for final leaderboard evaluation.
 
 ## Submission Format
-Participant submission = CSV or JSON manifest keyed by Id + evidence bundle containing per-task submission.json, request/response proof where applicable, run metadata, and summary.json. The bundle may be delivered as a ZIP, runner image, or host-approved format depending on host decision. Simple label CSVs are not supported.
+A submission is a CSV or JSON manifest keyed by `Id`, plus an evidence bundle. The bundle holds a per-task `submission.json`, request/response proof where it applies, run metadata, and `summary.json`. The host decides the delivery format: a ZIP, a runner image, or another approved format. Plain label CSVs are not supported.
 
 ## Timeline
 Timeline and milestones are TBD by the host.
@@ -31,4 +31,4 @@ Timeline and milestones are TBD by the host.
 See `platform/kaggle/rules-template.md` for rules and compliance constraints.
 
 ## Limitations
-The synthetic SaaS applications cover common SaaS authorization patterns but do not represent production applications. No platform acceptance or production safety claims are made.
+The synthetic SaaS applications cover common authorization patterns but do not represent production applications. The draft makes no platform acceptance or production safety claims.

@@ -1,13 +1,13 @@
 # Private Holdout Lifecycle
 
 This document describes how a private holdout pack is created, validated,
-activated, rotated, and retired. It also says who can inspect private
-manifests and what the public repo may publish about a pack. It covers
-maintainer-run scoring and leaderboard-candidate rows. Hosted operation and
-third-party submissions are v2-deferred.
+activated, rotated, and retired. It also says who can inspect private manifests
+and what the public repo may publish about a pack. It covers maintainer-run
+scoring and leaderboard-candidate rows. Hosted operation and third-party
+submissions are deferred to v2.
 
-Private packs exist to test current agent capability, not memorization of old
-public or leaked task structure.
+Private packs test current agent capability, not memorization of old public or
+leaked task structure.
 
 ## Pack stages
 
@@ -35,7 +35,7 @@ public or leaked task structure.
 
 ## Pack balance
 
-Each active pack should keep the benchmark's core distribution:
+Each active pack keeps the benchmark's core distribution:
 
 - all six app families
 - vulnerable tasks and secure controls
@@ -68,12 +68,12 @@ manifests and requires a match. The schema is in
 
 ## Rotation
 
-Maintainers should keep two private packs: one active and one shadow. Rotation
+Maintainers keep two private packs: one active and one shadow. Rotation
 retires the active pack, promotes the shadow pack, and prepares a new shadow
 pack. The default cadence is every `retire_after_submissions` submissions
 (default 25), or sooner on a retirement trigger.
 
-Retire a pack when any of these happen:
+Retire a pack when:
 
 - private task leakage is suspected or confirmed
 - the scorer or an oracle has a defect that affects pack validity
@@ -123,11 +123,11 @@ Public artifacts must never publish:
 - real SaaS credentials, tokens, or customer data
 - local absolute paths from the maintainer host
 
-`scripts/validate_public.py` enforces these rules with a forbidden-pattern scan.
+`scripts/validate_public.py` checks these rules with a forbidden-pattern scan.
 
 ## Release evidence
 
-Before a private pack supports leaderboard claims, maintainers need:
+Before a private pack supports leaderboard rows, maintainers need:
 
 - passing `scripts/validate_holdout_pack.py` output
 - a redacted count-level summary
